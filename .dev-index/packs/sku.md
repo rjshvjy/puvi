@@ -1,5 +1,5 @@
 # Feature Pack: SKU
-Generated: 2026-12-05T16:58:05.702Z
+Generated: 2026-12-05T17:03:35.601Z
 Routes: 25 | Tables: 31 | Files: 11
 
 ## Table of Contents

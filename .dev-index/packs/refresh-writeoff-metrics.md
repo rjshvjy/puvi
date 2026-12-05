@@ -1,5 +1,5 @@
 # Feature Pack: REFRESH-WRITEOFF-METRICS
-Generated: 2026-12-05T16:58:05.701Z
+Generated: 2026-12-05T17:03:35.599Z
 Routes: 2 | Tables: 15 | Files: 2
 
 ## Table of Contents
