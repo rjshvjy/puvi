@@ -1,6 +1,6 @@
 # Table Usage Issues
 
-Generated: 2026-12-05 17:32:01.008783
+Generated: 2026-12-05 17:35:10.263910
 
 ## ⚠️ Orphaned Tables
 These tables exist in database but are not used in any code:
