@@ -790,3 +790,13 @@
     padding: 2px 4px;
   }
 }
+
+.tm-notice {
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid #f0c36d;
+  background: #fff8e1;
+  border-radius: 6px;
+  color: #6b4e00;
+  font-size: 14px;
+}

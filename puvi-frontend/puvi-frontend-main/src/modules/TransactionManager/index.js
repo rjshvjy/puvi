@@ -8,6 +8,10 @@ import './TransactionManager.css';
 // API configuration
 const API_BASE_URL = process.env.REACT_APP_API_URL || 'https://puvi-backend.onrender.com';
 
+// Direct edit/delete is paused until the supersede / reverse / cancel
+// correction flow replaces it. Flip to true only to restore the old behaviour.
+const CORRECTIONS_ENABLED = false;
+
 // ============================================
 // UTILITY FUNCTIONS
 // ============================================
@@ -288,7 +292,7 @@ const AuditModal = ({ isOpen, record, module, onClose }) => {
     try {
       const primaryKey = getPrimaryKey(module);
       const recordId = record[primaryKey];
-      const response = await apiCall(`/api/transaction-manager/audit/${module}/${recordId}`);
+      const response = await apiCall(`/api/transaction-manager/${module}/${recordId}/audit`);
       
       if (response.success) {
         setAuditData(response.audit_trail || []);
@@ -764,9 +768,16 @@ const TransactionManager = () => {
       <div className="tm-header">
         <h1 className="tm-title">Transaction Management Console</h1>
         <p className="tm-subtitle">
-          Centralized edit and delete operations with complete audit trail
+          View records and their audit trail
         </p>
       </div>
+
+      {!CORRECTIONS_ENABLED && (
+        <div className="tm-notice">
+          Editing and deleting are paused while the correction system is rebuilt.
+          Records can still be viewed here, along with their audit trail.
+        </div>
+      )}
       
       {/* Module Stats */}
       {Object.keys(moduleStats).length > 0 && (
@@ -927,10 +938,14 @@ const TransactionManager = () => {
                       <ActionButtons
                         record={record}
                         permissions={{
-                          can_edit: record.edit_status !== 'locked',
-                          can_delete: record.edit_status === 'editable' && record.status === 'active',
+                          // Direct edit and delete are switched off while corrections
+                          // are rebuilt as supersede / reverse / cancel entries.
+                          can_edit: CORRECTIONS_ENABLED && record.edit_status !== 'locked',
+                          can_delete: CORRECTIONS_ENABLED && record.edit_status === 'editable' && record.status === 'active',
                           editable_fields: record.edit_status === 'partial' ? 'limited' : 'all',
-                          reason: record.boundary_crossed ? 'Invoice sent - record locked' : null
+                          reason: !CORRECTIONS_ENABLED
+                            ? 'Editing is paused while corrections are being rebuilt'
+                            : (record.boundary_crossed ? 'Invoice sent - record locked' : null)
                         }}
                         onEdit={handleEdit}
                         onDelete={handleDelete}
