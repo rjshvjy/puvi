@@ -1,6 +1,6 @@
 # Code-Table Usage Report
 
-Generated: 2025-09-11 10:54:58.826426
+Generated: 2026-12-05 16:01:39.951886
 
 ## Summary
 - Tables found in code: 469
@@ -131,7 +131,7 @@ Tables used: app
 - Files: 1
 
 ### address
-- Used by modules: customers, masters_common, locations
+- Used by modules: locations, customers, masters_common
 - Files: 3
 
 ### adjustable_fields
@@ -159,7 +159,7 @@ Tables used: app
 - Files: 1
 
 ### allocations
-- Used by modules: expiry_utils, sku_production, material_sales, sku_outbound, tm_output_operations, tm_configs
+- Used by modules: tm_configs, material_sales, tm_output_operations, sku_outbound, sku_production, expiry_utils
 - Files: 6
 
 ### allow_backdated_entries
@@ -171,14 +171,14 @@ Tables used: app
 - Files: 1
 
 ### an
-- Used by modules: masters_crud, sku_management, customers, locations
+- Used by modules: locations, customers, masters_crud, sku_management
 - Files: 4
 - Functions using this table:
   - update_customer in puvi-backend/puvi-backend-main/modules/customers.py
+  - update_location in puvi-backend/puvi-backend-main/modules/locations.py
   - update_sku in puvi-backend/puvi-backend-main/modules/sku_management.py
   - update_record in puvi-backend/puvi-backend-main/modules/masters_crud.py
   - update_subcategory in puvi-backend/puvi-backend-main/modules/masters_crud.py
-  - update_location in puvi-backend/puvi-backend-main/modules/locations.py
 
 ### any
 - Used by modules: traceability
@@ -197,7 +197,7 @@ Tables used: app
   - get_financial_year in puvi-backend/puvi-backend-main/utils/traceability.py
 
 ### args
-- Used by modules: customers, locations
+- Used by modules: locations, customers
 - Files: 2
 - Functions using this table:
   - validate_customer_data in puvi-backend/puvi-backend-main/modules/customers.py
@@ -242,14 +242,14 @@ Tables used: app
   - calculate_gst_amount in puvi-backend/puvi-backend-main/modules/sku_outbound.py
 
 ### batch
-- Used by modules: masters_crud, sku_production, tm_input_operations, db_utils, blending, traceability, material_sales, tm_production_operations, opening_balance, batch_production, tm_output_operations, writeoff_analytics, tm_configs, material_writeoff, app, cost_management
+- Used by modules: tm_input_operations, app, cost_management, tm_configs, material_sales, batch_production, masters_crud, tm_production_operations, opening_balance, writeoff_analytics, blending, material_writeoff, tm_output_operations, sku_production, traceability, db_utils
 - Files: 18
 - Functions using this table:
   - system_info in puvi-backend/puvi-backend-main/app.py
   - get_next_batch_serial in puvi-backend/puvi-backend-main/utils/traceability.py
   - generate_batch_code in puvi-backend/puvi-backend-main/utils/traceability.py
   - generate_batch_traceable_code in puvi-backend/puvi-backend-main/utils/traceability.py
-  - get_system_status in puvi-backend/puvi-backend-main/modules/opening_balance.py
+  - mark_upstream_boundary_crossed in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
   - ... and 37 more
 
 ### batch_activities
@@ -273,14 +273,14 @@ Tables used: app
 - Files: 1
 
 ### batch_extended_costs
-- Used by modules: masters_crud, db_utils, masters_common, tm_production_operations, batch_production, tm_configs, cost_management
+- Used by modules: cost_management, tm_configs, masters_crud, batch_production, tm_production_operations, masters_common, db_utils
 - Files: 7
 - Functions using this table:
-  - save_time_tracking in puvi-backend/puvi-backend-main/modules/cost_management.py
-  - calculate_batch_costs in puvi-backend/puvi-backend-main/modules/cost_management.py
-  - save_batch_costs in puvi-backend/puvi-backend-main/modules/cost_management.py
-  - get_validation_report in puvi-backend/puvi-backend-main/modules/cost_management.py
-  - get_batch_cost_summary in puvi-backend/puvi-backend-main/modules/cost_management.py
+  - get_batch_for_edit in puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
+  - update_batch in puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
+  - soft_delete_batch in puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
+  - standardize_select_value in puvi-backend/puvi-backend-main/modules/masters_common.py
+  - add_batch in puvi-backend/puvi-backend-main/modules/batch_production.py
   - ... and 9 more
 
 ### batch_ids
@@ -288,7 +288,7 @@ Tables used: app
 - Files: 1
 
 ### batch_time_tracking
-- Used by modules: db_utils, cost_management
+- Used by modules: cost_management, db_utils
 - Files: 2
 - Functions using this table:
   - save_time_tracking in puvi-backend/puvi-backend-main/modules/cost_management.py
@@ -296,13 +296,13 @@ Tables used: app
   - get_batch_cost_summary in puvi-backend/puvi-backend-main/modules/cost_management.py
 
 ### batches
-- Used by modules: tm_main, sku_production, blending, material_sales, tm_production_operations, opening_balance, batch_production, app, material_writeoff
+- Used by modules: app, material_sales, tm_main, batch_production, tm_production_operations, opening_balance, blending, material_writeoff, sku_production
 - Files: 9
 - Functions using this table:
   - get_material_sales_inventory in puvi-backend/puvi-backend-main/modules/material_sales.py
-  - allocate_oil_for_production in puvi-backend/puvi-backend-main/modules/sku_production.py
   - get_oilcake_for_writeoff in puvi-backend/puvi-backend-main/modules/material_writeoff.py
   - get_sludge_for_writeoff in puvi-backend/puvi-backend-main/modules/material_writeoff.py
+  - allocate_oil_for_production in puvi-backend/puvi-backend-main/modules/sku_production.py
 
 ### batches_with_warnings
 - Used by modules: cost_management
@@ -319,25 +319,25 @@ Tables used: app
   - update_blend in puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
 
 ### blend_batch_components
-- Used by modules: sku_production, blending, db_utils, tm_production_operations, tm_configs
+- Used by modules: tm_configs, tm_production_operations, blending, sku_production, db_utils
 - Files: 5
 - Functions using this table:
-  - get_batches_for_oil_type in puvi-backend/puvi-backend-main/modules/blending.py
-  - create_blend in puvi-backend/puvi-backend-main/modules/blending.py
-  - get_blend_history in puvi-backend/puvi-backend-main/modules/blending.py
+  - check_batch_dependencies in puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
+  - list_batches_with_status in puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
+  - get_blend_for_edit in puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
+  - soft_delete_blend in puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
   - get_production_summary_report in puvi-backend/puvi-backend-main/modules/sku_production.py
-  - create_production_plan in puvi-backend/puvi-backend-main/modules/sku_production.py
   - ... and 5 more
 
 ### blend_batches
-- Used by modules: masters_crud, sku_production, blending, db_utils, tm_production_operations, tm_output_operations, tm_configs, tm_main
+- Used by modules: tm_configs, masters_crud, tm_main, tm_production_operations, blending, tm_output_operations, sku_production, db_utils
 - Files: 8
 - Functions using this table:
-  - get_batches_for_oil_type in puvi-backend/puvi-backend-main/modules/blending.py
-  - create_blend in puvi-backend/puvi-backend-main/modules/blending.py
-  - get_blend_history in puvi-backend/puvi-backend-main/modules/blending.py
-  - get_production_summary_report in puvi-backend/puvi-backend-main/modules/sku_production.py
-  - create_production_plan in puvi-backend/puvi-backend-main/modules/sku_production.py
+  - mark_upstream_boundary_crossed in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
+  - get_blend_for_edit in puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
+  - update_blend in puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
+  - soft_delete_blend in puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
+  - list_blends_with_status in puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
   - ... and 7 more
 
 ### blend_components
@@ -357,7 +357,7 @@ Tables used: app
 - Files: 1
 
 ### bom_category_mapping
-- Used by modules: system_config, db_utils, masters_common
+- Used by modules: system_config, masters_common, db_utils
 - Files: 3
 - Functions using this table:
   - standardize_select_value in puvi-backend/puvi-backend-main/modules/masters_common.py
@@ -370,7 +370,7 @@ Tables used: app
 - Files: 1
 
 ### bottles
-- Used by modules: system_config, tm_input_operations, material_writeoff
+- Used by modules: material_writeoff, tm_input_operations, system_config
 - Files: 3
 
 ### byproduct_types
@@ -418,22 +418,22 @@ Tables used: app
 - Files: 3
 
 ### categories
-- Used by modules: masters_crud, sku_production, system_config, masters_common, material_writeoff
+- Used by modules: masters_crud, system_config, masters_common, material_writeoff, sku_production
 - Files: 9
 
 ### categories_master
-- Used by modules: masters_crud, purchase, blending, db_utils, masters_common, sku_outbound, material_writeoff
+- Used by modules: masters_crud, masters_common, purchase, material_writeoff, blending, sku_outbound, db_utils
 - Files: 7
 - Functions using this table:
-  - get_oil_types_for_blending in puvi-backend/puvi-backend-main/modules/blending.py
   - standardize_select_value in puvi-backend/puvi-backend-main/modules/masters_common.py
-  - get_gst_rate_for_sku in puvi-backend/puvi-backend-main/modules/sku_outbound.py
-  - create_material in puvi-backend/puvi-backend-main/modules/purchase.py
   - get_unified_writeoff_inventory in puvi-backend/puvi-backend-main/modules/material_writeoff.py
+  - get_gst_rate_for_sku in puvi-backend/puvi-backend-main/modules/sku_outbound.py
+  - get_categories in puvi-backend/puvi-backend-main/modules/masters_crud.py
+  - get_subcategories in puvi-backend/puvi-backend-main/modules/masters_crud.py
   - ... and 10 more
 
 ### changes
-- Used by modules: tm_production_operations, tm_output_operations
+- Used by modules: tm_output_operations, tm_production_operations
 - Files: 2
 
 ### check_batch_dependencies
@@ -489,7 +489,7 @@ Tables used: app
 - Files: 2
 
 ### components
-- Used by modules: tm_production_operations, blending, tm_configs
+- Used by modules: tm_production_operations, tm_configs, blending
 - Files: 3
 
 ### config
@@ -538,9 +538,9 @@ Tables used: app
 - Used by modules: package_sizes, cost_management
 - Files: 2
 - Functions using this table:
-  - bulk_update_cost_elements in puvi-backend/puvi-backend-main/modules/cost_management.py
   - update_package_size in puvi-backend/puvi-backend-main/modules/package_sizes.py
   - bulk_update_package_sizes in puvi-backend/puvi-backend-main/modules/package_sizes.py
+  - bulk_update_cost_elements in puvi-backend/puvi-backend-main/modules/cost_management.py
 
 ### cost_details
 - Used by modules: batch_production
@@ -559,7 +559,7 @@ Tables used: app
   - get_cost_element_categories in puvi-backend/puvi-backend-main/modules/masters_crud.py
 
 ### cost_element_rate_history
-- Used by modules: masters_crud, db_utils, cost_management
+- Used by modules: cost_management, masters_crud, db_utils
 - Files: 3
 - Functions using this table:
   - get_rate_history in puvi-backend/puvi-backend-main/modules/cost_management.py
@@ -580,22 +580,22 @@ Tables used: app
   - get_usage_stats in puvi-backend/puvi-backend-main/modules/cost_management.py
 
 ### cost_elements
-- Used by modules: masters_crud, system_config, masters_common, batch_production, cost_management
+- Used by modules: cost_management, masters_crud, batch_production, system_config, masters_common
 - Files: 24
 
 ### cost_elements_master
-- Used by modules: masters_crud, sku_production, system_config, db_utils, masters_common, package_sizes, tm_production_operations, batch_production, cost_management
+- Used by modules: cost_management, masters_crud, batch_production, tm_production_operations, system_config, masters_common, sku_production, package_sizes, db_utils
 - Files: 9
 - Functions using this table:
-  - get_cost_elements_by_stage in puvi-backend/puvi-backend-main/modules/cost_management.py
-  - get_cost_elements_by_activity in puvi-backend/puvi-backend-main/modules/cost_management.py
-  - calculate_batch_costs in puvi-backend/puvi-backend-main/modules/cost_management.py
-  - get_validation_report in puvi-backend/puvi-backend-main/modules/cost_management.py
-  - get_batch_cost_summary in puvi-backend/puvi-backend-main/modules/cost_management.py
+  - get_batch_for_edit in puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
+  - standardize_select_value in puvi-backend/puvi-backend-main/modules/masters_common.py
+  - get_package_sizes in puvi-backend/puvi-backend-main/modules/package_sizes.py
+  - get_package_size in puvi-backend/puvi-backend-main/modules/package_sizes.py
+  - create_package_size in puvi-backend/puvi-backend-main/modules/package_sizes.py
   - ... and 23 more
 
 ### cost_override_log
-- Used by modules: db_utils, tm_configs, masters_common, cost_management
+- Used by modules: cost_management, tm_configs, masters_common, db_utils
 - Files: 4
 - Functions using this table:
   - save_batch_costs in puvi-backend/puvi-backend-main/modules/cost_management.py
@@ -607,7 +607,7 @@ Tables used: app
   - create_sku_production in puvi-backend/puvi-backend-main/modules/sku_production.py
 
 ### costs
-- Used by modules: sku_outbound, cost_management
+- Used by modules: cost_management, sku_outbound
 - Files: 2
 
 ### created_at
@@ -617,7 +617,7 @@ Tables used: app
   - create_sku_production in puvi-backend/puvi-backend-main/modules/sku_production.py
 
 ### csv
-- Used by modules: masters_crud, opening_balance
+- Used by modules: opening_balance, masters_crud
 - Files: 2
 - Functions using this table:
   - import_opening_balances in puvi-backend/puvi-backend-main/modules/opening_balance.py
@@ -631,7 +631,7 @@ Tables used: app
   - refresh_writeoff_metrics in puvi-backend/puvi-backend-main/modules/writeoff_analytics.py
 
 ### current_date
-- Used by modules: expiry_utils, sku_production
+- Used by modules: sku_production, expiry_utils
 - Files: 2
 - Functions using this table:
   - check_near_expiry_items in puvi-backend/puvi-backend-main/utils/expiry_utils.py
@@ -642,33 +642,33 @@ Tables used: app
 - Used by modules: sku_outbound, customers
 - Files: 2
 - Functions using this table:
-  - get_customer_all_locations in puvi-backend/puvi-backend-main/modules/sku_outbound.py
-  - get_outbound_history in puvi-backend/puvi-backend-main/modules/sku_outbound.py
-  - get_outbound_details in puvi-backend/puvi-backend-main/modules/sku_outbound.py
-  - trace_batch in puvi-backend/puvi-backend-main/modules/sku_outbound.py
-  - get_customer_ship_to_locations in puvi-backend/puvi-backend-main/modules/sku_outbound.py
+  - generate_ship_to_code in puvi-backend/puvi-backend-main/modules/customers.py
+  - get_customers in puvi-backend/puvi-backend-main/modules/customers.py
+  - get_customer_details in puvi-backend/puvi-backend-main/modules/customers.py
+  - delete_customer in puvi-backend/puvi-backend-main/modules/customers.py
+  - get_ship_to_locations in puvi-backend/puvi-backend-main/modules/customers.py
   - ... and 6 more
 
 ### customers
-- Used by modules: locations, customers, sku_outbound, tm_output_operations, app
+- Used by modules: app, customers, tm_output_operations, locations, sku_outbound
 - Files: 16
 - Functions using this table:
   - system_info in puvi-backend/puvi-backend-main/app.py
-  - get_customer_all_locations in puvi-backend/puvi-backend-main/modules/sku_outbound.py
-  - get_outbound_history in puvi-backend/puvi-backend-main/modules/sku_outbound.py
-  - get_outbound_details in puvi-backend/puvi-backend-main/modules/sku_outbound.py
-  - trace_batch in puvi-backend/puvi-backend-main/modules/sku_outbound.py
+  - get_outbound_for_edit in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
+  - list_outbounds_with_status in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
+  - generate_customer_code in puvi-backend/puvi-backend-main/modules/customers.py
+  - generate_ship_to_code in puvi-backend/puvi-backend-main/modules/customers.py
   - ... and 20 more
 
 ### database
-- Used by modules: masters_crud, sku_production, system_config, tm_input_operations, blending, traceability, masters_common, material_writeoff, cost_management
+- Used by modules: tm_input_operations, cost_management, masters_crud, system_config, masters_common, blending, material_writeoff, sku_production, traceability
 - Files: 9
 - Functions using this table:
   - generate_batch_traceable_code in puvi-backend/puvi-backend-main/utils/traceability.py
-  - get_oil_types_for_blending in puvi-backend/puvi-backend-main/modules/blending.py
-  - create_blend in puvi-backend/puvi-backend-main/modules/blending.py
-  - calculate_batch_costs in puvi-backend/puvi-backend-main/modules/cost_management.py
-  - create_sku_production in puvi-backend/puvi-backend-main/modules/sku_production.py
+  - get_field_classification in puvi-backend/puvi-backend-main/transaction_management/tm_input_operations.py
+  - standardize_select_value in puvi-backend/puvi-backend-main/modules/masters_common.py
+  - validate_field in puvi-backend/puvi-backend-main/modules/masters_common.py
+  - get_unified_writeoff_inventory in puvi-backend/puvi-backend-main/modules/material_writeoff.py
   - ... and 8 more
 
 ### date
@@ -678,7 +678,7 @@ Tables used: app
   - get_financial_year in puvi-backend/puvi-backend-main/utils/traceability.py
 
 ### datetime
-- Used by modules: expiry_utils, tm_input_operations, traceability, sku_outbound, tm_configs, cost_management, masters_crud, masters_common, inventory_utils, blending, package_sizes, tm_production_operations, tm_output_operations, sku_management, sku_production, opening_balance, date_utils, app, tm_main
+- Used by modules: cost_management, date_utils, masters_crud, tm_production_operations, masters_common, blending, sku_outbound, traceability, tm_input_operations, tm_configs, tm_main, expiry_utils, sku_production, app, opening_balance, inventory_utils, tm_output_operations, sku_management, package_sizes
 - Files: 19
 - Functions using this table:
   - calculate_expiry_date in puvi-backend/puvi-backend-main/utils/expiry_utils.py
@@ -689,15 +689,15 @@ Tables used: app
 - Files: 1
 
 ### days
-- Used by modules: masters_crud, sku_production, cost_management
+- Used by modules: masters_crud, cost_management, sku_production
 - Files: 3
 
 ### db_utils
-- Used by modules: purchase, tm_input_operations, sku_outbound, cost_management, masters_crud, customers, masters_common, material_writeoff, locations, blending, package_sizes, tm_production_operations, batch_production, tm_output_operations, writeoff_analytics, sku_management, sku_production, system_config, material_sales, opening_balance, app, tm_main
+- Used by modules: cost_management, purchase, material_writeoff, masters_crud, tm_production_operations, system_config, customers, masters_common, blending, locations, sku_outbound, tm_input_operations, tm_main, batch_production, writeoff_analytics, sku_production, app, material_sales, opening_balance, tm_output_operations, sku_management, package_sizes
 - Files: 22
 
 ### decimal
-- Used by modules: expiry_utils, validation, purchase, tm_input_operations, sku_outbound, cost_management, masters_crud, masters_common, inventory_utils, locations, blending, package_sizes, tm_production_operations, batch_production, tm_output_operations, writeoff_analytics, sku_management, sku_production, material_sales, opening_balance
+- Used by modules: cost_management, purchase, masters_crud, tm_production_operations, masters_common, blending, locations, sku_outbound, tm_input_operations, batch_production, writeoff_analytics, validation, expiry_utils, sku_production, material_sales, opening_balance, inventory_utils, tm_output_operations, sku_management, package_sizes
 - Files: 20
 
 ### decimal_places
@@ -725,7 +725,7 @@ Tables used: app
 - Files: 1
 
 ### dependencies
-- Used by modules: masters_crud, sku_management, locations, masters_common, tm_production_operations, tm_output_operations
+- Used by modules: masters_crud, tm_production_operations, masters_common, tm_output_operations, locations, sku_management
 - Files: 6
 
 ### dependency_details
@@ -743,15 +743,15 @@ Tables used: app
   - bulk_update_package_sizes in puvi-backend/puvi-backend-main/modules/package_sizes.py
 
 ### drying_loss
-- Used by modules: tm_production_operations, batch_production, tm_configs
+- Used by modules: tm_production_operations, tm_configs, batch_production
 - Files: 3
 
 ### edit_status
-- Used by modules: tm_production_operations, tm_configs, tm_output_operations
+- Used by modules: tm_output_operations, tm_production_operations, tm_configs
 - Files: 3
 
 ### editable_fields
-- Used by modules: tm_production_operations, tm_output_operations
+- Used by modules: tm_output_operations, tm_production_operations
 - Files: 2
 
 ### endpoints
@@ -767,27 +767,27 @@ Tables used: app
 - Files: 1
 
 ### errors
-- Used by modules: sku_management, masters_crud, locations, tm_input_operations, db_utils, customers, opening_balance, app
+- Used by modules: tm_input_operations, app, masters_crud, opening_balance, customers, locations, sku_management, db_utils
 - Files: 8
 
 ### existing
-- Used by modules: expiry_utils, traceability, package_sizes, tm_production_operations, opening_balance, batch_production, inventory_utils, cost_management
+- Used by modules: cost_management, batch_production, tm_production_operations, opening_balance, inventory_utils, expiry_utils, traceability, package_sizes
 - Files: 8
 - Functions using this table:
   - update_inventory in puvi-backend/puvi-backend-main/inventory_utils.py
   - get_next_batch_serial in puvi-backend/puvi-backend-main/utils/traceability.py
   - update_expiry_tracking in puvi-backend/puvi-backend-main/utils/expiry_utils.py
-  - save_opening_balances in puvi-backend/puvi-backend-main/modules/opening_balance.py
-  - import_opening_balances in puvi-backend/puvi-backend-main/modules/opening_balance.py
+  - update_batch in puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
+  - create_package_size in puvi-backend/puvi-backend-main/modules/package_sizes.py
   - ... and 5 more
 
 ### expiry
-- Used by modules: expiry_utils, sku_outbound, tm_output_operations
+- Used by modules: tm_output_operations, sku_outbound, expiry_utils
 - Files: 3
 - Functions using this table:
   - update_expiry_tracking in puvi-backend/puvi-backend-main/utils/expiry_utils.py
-  - create_outbound in puvi-backend/puvi-backend-main/modules/sku_outbound.py
   - delete_sku_production in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
+  - create_outbound in puvi-backend/puvi-backend-main/modules/sku_outbound.py
 
 ### expiry_details
 - Used by modules: sku_production
@@ -806,7 +806,7 @@ Tables used: app
 - Files: 1
 
 ### extended_costs
-- Used by modules: tm_production_operations, batch_production, cost_management
+- Used by modules: tm_production_operations, cost_management, batch_production
 - Files: 3
 
 ### failed_updates
@@ -843,7 +843,7 @@ Tables used: app
 - Files: 1
 
 ### flask
-- Used by modules: purchase, tm_input_operations, sku_outbound, cost_management, masters_crud, customers, material_writeoff, locations, blending, package_sizes, tm_production_operations, batch_production, tm_output_operations, writeoff_analytics, sku_management, sku_production, system_config, material_sales, opening_balance, app, tm_main
+- Used by modules: cost_management, purchase, material_writeoff, masters_crud, tm_production_operations, system_config, customers, blending, locations, sku_outbound, tm_input_operations, tm_main, batch_production, writeoff_analytics, sku_production, app, material_sales, opening_balance, tm_output_operations, sku_management, package_sizes
 - Files: 21
 
 ### flask_cors
@@ -861,7 +861,7 @@ Tables used: app
 - Files: 1
 
 ### frontend
-- Used by modules: batch_production, sku_production
+- Used by modules: sku_production, batch_production
 - Files: 2
 - Functions using this table:
   - create_sku_production in puvi-backend/puvi-backend-main/modules/sku_production.py
@@ -904,7 +904,7 @@ Tables used: app
 - Files: 2
 
 ### has_dependencies
-- Used by modules: masters_crud, locations, tm_input_operations, masters_common, tm_production_operations, tm_output_operations
+- Used by modules: tm_input_operations, masters_crud, tm_production_operations, masters_common, tm_output_operations, locations
 - Files: 6
 
 ### has_items
@@ -935,14 +935,14 @@ Tables used: app
   - parse_date in puvi-backend/puvi-backend-main/utils/date_utils.py
 
 ### if
-- Used by modules: tm_production_operations, masters_crud, tm_output_operations
+- Used by modules: tm_output_operations, tm_production_operations, masters_crud
 - Files: 3
 - Functions using this table:
-  - update_record in puvi-backend/puvi-backend-main/modules/masters_crud.py
   - update_sku_production in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
   - update_outbound in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
   - update_oil_cake_sale in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
   - update_batch in puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
+  - update_blend in puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
   - ... and 2 more
 
 ### immutable_allocation_fields
@@ -965,15 +965,15 @@ Tables used: app
 - Used by modules: material_writeoff, writeoff_analytics
 - Files: 2
 - Functions using this table:
-  - refresh_writeoff_metrics in puvi-backend/puvi-backend-main/modules/writeoff_analytics.py
   - add_sku_writeoff in puvi-backend/puvi-backend-main/modules/material_writeoff.py
   - add_writeoff in puvi-backend/puvi-backend-main/modules/material_writeoff.py
   - add_oilcake_writeoff in puvi-backend/puvi-backend-main/modules/material_writeoff.py
   - add_sludge_writeoff in puvi-backend/puvi-backend-main/modules/material_writeoff.py
+  - refresh_writeoff_metrics in puvi-backend/puvi-backend-main/modules/material_writeoff.py
   - ... and 1 more
 
 ### in
-- Used by modules: masters_crud, sku_management, package_sizes
+- Used by modules: package_sizes, masters_crud, sku_management
 - Files: 3
 - Functions using this table:
   - bulk_update_package_sizes in puvi-backend/puvi-backend-main/modules/package_sizes.py
@@ -991,14 +991,14 @@ Tables used: app
   - create_outbound in puvi-backend/puvi-backend-main/modules/sku_outbound.py
 
 ### inventory
-- Used by modules: masters_crud, purchase, sku_production, tm_input_operations, blending, db_utils, material_sales, tm_production_operations, opening_balance, batch_production, inventory_utils, material_writeoff
+- Used by modules: tm_input_operations, material_sales, batch_production, masters_crud, tm_production_operations, opening_balance, inventory_utils, purchase, blending, material_writeoff, sku_production, db_utils
 - Files: 14
 - Functions using this table:
   - update_inventory in puvi-backend/puvi-backend-main/inventory_utils.py
-  - initialize_system in puvi-backend/puvi-backend-main/modules/opening_balance.py
-  - close_financial_year in puvi-backend/puvi-backend-main/modules/opening_balance.py
+  - soft_delete_batch in puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
+  - soft_delete_blend in puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
+  - create_purchase_return in puvi-backend/puvi-backend-main/transaction_management/tm_input_operations.py
   - add_material_sale in puvi-backend/puvi-backend-main/modules/material_sales.py
-  - get_batches_for_oil_type in puvi-backend/puvi-backend-main/modules/blending.py
   - ... and 13 more
 
 ### inventory_items
@@ -1020,7 +1020,7 @@ Tables used: app
   - calculate_recommended_weights in puvi-backend/puvi-backend-main/modules/sku_management.py
 
 ### issues
-- Used by modules: masters_crud, tm_input_operations, blending
+- Used by modules: tm_input_operations, masters_crud, blending
 - Files: 3
 - Functions using this table:
   - get_batches_for_oil_type in puvi-backend/puvi-backend-main/modules/blending.py
@@ -1034,7 +1034,7 @@ Tables used: app
 - Files: 1
 
 ### items
-- Used by modules: tm_main, purchase, sku_production, tm_input_operations, sku_outbound, tm_output_operations, tm_configs, material_writeoff
+- Used by modules: tm_input_operations, tm_configs, tm_main, purchase, material_writeoff, tm_output_operations, sku_outbound, sku_production
 - Files: 8
 
 ### javascript
@@ -1103,7 +1103,7 @@ Tables used: app
 - Files: 2
 
 ### location
-- Used by modules: expiry_utils, sku_outbound, locations
+- Used by modules: locations, sku_outbound, expiry_utils
 - Files: 3
 - Functions using this table:
   - update_expiry_tracking_on_transfer in puvi-backend/puvi-backend-main/utils/expiry_utils.py
@@ -1111,18 +1111,18 @@ Tables used: app
   - check_location_dependencies in puvi-backend/puvi-backend-main/modules/locations.py
 
 ### locations
-- Used by modules: sku_outbound, app, locations
+- Used by modules: app, locations, sku_outbound
 - Files: 11
 
 ### locations_master
-- Used by modules: expiry_utils, sku_production, locations, sku_outbound, tm_output_operations, app
+- Used by modules: app, tm_output_operations, locations, sku_outbound, sku_production, expiry_utils
 - Files: 6
 - Functions using this table:
   - system_info in puvi-backend/puvi-backend-main/app.py
   - check_near_expiry_items in puvi-backend/puvi-backend-main/utils/expiry_utils.py
   - get_fefo_allocation in puvi-backend/puvi-backend-main/utils/expiry_utils.py
   - repair_missing_locations in puvi-backend/puvi-backend-main/utils/expiry_utils.py
-  - create_sku_production in puvi-backend/puvi-backend-main/modules/sku_production.py
+  - get_outbound_for_edit in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
   - ... and 21 more
 
 ### logistics_costs
@@ -1150,12 +1150,12 @@ Tables used: app
 - Files: 51
 
 ### masters_audit_log
-- Used by modules: db_utils, sku_management, masters_common, opening_balance
+- Used by modules: opening_balance, sku_management, masters_common, db_utils
 - Files: 4
 - Functions using this table:
+  - log_audit in puvi-backend/puvi-backend-main/modules/masters_common.py
   - initialize_system in puvi-backend/puvi-backend-main/modules/opening_balance.py
   - close_financial_year in puvi-backend/puvi-backend-main/modules/opening_balance.py
-  - log_audit in puvi-backend/puvi-backend-main/modules/masters_common.py
   - update_sku in puvi-backend/puvi-backend-main/modules/sku_management.py
   - bulk_update_weights in puvi-backend/puvi-backend-main/modules/sku_management.py
 
@@ -1164,12 +1164,12 @@ Tables used: app
 - Files: 1
 
 ### material
-- Used by modules: masters_crud, batch_production, purchase
+- Used by modules: purchase, masters_crud, batch_production
 - Files: 3
 - Functions using this table:
   - add_batch in puvi-backend/puvi-backend-main/modules/batch_production.py
-  - add_purchase in puvi-backend/puvi-backend-main/modules/purchase.py
   - apply_oil_suggestions in puvi-backend/puvi-backend-main/modules/masters_crud.py
+  - add_purchase in puvi-backend/puvi-backend-main/modules/purchase.py
 
 ### material_categories
 - Used by modules: system_config, masters_common
@@ -1192,7 +1192,7 @@ Tables used: app
 - Files: 1
 
 ### material_tags
-- Used by modules: purchase, masters_common
+- Used by modules: masters_common, purchase
 - Files: 2
 - Functions using this table:
   - standardize_select_value in puvi-backend/puvi-backend-main/modules/masters_common.py
@@ -1200,25 +1200,25 @@ Tables used: app
   - create_material in puvi-backend/puvi-backend-main/modules/purchase.py
 
 ### material_writeoffs
-- Used by modules: tm_main, tm_input_operations, db_utils, masters_common, opening_balance, writeoff_analytics, tm_configs, material_writeoff
+- Used by modules: tm_input_operations, tm_configs, tm_main, writeoff_analytics, opening_balance, masters_common, material_writeoff, db_utils
 - Files: 8
 - Functions using this table:
-  - get_system_status in puvi-backend/puvi-backend-main/modules/opening_balance.py
-  - initialize_system in puvi-backend/puvi-backend-main/modules/opening_balance.py
-  - get_writeoff_dashboard in puvi-backend/puvi-backend-main/modules/writeoff_analytics.py
-  - get_writeoff_report in puvi-backend/puvi-backend-main/modules/writeoff_analytics.py
+  - adjust_writeoff in puvi-backend/puvi-backend-main/transaction_management/tm_input_operations.py
+  - list_writeoffs_with_status in puvi-backend/puvi-backend-main/transaction_management/tm_input_operations.py
+  - get_writeoff_for_adjustment in puvi-backend/puvi-backend-main/transaction_management/tm_input_operations.py
   - standardize_select_value in puvi-backend/puvi-backend-main/modules/masters_common.py
+  - add_sku_writeoff in puvi-backend/puvi-backend-main/modules/material_writeoff.py
   - ... and 10 more
 
 ### materials
-- Used by modules: masters_crud, purchase, sku_production, system_config, tm_input_operations, blending, db_utils, traceability, masters_common, tm_production_operations, opening_balance, batch_production, tm_output_operations, writeoff_analytics, app, material_writeoff
+- Used by modules: tm_input_operations, app, masters_crud, batch_production, writeoff_analytics, tm_production_operations, opening_balance, system_config, masters_common, purchase, material_writeoff, tm_output_operations, blending, sku_production, traceability, db_utils
 - Files: 27
 - Functions using this table:
   - system_info in puvi-backend/puvi-backend-main/app.py
   - generate_purchase_traceable_code in puvi-backend/puvi-backend-main/utils/traceability.py
   - generate_batch_traceable_code in puvi-backend/puvi-backend-main/utils/traceability.py
   - generate_batch_traceable_code_alternative in puvi-backend/puvi-backend-main/utils/traceability.py
-  - get_materials_for_opening in puvi-backend/puvi-backend-main/modules/opening_balance.py
+  - get_sku_production_for_edit in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
   - ... and 42 more
 
 ### medium_confidence_suggestions
@@ -1244,7 +1244,7 @@ Tables used: app
 - Files: 1
 
 ### modules
-- Used by modules: masters_crud, app, tm_main
+- Used by modules: app, masters_crud, tm_main
 - Files: 3
 
 ### month_writeoffs
@@ -1290,7 +1290,7 @@ Tables used: app
   - add_material_sale in puvi-backend/puvi-backend-main/modules/material_sales.py
 
 ### net_loss
-- Used by modules: tm_input_operations, tm_configs, material_writeoff, writeoff_analytics
+- Used by modules: material_writeoff, tm_input_operations, tm_configs, writeoff_analytics
 - Files: 4
 
 ### new_location_id
@@ -1308,7 +1308,7 @@ Tables used: app
 - Files: 1
 
 ### notes
-- Used by modules: sku_production, locations, tm_input_operations, masters_common, material_sales, sku_outbound, tm_production_operations, batch_production, opening_balance, tm_output_operations, writeoff_analytics, tm_configs, material_writeoff, cost_management
+- Used by modules: tm_input_operations, cost_management, tm_configs, material_sales, batch_production, writeoff_analytics, tm_production_operations, opening_balance, masters_common, material_writeoff, tm_output_operations, locations, sku_outbound, sku_production
 - Files: 14
 
 ### numbers
@@ -1316,27 +1316,27 @@ Tables used: app
 - Files: 1
 
 ### oil
-- Used by modules: tm_output_operations, tm_production_operations, sku_production, material_writeoff
+- Used by modules: material_writeoff, tm_output_operations, tm_production_operations, sku_production
 - Files: 11
 - Functions using this table:
-  - extract_variety_code_from_oil_source in puvi-backend/puvi-backend-main/modules/sku_production.py
-  - add_oilcake_writeoff in puvi-backend/puvi-backend-main/modules/material_writeoff.py
   - update_oil_cake_sale in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
   - update_batch in puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
+  - add_oilcake_writeoff in puvi-backend/puvi-backend-main/modules/material_writeoff.py
+  - extract_variety_code_from_oil_source in puvi-backend/puvi-backend-main/modules/sku_production.py
 
 ### oil_allocations
 - Used by modules: tm_output_operations, sku_production
 - Files: 2
 
 ### oil_cake_inventory
-- Used by modules: db_utils, material_sales, tm_production_operations, batch_production, tm_output_operations, material_writeoff
+- Used by modules: material_sales, batch_production, tm_production_operations, material_writeoff, tm_output_operations, db_utils
 - Files: 7
 - Functions using this table:
+  - soft_delete_oil_cake_sale in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
+  - update_batch in puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
+  - soft_delete_batch in puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
   - get_material_sales_inventory in puvi-backend/puvi-backend-main/modules/material_sales.py
   - add_material_sale in puvi-backend/puvi-backend-main/modules/material_sales.py
-  - get_oil_cake_rates in puvi-backend/puvi-backend-main/modules/batch_production.py
-  - add_batch in puvi-backend/puvi-backend-main/modules/batch_production.py
-  - get_unified_writeoff_inventory in puvi-backend/puvi-backend-main/modules/material_writeoff.py
   - ... and 5 more
 
 ### oil_cake_rate_master
@@ -1346,24 +1346,24 @@ Tables used: app
   - get_oil_cake_rates in puvi-backend/puvi-backend-main/modules/batch_production.py
 
 ### oil_cake_sale_allocations
-- Used by modules: db_utils, material_sales, tm_production_operations, tm_output_operations, tm_configs
+- Used by modules: tm_configs, material_sales, tm_production_operations, tm_output_operations, db_utils
 - Files: 5
 - Functions using this table:
-  - add_material_sale in puvi-backend/puvi-backend-main/modules/material_sales.py
-  - get_material_sales_history in puvi-backend/puvi-backend-main/modules/material_sales.py
   - get_oil_cake_sale_for_edit in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
   - soft_delete_oil_cake_sale in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
   - check_batch_dependencies in puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
-
-### oil_cake_sales
-- Used by modules: db_utils, material_sales, batch_production, tm_output_operations, tm_configs, tm_main
-- Files: 7
-- Functions using this table:
   - add_material_sale in puvi-backend/puvi-backend-main/modules/material_sales.py
   - get_material_sales_history in puvi-backend/puvi-backend-main/modules/material_sales.py
-  - get_oil_cake_rates in puvi-backend/puvi-backend-main/modules/batch_production.py
+
+### oil_cake_sales
+- Used by modules: tm_configs, material_sales, tm_main, batch_production, tm_output_operations, db_utils
+- Files: 7
+- Functions using this table:
   - check_oil_cake_sale_dependencies in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
   - get_oil_cake_sale_for_edit in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
+  - update_oil_cake_sale in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
+  - soft_delete_oil_cake_sale in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
+  - list_oil_cake_sales_with_status in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
   - ... and 3 more
 
 ### oil_products
@@ -1385,7 +1385,7 @@ Tables used: app
   - get_production_flow in puvi-backend/puvi-backend-main/modules/masters_crud.py
 
 ### oil_types
-- Used by modules: system_config, blending, material_sales, batch_production, material_writeoff
+- Used by modules: material_sales, batch_production, system_config, blending, material_writeoff
 - Files: 7
 
 ### oil_used_liters
@@ -1413,7 +1413,7 @@ Tables used: app
   - save_opening_balances in puvi-backend/puvi-backend-main/modules/opening_balance.py
 
 ### opening_balances
-- Used by modules: db_utils, opening_balance
+- Used by modules: opening_balance, db_utils
 - Files: 2
 - Functions using this table:
   - get_system_status in puvi-backend/puvi-backend-main/modules/opening_balance.py
@@ -1424,15 +1424,15 @@ Tables used: app
   - ... and 2 more
 
 ### operation
-- Used by modules: tm_main, customers, locations
+- Used by modules: locations, customers, tm_main
 - Files: 3
 - Functions using this table:
+  - update_transaction in puvi-backend/puvi-backend-main/transaction_management/tm_main.py
   - validate_customer_data in puvi-backend/puvi-backend-main/modules/customers.py
   - validate_location_data in puvi-backend/puvi-backend-main/modules/locations.py
-  - update_transaction in puvi-backend/puvi-backend-main/transaction_management/tm_main.py
 
 ### options
-- Used by modules: masters_crud, masters_common, app, package_sizes
+- Used by modules: masters_crud, package_sizes, app, masters_common
 - Files: 4
 
 ### origins
@@ -1467,7 +1467,7 @@ Tables used: app
 - Files: 1
 
 ### outbounds
-- Used by modules: sku_outbound, tm_output_operations, app, tm_main
+- Used by modules: tm_output_operations, app, sku_outbound, tm_main
 - Files: 4
 
 ### outsourced
@@ -1481,7 +1481,7 @@ Tables used: app
 - Files: 1
 
 ### package
-- Used by modules: sku_management, package_sizes
+- Used by modules: package_sizes, sku_management
 - Files: 2
 - Functions using this table:
   - create_package_size in puvi-backend/puvi-backend-main/modules/package_sizes.py
@@ -1491,18 +1491,18 @@ Tables used: app
   - calculate_oil_weight in puvi-backend/puvi-backend-main/modules/sku_management.py
 
 ### package_sizes
-- Used by modules: system_config, package_sizes
+- Used by modules: package_sizes, system_config
 - Files: 2
 
 ### package_sizes_master
-- Used by modules: masters_crud, sku_production, db_utils, masters_common, package_sizes
+- Used by modules: masters_crud, masters_common, sku_production, package_sizes, db_utils
 - Files: 5
 - Functions using this table:
-  - create_sku_production in puvi-backend/puvi-backend-main/modules/sku_production.py
-  - create_production_plan in puvi-backend/puvi-backend-main/modules/sku_production.py
   - get_package_sizes in puvi-backend/puvi-backend-main/modules/package_sizes.py
   - get_package_size in puvi-backend/puvi-backend-main/modules/package_sizes.py
   - create_package_size in puvi-backend/puvi-backend-main/modules/package_sizes.py
+  - update_package_size in puvi-backend/puvi-backend-main/modules/package_sizes.py
+  - delete_package_size in puvi-backend/puvi-backend-main/modules/package_sizes.py
   - ... and 6 more
 
 ### packaged
@@ -1524,11 +1524,11 @@ Tables used: app
 - Files: 2
 
 ### parameters
-- Used by modules: sku_outbound, masters_crud, cost_management
+- Used by modules: cost_management, sku_outbound, masters_crud
 - Files: 3
 - Functions using this table:
-  - get_validation_report in puvi-backend/puvi-backend-main/modules/cost_management.py
   - get_sales_summary in puvi-backend/puvi-backend-main/modules/sku_outbound.py
+  - get_validation_report in puvi-backend/puvi-backend-main/modules/cost_management.py
   - cost_elements_validation_report in puvi-backend/puvi-backend-main/modules/masters_crud.py
 
 ### payment_notes
@@ -1548,7 +1548,7 @@ Tables used: app
 - Files: 1
 
 ### permissions
-- Used by modules: tm_production_operations, tm_output_operations, tm_main
+- Used by modules: tm_output_operations, tm_production_operations, tm_main
 - Files: 3
 
 ### prev_month_writeoffs
@@ -1559,8 +1559,8 @@ Tables used: app
 - Used by modules: tm_input_operations, blending
 - Files: 2
 - Functions using this table:
-  - get_batches_for_oil_type in puvi-backend/puvi-backend-main/modules/blending.py
   - validate_purchase_return in puvi-backend/puvi-backend-main/transaction_management/tm_input_operations.py
+  - get_batches_for_oil_type in puvi-backend/puvi-backend-main/modules/blending.py
 
 ### process_loss
 - Used by modules: writeoff_analytics
@@ -1595,7 +1595,7 @@ Tables used: app
 - Files: 1
 
 ### production_units
-- Used by modules: db_utils, traceability
+- Used by modules: traceability, db_utils
 - Files: 2
 - Functions using this table:
   - generate_batch_traceable_code in puvi-backend/puvi-backend-main/utils/traceability.py
@@ -1603,7 +1603,7 @@ Tables used: app
   - generate_blend_traceable_code in puvi-backend/puvi-backend-main/utils/traceability.py
 
 ### productions
-- Used by modules: sku_management, sku_production, tm_output_operations, app, tm_main
+- Used by modules: app, tm_main, tm_output_operations, sku_production, sku_management
 - Files: 5
 
 ### products
@@ -1621,14 +1621,14 @@ Tables used: app
 - Files: 1
 
 ### purchase_items
-- Used by modules: purchase, tm_input_operations, db_utils, masters_common, batch_production, tm_configs
+- Used by modules: tm_input_operations, tm_configs, batch_production, masters_common, purchase, db_utils
 - Files: 6
 - Functions using this table:
-  - get_seeds_for_batch in puvi-backend/puvi-backend-main/modules/batch_production.py
-  - add_batch in puvi-backend/puvi-backend-main/modules/batch_production.py
+  - validate_purchase_return in puvi-backend/puvi-backend-main/transaction_management/tm_input_operations.py
+  - create_purchase_return in puvi-backend/puvi-backend-main/transaction_management/tm_input_operations.py
+  - reverse_and_correct_purchase in puvi-backend/puvi-backend-main/transaction_management/tm_input_operations.py
+  - get_purchase_for_correction in puvi-backend/puvi-backend-main/transaction_management/tm_input_operations.py
   - standardize_select_value in puvi-backend/puvi-backend-main/modules/masters_common.py
-  - add_purchase in puvi-backend/puvi-backend-main/modules/purchase.py
-  - get_purchase_history in puvi-backend/puvi-backend-main/modules/purchase.py
   - ... and 4 more
 
 ### purchase_return_items
@@ -1643,22 +1643,22 @@ Tables used: app
 - Used by modules: tm_input_operations, tm_main
 - Files: 2
 - Functions using this table:
+  - get_transaction_stats in puvi-backend/puvi-backend-main/transaction_management/tm_main.py
   - validate_purchase_return in puvi-backend/puvi-backend-main/transaction_management/tm_input_operations.py
   - create_purchase_return in puvi-backend/puvi-backend-main/transaction_management/tm_input_operations.py
   - list_purchases_with_correction_status in puvi-backend/puvi-backend-main/transaction_management/tm_input_operations.py
   - list_purchase_returns in puvi-backend/puvi-backend-main/transaction_management/tm_input_operations.py
-  - get_purchase_for_correction in puvi-backend/puvi-backend-main/transaction_management/tm_input_operations.py
   - ... and 3 more
 
 ### purchases
-- Used by modules: purchase, sku_production, tm_input_operations, blending, db_utils, masters_common, opening_balance, batch_production, tm_output_operations, tm_configs, app, tm_main
+- Used by modules: tm_input_operations, app, tm_configs, tm_main, batch_production, opening_balance, masters_common, purchase, blending, tm_output_operations, sku_production, db_utils
 - Files: 16
 - Functions using this table:
   - system_info in puvi-backend/puvi-backend-main/app.py
-  - get_system_status in puvi-backend/puvi-backend-main/modules/opening_balance.py
-  - initialize_system in puvi-backend/puvi-backend-main/modules/opening_balance.py
-  - get_batches_for_oil_type in puvi-backend/puvi-backend-main/modules/blending.py
-  - get_production_summary_report in puvi-backend/puvi-backend-main/modules/sku_production.py
+  - mark_upstream_boundary_crossed in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
+  - validate_purchase_return in puvi-backend/puvi-backend-main/transaction_management/tm_input_operations.py
+  - create_purchase_return in puvi-backend/puvi-backend-main/transaction_management/tm_input_operations.py
+  - check_reversal_possibility in puvi-backend/puvi-backend-main/transaction_management/tm_input_operations.py
   - ... and 14 more
 
 ### quantity_needed
@@ -1670,14 +1670,14 @@ Tables used: app
 - Files: 1
 
 ### query
-- Used by modules: masters_crud, sku_management, locations, tm_input_operations, customers, masters_common, package_sizes, tm_production_operations, tm_output_operations
+- Used by modules: tm_input_operations, masters_crud, tm_production_operations, customers, masters_common, tm_output_operations, locations, sku_management, package_sizes
 - Files: 9
 - Functions using this table:
-  - update_package_size in puvi-backend/puvi-backend-main/modules/package_sizes.py
-  - soft_delete_record in puvi-backend/puvi-backend-main/modules/masters_common.py
-  - restore_record in puvi-backend/puvi-backend-main/modules/masters_common.py
-  - update_customer in puvi-backend/puvi-backend-main/modules/customers.py
-  - update_sku in puvi-backend/puvi-backend-main/modules/sku_management.py
+  - update_sku_production in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
+  - update_outbound in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
+  - update_oil_cake_sale in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
+  - update_batch in puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
+  - update_blend in puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
   - ... and 9 more
 
 ### r
@@ -1695,7 +1695,7 @@ Tables used: app
 - Files: 1
 
 ### rates
-- Used by modules: system_config, batch_production, masters_crud
+- Used by modules: system_config, masters_crud, batch_production
 - Files: 3
 - Functions using this table:
   - bulk_update_cost_elements in puvi-backend/puvi-backend-main/modules/masters_crud.py
@@ -1705,7 +1705,7 @@ Tables used: app
 - Files: 1
 
 ### reasons
-- Used by modules: system_config, tm_input_operations, material_writeoff
+- Used by modules: material_writeoff, tm_input_operations, system_config
 - Files: 3
 
 ### recent
@@ -1733,7 +1733,7 @@ Tables used: app
   - create_record in puvi-backend/puvi-backend-main/modules/masters_crud.py
 
 ### records
-- Used by modules: expiry_utils, masters_crud, tm_main
+- Used by modules: masters_crud, expiry_utils, tm_main
 - Files: 3
 - Functions using this table:
   - repair_missing_locations in puvi-backend/puvi-backend-main/utils/expiry_utils.py
@@ -1743,11 +1743,11 @@ Tables used: app
 - Files: 1
 
 ### remaining
-- Used by modules: sku_outbound, material_writeoff
+- Used by modules: material_writeoff, sku_outbound
 - Files: 2
 - Functions using this table:
-  - update_expiry_tracking_quantity in puvi-backend/puvi-backend-main/modules/sku_outbound.py
   - add_sku_writeoff in puvi-backend/puvi-backend-main/modules/material_writeoff.py
+  - update_expiry_tracking_quantity in puvi-backend/puvi-backend-main/modules/sku_outbound.py
 
 ### remarks
 - Used by modules: tm_production_operations, tm_configs
@@ -1758,17 +1758,17 @@ Tables used: app
 - Files: 1
 
 ### report_period_days
-- Used by modules: masters_crud, cost_management
+- Used by modules: cost_management, masters_crud
 - Files: 2
 
 ### request
-- Used by modules: masters_crud, tm_input_operations, opening_balance, tm_main
+- Used by modules: tm_input_operations, opening_balance, masters_crud, tm_main
 - Files: 4
 - Functions using this table:
+  - get_user_from_request in puvi-backend/puvi-backend-main/transaction_management/tm_main.py
+  - adjust_writeoff in puvi-backend/puvi-backend-main/transaction_management/tm_input_operations.py
   - import_opening_balances in puvi-backend/puvi-backend-main/modules/opening_balance.py
   - import_from_csv in puvi-backend/puvi-backend-main/modules/masters_crud.py
-  - adjust_writeoff in puvi-backend/puvi-backend-main/transaction_management/tm_input_operations.py
-  - get_user_from_request in puvi-backend/puvi-backend-main/transaction_management/tm_main.py
 
 ### required_elements
 - Used by modules: masters_crud
@@ -1805,7 +1805,7 @@ Tables used: app
 - Files: 3
 
 ### sales
-- Used by modules: masters_crud, material_sales, sku_outbound, tm_output_operations, app, tm_main
+- Used by modules: app, material_sales, tm_main, masters_crud, tm_output_operations, sku_outbound
 - Files: 6
 
 ### same
@@ -1857,7 +1857,7 @@ Tables used: app
 - Files: 1
 
 ### seeds
-- Used by modules: masters_crud, batch_production, purchase
+- Used by modules: purchase, masters_crud, batch_production
 - Files: 3
 
 ### sequence_sync_status
@@ -1865,7 +1865,7 @@ Tables used: app
 - Files: 1
 
 ### serial_number_tracking
-- Used by modules: opening_balance, traceability
+- Used by modules: traceability, opening_balance
 - Files: 2
 - Functions using this table:
   - get_next_serial in puvi-backend/puvi-backend-main/utils/traceability.py
@@ -1876,7 +1876,7 @@ Tables used: app
 - Files: 1
 
 ### set
-- Used by modules: sku_outbound, opening_balance, traceability
+- Used by modules: traceability, opening_balance, sku_outbound
 - Files: 3
 - Functions using this table:
   - get_next_serial in puvi-backend/puvi-backend-main/utils/traceability.py
@@ -1890,7 +1890,7 @@ Tables used: app
 - Files: 1
 
 ### shelf_life_months
-- Used by modules: sku_management, sku_production
+- Used by modules: sku_production, sku_management
 - Files: 2
 
 ### ship_to_locations
@@ -1904,14 +1904,14 @@ Tables used: app
   - update_package_size in puvi-backend/puvi-backend-main/modules/package_sizes.py
 
 ### sku
-- Used by modules: system_config, sku_outbound, batch_production, tm_output_operations, material_writeoff
+- Used by modules: batch_production, system_config, material_writeoff, tm_output_operations, sku_outbound
 - Files: 59
 - Functions using this table:
-  - get_oil_types in puvi-backend/puvi-backend-main/modules/batch_production.py
-  - get_config in puvi-backend/puvi-backend-main/modules/system_config.py
-  - get_gst_rate_for_sku in puvi-backend/puvi-backend-main/modules/sku_outbound.py
-  - add_sku_writeoff in puvi-backend/puvi-backend-main/modules/material_writeoff.py
   - update_sku_production in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
+  - delete_sku_production in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
+  - add_sku_writeoff in puvi-backend/puvi-backend-main/modules/material_writeoff.py
+  - get_gst_rate_for_sku in puvi-backend/puvi-backend-main/modules/sku_outbound.py
+  - get_oil_types in puvi-backend/puvi-backend-main/modules/batch_production.py
   - ... and 1 more
 
 ### sku_allocations
@@ -1919,7 +1919,7 @@ Tables used: app
 - Files: 1
 
 ### sku_bom_details
-- Used by modules: db_utils, sku_management, sku_production
+- Used by modules: sku_management, sku_production, db_utils
 - Files: 3
 - Functions using this table:
   - create_sku_production in puvi-backend/puvi-backend-main/modules/sku_production.py
@@ -1927,7 +1927,7 @@ Tables used: app
   - delete_sku in puvi-backend/puvi-backend-main/modules/sku_management.py
 
 ### sku_bom_master
-- Used by modules: db_utils, sku_management, sku_production
+- Used by modules: sku_management, sku_production, db_utils
 - Files: 3
 - Functions using this table:
   - create_sku_production in puvi-backend/puvi-backend-main/modules/sku_production.py
@@ -1937,7 +1937,7 @@ Tables used: app
   - delete_sku in puvi-backend/puvi-backend-main/modules/sku_management.py
 
 ### sku_cost_overrides
-- Used by modules: db_utils, sku_production
+- Used by modules: sku_production, db_utils
 - Files: 2
 - Functions using this table:
   - create_sku_production in puvi-backend/puvi-backend-main/modules/sku_production.py
@@ -1947,7 +1947,7 @@ Tables used: app
 - Files: 1
 
 ### sku_expiry_tracking
-- Used by modules: expiry_utils, sku_production, locations, db_utils, sku_outbound, tm_output_operations
+- Used by modules: tm_output_operations, locations, sku_outbound, sku_production, expiry_utils, db_utils
 - Files: 6
 - Functions using this table:
   - check_near_expiry_items in puvi-backend/puvi-backend-main/utils/expiry_utils.py
@@ -1958,37 +1958,37 @@ Tables used: app
   - ... and 8 more
 
 ### sku_inventory
-- Used by modules: expiry_utils, sku_production, locations, tm_input_operations, db_utils, sku_outbound, tm_output_operations, material_writeoff
+- Used by modules: tm_input_operations, material_writeoff, tm_output_operations, locations, sku_outbound, expiry_utils, sku_production, db_utils
 - Files: 8
 - Functions using this table:
   - repair_missing_locations in puvi-backend/puvi-backend-main/utils/expiry_utils.py
-  - create_sku_production in puvi-backend/puvi-backend-main/modules/sku_production.py
-  - check_sku_availability in puvi-backend/puvi-backend-main/modules/sku_outbound.py
-  - deplete_inventory_atomic in puvi-backend/puvi-backend-main/modules/sku_outbound.py
-  - add_inventory_atomic in puvi-backend/puvi-backend-main/modules/sku_outbound.py
+  - delete_sku_production in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
+  - get_writeoff_for_adjustment in puvi-backend/puvi-backend-main/transaction_management/tm_input_operations.py
+  - get_unified_writeoff_inventory in puvi-backend/puvi-backend-main/modules/material_writeoff.py
+  - get_sku_for_writeoff in puvi-backend/puvi-backend-main/modules/material_writeoff.py
   - ... and 8 more
 
 ### sku_master
-- Used by modules: expiry_utils, sku_management, masters_crud, sku_production, system_config, tm_input_operations, db_utils, package_sizes, sku_outbound, batch_production, tm_output_operations, app, material_writeoff
+- Used by modules: tm_input_operations, app, masters_crud, batch_production, system_config, material_writeoff, tm_output_operations, sku_outbound, expiry_utils, sku_production, package_sizes, sku_management, db_utils
 - Files: 13
 - Functions using this table:
   - system_info in puvi-backend/puvi-backend-main/app.py
   - check_near_expiry_items in puvi-backend/puvi-backend-main/utils/expiry_utils.py
-  - get_current_mrp in puvi-backend/puvi-backend-main/modules/sku_production.py
-  - create_sku_production in puvi-backend/puvi-backend-main/modules/sku_production.py
-  - get_production_history in puvi-backend/puvi-backend-main/modules/sku_production.py
+  - get_sku_production_for_edit in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
+  - get_outbound_for_edit in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
+  - list_sku_productions_with_status in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
   - ... and 28 more
 
 ### sku_material_consumption
-- Used by modules: tm_output_operations, db_utils, sku_production
+- Used by modules: tm_output_operations, sku_production, db_utils
 - Files: 3
 - Functions using this table:
+  - get_sku_production_for_edit in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
   - create_sku_production in puvi-backend/puvi-backend-main/modules/sku_production.py
   - get_production_summary_report in puvi-backend/puvi-backend-main/modules/sku_production.py
-  - get_sku_production_for_edit in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
 
 ### sku_mrp_history
-- Used by modules: db_utils, sku_management, sku_production
+- Used by modules: sku_management, sku_production, db_utils
 - Files: 3
 - Functions using this table:
   - get_mrp_history in puvi-backend/puvi-backend-main/modules/sku_production.py
@@ -1998,51 +1998,51 @@ Tables used: app
   - delete_sku in puvi-backend/puvi-backend-main/modules/sku_management.py
 
 ### sku_oil_allocation
-- Used by modules: sku_production, db_utils, tm_production_operations, tm_output_operations, tm_configs
+- Used by modules: tm_configs, tm_production_operations, tm_output_operations, sku_production, db_utils
 - Files: 5
 - Functions using this table:
-  - create_sku_production in puvi-backend/puvi-backend-main/modules/sku_production.py
-  - get_production_summary_report in puvi-backend/puvi-backend-main/modules/sku_production.py
-  - create_production_plan in puvi-backend/puvi-backend-main/modules/sku_production.py
-  - allocate_oil_for_production in puvi-backend/puvi-backend-main/modules/sku_production.py
   - mark_upstream_boundary_crossed in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
+  - get_sku_production_for_edit in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
+  - check_batch_dependencies in puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
+  - check_blend_dependencies in puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
+  - list_batches_with_status in puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
   - ... and 5 more
 
 ### sku_outbound
-- Used by modules: locations, customers, sku_outbound, tm_output_operations, app
+- Used by modules: app, customers, tm_output_operations, locations, sku_outbound
 - Files: 5
 - Functions using this table:
   - system_info in puvi-backend/puvi-backend-main/app.py
-  - generate_outbound_code in puvi-backend/puvi-backend-main/modules/sku_outbound.py
-  - create_outbound in puvi-backend/puvi-backend-main/modules/sku_outbound.py
-  - get_outbound_history in puvi-backend/puvi-backend-main/modules/sku_outbound.py
-  - get_outbound_details in puvi-backend/puvi-backend-main/modules/sku_outbound.py
+  - mark_upstream_boundary_crossed in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
+  - check_outbound_dependencies in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
+  - get_outbound_for_edit in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
+  - update_outbound in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
   - ... and 15 more
 
 ### sku_outbound_items
-- Used by modules: sku_outbound, tm_configs, tm_output_operations
+- Used by modules: tm_output_operations, sku_outbound, tm_configs
 - Files: 3
 - Functions using this table:
-  - create_outbound in puvi-backend/puvi-backend-main/modules/sku_outbound.py
-  - get_outbound_history in puvi-backend/puvi-backend-main/modules/sku_outbound.py
-  - get_outbound_details in puvi-backend/puvi-backend-main/modules/sku_outbound.py
-  - trace_batch in puvi-backend/puvi-backend-main/modules/sku_outbound.py
-  - get_outbound_stats in puvi-backend/puvi-backend-main/modules/sku_outbound.py
+  - mark_upstream_boundary_crossed in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
+  - check_sku_production_dependencies in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
+  - get_outbound_for_edit in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
+  - delete_outbound in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
+  - list_sku_productions_with_status in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
   - ... and 6 more
 
 ### sku_production
-- Used by modules: expiry_utils, sku_management, sku_production, db_utils, sku_outbound, tm_output_operations, app, material_writeoff
+- Used by modules: app, material_writeoff, tm_output_operations, sku_outbound, expiry_utils, sku_production, sku_management, db_utils
 - Files: 8
 - Functions using this table:
   - system_info in puvi-backend/puvi-backend-main/app.py
   - check_near_expiry_items in puvi-backend/puvi-backend-main/utils/expiry_utils.py
   - get_fefo_allocation in puvi-backend/puvi-backend-main/utils/expiry_utils.py
-  - create_sku_production in puvi-backend/puvi-backend-main/modules/sku_production.py
-  - get_production_history in puvi-backend/puvi-backend-main/modules/sku_production.py
+  - mark_upstream_boundary_crossed in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
+  - get_sku_production_for_edit in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
   - ... and 14 more
 
 ### skus
-- Used by modules: sku_management, app
+- Used by modules: app, sku_management
 - Files: 2
 
 ### sludge_details
@@ -2050,12 +2050,12 @@ Tables used: app
 - Files: 1
 
 ### source
-- Used by modules: sku_outbound, blending, traceability
+- Used by modules: traceability, sku_outbound, blending
 - Files: 3
 - Functions using this table:
   - generate_blend_traceable_code in puvi-backend/puvi-backend-main/utils/traceability.py
-  - create_blend in puvi-backend/puvi-backend-main/modules/blending.py
   - create_outbound in puvi-backend/puvi-backend-main/modules/sku_outbound.py
+  - create_blend in puvi-backend/puvi-backend-main/modules/blending.py
 
 ### source_type
 - Used by modules: tm_production_operations
@@ -2072,7 +2072,7 @@ Tables used: app
   - standardize_select_value in puvi-backend/puvi-backend-main/modules/masters_common.py
 
 ### statistics
-- Used by modules: masters_crud, opening_balance, writeoff_analytics, app, tm_main
+- Used by modules: app, masters_crud, writeoff_analytics, tm_main, opening_balance
 - Files: 5
 
 ### stats
@@ -2080,34 +2080,34 @@ Tables used: app
 - Files: 1
 
 ### status
-- Used by modules: masters_crud, sku_production, tm_input_operations, sku_outbound, tm_production_operations, opening_balance, tm_output_operations, tm_configs, app, tm_main
+- Used by modules: tm_input_operations, app, tm_configs, masters_crud, tm_main, tm_production_operations, opening_balance, tm_output_operations, sku_outbound, sku_production
 - Files: 10
 - Functions using this table:
   - update_outbound_status in puvi-backend/puvi-backend-main/modules/sku_outbound.py
 
 ### subcategories
-- Used by modules: masters_crud, batch_production, masters_common
+- Used by modules: masters_crud, masters_common, batch_production
 - Files: 8
 - Functions using this table:
   - get_oil_types in puvi-backend/puvi-backend-main/modules/batch_production.py
 
 ### subcategories_master
-- Used by modules: masters_crud, purchase, blending, db_utils, masters_common, sku_outbound, batch_production
+- Used by modules: masters_crud, batch_production, masters_common, purchase, blending, sku_outbound, db_utils
 - Files: 7
 - Functions using this table:
-  - get_oil_types_for_blending in puvi-backend/puvi-backend-main/modules/blending.py
-  - get_batches_for_oil_type in puvi-backend/puvi-backend-main/modules/blending.py
-  - create_blend in puvi-backend/puvi-backend-main/modules/blending.py
-  - get_blend_history in puvi-backend/puvi-backend-main/modules/blending.py
+  - standardize_select_value in puvi-backend/puvi-backend-main/modules/masters_common.py
+  - get_gst_rate_for_sku in puvi-backend/puvi-backend-main/modules/sku_outbound.py
   - get_oil_types in puvi-backend/puvi-backend-main/modules/batch_production.py
+  - get_subcategories in puvi-backend/puvi-backend-main/modules/masters_crud.py
+  - get_subcategory_details in puvi-backend/puvi-backend-main/modules/masters_crud.py
   - ... and 16 more
 
 ### subcategory
 - Used by modules: masters_crud, purchase
 - Files: 2
 - Functions using this table:
-  - create_material in puvi-backend/puvi-backend-main/modules/purchase.py
   - apply_oil_suggestions in puvi-backend/puvi-backend-main/modules/masters_crud.py
+  - create_material in puvi-backend/puvi-backend-main/modules/purchase.py
 
 ### subcategory_code
 - Used by modules: masters_crud
@@ -2120,7 +2120,7 @@ Tables used: app
   - get_batches_for_oil_type in puvi-backend/puvi-backend-main/modules/blending.py
 
 ### success
-- Used by modules: expiry_utils, purchase, tm_input_operations, sku_outbound, cost_management, masters_crud, customers, material_writeoff, locations, blending, package_sizes, tm_production_operations, batch_production, tm_output_operations, writeoff_analytics, sku_management, sku_production, system_config, material_sales, opening_balance, app, tm_main
+- Used by modules: cost_management, purchase, material_writeoff, masters_crud, tm_production_operations, system_config, customers, blending, locations, sku_outbound, tm_input_operations, tm_main, batch_production, writeoff_analytics, expiry_utils, sku_production, app, material_sales, opening_balance, tm_output_operations, sku_management, package_sizes
 - Files: 22
 
 ### suggestions
@@ -2134,14 +2134,14 @@ Tables used: app
   - generate_blend_traceable_code in puvi-backend/puvi-backend-main/utils/traceability.py
 
 ### suppliers
-- Used by modules: purchase, sku_production, system_config, tm_input_operations, db_utils, traceability, masters_common, opening_balance, app
+- Used by modules: tm_input_operations, app, opening_balance, system_config, masters_common, purchase, sku_production, traceability, db_utils
 - Files: 14
 - Functions using this table:
   - system_info in puvi-backend/puvi-backend-main/app.py
   - generate_purchase_traceable_code in puvi-backend/puvi-backend-main/utils/traceability.py
-  - get_materials_for_opening in puvi-backend/puvi-backend-main/modules/opening_balance.py
-  - download_template in puvi-backend/puvi-backend-main/modules/opening_balance.py
-  - get_production_summary_report in puvi-backend/puvi-backend-main/modules/sku_production.py
+  - validate_purchase_return in puvi-backend/puvi-backend-main/transaction_management/tm_input_operations.py
+  - list_purchases_with_correction_status in puvi-backend/puvi-backend-main/transaction_management/tm_input_operations.py
+  - list_purchase_returns in puvi-backend/puvi-backend-main/transaction_management/tm_input_operations.py
   - ... and 10 more
 
 ### supports_adjustments
@@ -2168,7 +2168,7 @@ Tables used: app
   - close_financial_year in puvi-backend/puvi-backend-main/modules/opening_balance.py
 
 ### system_configuration
-- Used by modules: db_utils, opening_balance, app
+- Used by modules: opening_balance, app, db_utils
 - Files: 3
 - Functions using this table:
   - system_info in puvi-backend/puvi-backend-main/app.py
@@ -2179,7 +2179,7 @@ Tables used: app
   - ... and 2 more
 
 ### tags
-- Used by modules: db_utils, purchase, masters_common
+- Used by modules: purchase, masters_common, db_utils
 - Files: 3
 - Functions using this table:
   - standardize_select_value in puvi-backend/puvi-backend-main/modules/masters_common.py
@@ -2188,18 +2188,18 @@ Tables used: app
   - get_tags in puvi-backend/puvi-backend-main/modules/purchase.py
 
 ### the
-- Used by modules: masters_crud, tm_input_operations, db_utils, traceability, tm_production_operations, batch_production, cost_management
+- Used by modules: tm_input_operations, cost_management, masters_crud, batch_production, tm_production_operations, traceability, db_utils
 - Files: 7
 - Functions using this table:
   - synchronize_all_sequences in puvi-backend/puvi-backend-main/db_utils.py
   - get_next_batch_serial in puvi-backend/puvi-backend-main/utils/traceability.py
   - extract_oil_type_from_code in puvi-backend/puvi-backend-main/utils/traceability.py
-  - get_usage_stats in puvi-backend/puvi-backend-main/modules/cost_management.py
+  - create_adjustment_entry in puvi-backend/puvi-backend-main/transaction_management/tm_input_operations.py
   - get_oil_cake_rates in puvi-backend/puvi-backend-main/modules/batch_production.py
   - ... and 2 more
 
 ### this
-- Used by modules: expiry_utils, traceability
+- Used by modules: traceability, expiry_utils
 - Files: 2
 - Functions using this table:
   - get_next_batch_serial in puvi-backend/puvi-backend-main/utils/traceability.py
@@ -2253,7 +2253,7 @@ Tables used: app
 - Files: 1
 
 ### total_elements
-- Used by modules: masters_crud, cost_management
+- Used by modules: cost_management, masters_crud
 - Files: 2
 
 ### total_entries
@@ -2329,7 +2329,7 @@ Tables used: app
 - Files: 1
 
 ### total_uses
-- Used by modules: masters_crud, cost_management
+- Used by modules: cost_management, masters_crud
 - Files: 2
 
 ### total_writeoffs
@@ -2382,14 +2382,14 @@ Tables used: app
   - get_correction_summary in puvi-backend/puvi-backend-main/transaction_management/tm_input_operations.py
 
 ### transaction_audit_log
-- Used by modules: tm_input_operations, tm_production_operations, tm_output_operations, tm_main
+- Used by modules: tm_input_operations, tm_output_operations, tm_production_operations, tm_main
 - Files: 4
 - Functions using this table:
+  - get_audit_trail in puvi-backend/puvi-backend-main/transaction_management/tm_main.py
   - log_transaction_audit in puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
+  - log_transaction_audit in puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
   - log_transaction_audit in puvi-backend/puvi-backend-main/transaction_management/tm_input_operations.py
   - get_correction_summary in puvi-backend/puvi-backend-main/transaction_management/tm_input_operations.py
-  - get_audit_trail in puvi-backend/puvi-backend-main/transaction_management/tm_main.py
-  - log_transaction_audit in puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
 
 ### transaction_counts
 - Used by modules: opening_balance
@@ -2424,7 +2424,7 @@ Tables used: app
 - Files: 1
 
 ### unique_materials
-- Used by modules: purchase, material_writeoff
+- Used by modules: material_writeoff, purchase
 - Files: 2
 
 ### unique_reasons
@@ -2454,7 +2454,7 @@ Tables used: app
   - get_material_units in puvi-backend/puvi-backend-main/modules/system_config.py
 
 ### uom_master
-- Used by modules: system_config, db_utils, masters_common
+- Used by modules: system_config, masters_common, db_utils
 - Files: 3
 - Functions using this table:
   - standardize_select_value in puvi-backend/puvi-backend-main/modules/masters_common.py
@@ -2475,11 +2475,11 @@ Tables used: app
 - Files: 1
 
 ### updates
-- Used by modules: masters_crud, package_sizes
+- Used by modules: package_sizes, masters_crud
 - Files: 2
 
 ### usage_stats
-- Used by modules: masters_crud, cost_management
+- Used by modules: cost_management, masters_crud
 - Files: 2
 
 ### user
@@ -2489,7 +2489,7 @@ Tables used: app
   - generate_batch_code in puvi-backend/puvi-backend-main/utils/traceability.py
 
 ### utils
-- Used by modules: expiry_utils, sku_management, masters_crud, purchase, sku_production, locations, tm_input_operations, blending, customers, material_sales, sku_outbound, tm_production_operations, opening_balance, batch_production, tm_output_operations, writeoff_analytics, material_writeoff, cost_management
+- Used by modules: tm_input_operations, cost_management, material_sales, batch_production, masters_crud, tm_production_operations, opening_balance, writeoff_analytics, customers, purchase, blending, material_writeoff, tm_output_operations, locations, sku_outbound, expiry_utils, sku_production, sku_management
 - Files: 18
 
 ### v_writeoff_trends
@@ -2568,36 +2568,36 @@ Tables used: app
 - Used by modules: material_writeoff, writeoff_analytics
 - Files: 2
 - Functions using this table:
-  - get_writeoff_impact in puvi-backend/puvi-backend-main/modules/writeoff_analytics.py
-  - get_writeoff_dashboard in puvi-backend/puvi-backend-main/modules/writeoff_analytics.py
   - get_writeoff_impact in puvi-backend/puvi-backend-main/modules/material_writeoff.py
   - get_writeoff_dashboard in puvi-backend/puvi-backend-main/modules/material_writeoff.py
+  - get_writeoff_impact in puvi-backend/puvi-backend-main/modules/writeoff_analytics.py
+  - get_writeoff_dashboard in puvi-backend/puvi-backend-main/modules/writeoff_analytics.py
 
 ### writeoff_monthly_summary
 - Used by modules: material_writeoff, writeoff_analytics
 - Files: 2
 - Functions using this table:
+  - get_writeoff_trends in puvi-backend/puvi-backend-main/modules/material_writeoff.py
   - get_writeoff_trends in puvi-backend/puvi-backend-main/modules/writeoff_analytics.py
   - get_writeoff_dashboard in puvi-backend/puvi-backend-main/modules/writeoff_analytics.py
-  - get_writeoff_trends in puvi-backend/puvi-backend-main/modules/material_writeoff.py
 
 ### writeoff_reasons
-- Used by modules: system_config, material_writeoff, masters_common, writeoff_analytics
+- Used by modules: material_writeoff, system_config, masters_common, writeoff_analytics
 - Files: 6
 - Functions using this table:
-  - get_writeoff_dashboard in puvi-backend/puvi-backend-main/modules/writeoff_analytics.py
-  - get_writeoff_report in puvi-backend/puvi-backend-main/modules/writeoff_analytics.py
   - standardize_select_value in puvi-backend/puvi-backend-main/modules/masters_common.py
+  - get_writeoff_reasons in puvi-backend/puvi-backend-main/modules/material_writeoff.py
+  - get_writeoff_history in puvi-backend/puvi-backend-main/modules/material_writeoff.py
+  - get_writeoff_dashboard in puvi-backend/puvi-backend-main/modules/material_writeoff.py
   - get_config in puvi-backend/puvi-backend-main/modules/system_config.py
-  - get_writeoff_reasons in puvi-backend/puvi-backend-main/modules/system_config.py
   - ... and 3 more
 
 ### writeoffs
-- Used by modules: tm_input_operations, opening_balance, writeoff_analytics, material_writeoff, tm_main
+- Used by modules: tm_input_operations, writeoff_analytics, tm_main, opening_balance, material_writeoff
 - Files: 5
 
 ### year_end_closing
-- Used by modules: db_utils, opening_balance
+- Used by modules: opening_balance, db_utils
 - Files: 2
 - Functions using this table:
   - close_financial_year in puvi-backend/puvi-backend-main/modules/opening_balance.py
