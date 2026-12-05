@@ -2,8 +2,10 @@
 Row-level building blocks for corrections.
 
 The rule, taken from the farm app: a saved transaction row is never edited in
-place and never deleted. It is superseded (old row kept, pointing at its
-replacement), reversed (a mirror row nets it to zero), or cancelled. These
+place and never deleted. It is reversed (a mirror row nets it to zero, usually
+with a corrected replacement) or cancelled. supersede_row is kept for cases
+where a replacement without a mirror row is wanted; the agreed rules below
+use reversal. These
 helpers handle the rows only; each module adds its own stock and cost effects
 on top, inside the same database transaction.
 
@@ -166,3 +168,215 @@ def cancel_row(cur, table, row_id):
     _require_active(cur, table, row_id)
     pk = _pk(table)
     cur.execute(f'UPDATE public."{table}" SET record_status = %s WHERE "{pk}" = %s', ('cancelled', row_id))
+
+
+# ============================================================================
+# Correction rules (agreed with the owner, 05-12-2026)
+#
+#   1. Within the edit window (24 hours after entry, configurable) the user may
+#      edit. The system posts a reversal plus a new entry; on screen it reads
+#      as an edit.
+#   2. After the window, corrections go through an explicit Reverse (with an
+#      optional corrected replacement), or Cancel for a duplicate or an entry
+#      that never happened.
+#   3. Once a month's GST return is filed (gst_return_filings), entries dated
+#      in that month can be corrected only by an admin, after a warning.
+#   4. Hard lock only when a year's accounts are finalised
+#      (system_configuration.corrections_locked_upto). Nothing can be
+#      corrected on or before that date.
+#   Every correction carries a category and a written reason, and is logged
+#   in transaction_audit_log.
+#
+# Who is an admin comes with sign-in (phase E). Until then callers pass
+# is_admin explicitly; the API layer will take it from the signed-in user.
+# ============================================================================
+
+from datetime import datetime, timedelta, date as _date
+
+# The column holding each table's business date (a day number). purchase_items
+# takes its date and entry time from its parent purchase.
+DATE_COLUMNS = {
+    'purchases': 'purchase_date',
+    'material_writeoffs': 'writeoff_date',
+    'batch': 'production_date',
+    'blend_batches': 'blend_date',
+    'sku_production': 'production_date',
+    'sku_outbound': 'outbound_date',
+    'oil_cake_sales': 'sale_date',
+}
+PARENT = {'purchase_items': ('purchases', 'purchase_id')}
+
+CANCEL_CATEGORIES = ('DUPLICATE', 'FICTITIOUS')
+DEFAULT_EDIT_WINDOW_HOURS = 24
+EPOCH = _date(1970, 1, 1)
+
+
+def _config(cur, key):
+    cur.execute("SELECT config_value FROM system_configuration WHERE config_key = %s", (key,))
+    row = cur.fetchone()
+    return row[0] if row and row[0] not in (None, '') else None
+
+
+def edit_window_hours(cur):
+    value = _config(cur, 'correction_edit_window_hours')
+    return int(value) if value is not None else DEFAULT_EDIT_WINDOW_HOURS
+
+
+def hard_lock_day(cur):
+    value = _config(cur, 'corrections_locked_upto')
+    return int(value) if value is not None else None
+
+
+def _entry_facts(cur, table, row_id):
+    """(record_status, business day number, created_at) for a row."""
+    pk = _pk(table)
+    if table in PARENT:
+        parent, fk = PARENT[table]
+        cur.execute(f'''SELECT c.record_status, p."{DATE_COLUMNS[parent]}", p.created_at
+                        FROM public."{table}" c JOIN public."{parent}" p ON p."{fk}" = c."{fk}"
+                        WHERE c."{pk}" = %s''', (row_id,))
+    else:
+        cur.execute(f'''SELECT record_status, "{DATE_COLUMNS[table]}", created_at
+                        FROM public."{table}" WHERE "{pk}" = %s''', (row_id,))
+    row = cur.fetchone()
+    if row is None:
+        raise CorrectionError(f"{table} {row_id} not found")
+    return row
+
+
+def _period(day_number):
+    d = EPOCH + timedelta(days=int(day_number))
+    return f"{d.year:04d}-{d.month:02d}"
+
+
+def correction_policy(cur, table, row_id, is_admin=False, now=None):
+    """
+    What may be done to this entry right now.
+
+    Returns {'edit', 'reverse', 'cancel': bool, 'needs_admin': bool,
+             'warning': str|None, 'blocked': str|None}.
+    """
+    _pk(table)
+    now = now or datetime.now()
+    status, day, created_at = _entry_facts(cur, table, row_id)
+    result = {'edit': False, 'reverse': False, 'cancel': False,
+              'needs_admin': False, 'warning': None, 'blocked': None}
+
+    if status != 'active':
+        result['blocked'] = f"This entry is {status}; only an active entry can be corrected."
+        return result
+
+    lock = hard_lock_day(cur)
+    if lock is not None and day is not None and int(day) <= lock:
+        result['blocked'] = "The accounts for this period are finalised and locked."
+        return result
+
+    in_window = created_at is not None and now - created_at <= timedelta(hours=edit_window_hours(cur))
+
+    if day is not None:
+        period = _period(day)
+        cur.execute("SELECT 1 FROM gst_return_filings WHERE period = %s", (period,))
+        if cur.fetchone():
+            result['needs_admin'] = True
+            result['warning'] = (f"The GST return for {period} has been filed. "
+                                 "A correction here may need the return to be amended.")
+            if not is_admin:
+                result['blocked'] = "Only an admin can correct an entry in a month whose GST return is filed."
+                return result
+            in_window = False  # filed months always go through an explicit reverse
+
+    result['edit'] = in_window
+    result['reverse'] = True
+    result['cancel'] = True
+    return result
+
+
+def _require(policy, action):
+    if policy['blocked']:
+        raise CorrectionError(policy['blocked'])
+    if not policy[action]:
+        raise CorrectionError(f"{action} is not allowed for this entry now")
+
+
+def _snapshot(cur, table, row_id):
+    pk = _pk(table)
+    cur.execute(f'SELECT * FROM public."{table}" WHERE "{pk}" = %s', (row_id,))
+    return dict(zip([d[0] for d in cur.description], cur.fetchone()))
+
+
+def validate_reason(cur, category, reason):
+    """Every correction needs a known, active category and a written reason."""
+    if not reason or not str(reason).strip():
+        raise CorrectionError("A written reason is required for every correction")
+    cur.execute("SELECT is_active FROM correction_categories WHERE code = %s", (category,))
+    row = cur.fetchone()
+    if not row or not row[0]:
+        raise CorrectionError(f"Unknown or retired correction category: {category}")
+
+
+def log_correction(cur, table, record_id, action, category, reason, user,
+                   old_values=None, new_values=None, related_record_id=None, module=None):
+    """Write one correction to transaction_audit_log. Category and reason are required."""
+    import json
+    validate_reason(cur, category, reason)
+    changed = sorted(k for k in (new_values or {})
+                     if old_values and k in old_values and str(old_values[k]) != str(new_values[k]))
+    cur.execute("""
+        INSERT INTO transaction_audit_log
+            (table_name, record_id, action, module, changed_by, old_values, new_values,
+             changed_fields, reason, category, related_record_id)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+        RETURNING audit_id
+    """, (table, record_id, action, module, user,
+          json.dumps(old_values, default=str) if old_values else None,
+          json.dumps(new_values, default=str) if new_values else None,
+          changed, reason.strip(), category, related_record_id))
+    return cur.fetchone()[0]
+
+
+def _reverse_and_replace(cur, table, row_id, changes, negate):
+    mirror_id = reverse_row(cur, table, row_id, negate)
+    new_id = None
+    if changes is not None:
+        new_id = copy_row(cur, table, row_id, {**changes, 'replaces': row_id})
+    return mirror_id, new_id
+
+
+def edit_entry(cur, table, row_id, changes, negate, category, reason, user, is_admin=False, now=None):
+    """
+    The user's edit within the edit window: a reversal plus a new entry
+    carrying `changes`. Returns {'reversal_id', 'new_id'}.
+    """
+    validate_reason(cur, category, reason)
+    _require(correction_policy(cur, table, row_id, is_admin, now), 'edit')
+    before = _snapshot(cur, table, row_id)
+    mirror_id, new_id = _reverse_and_replace(cur, table, row_id, changes, negate)
+    log_correction(cur, table, row_id, 'EDIT', category, reason, user,
+                   before, {**before, **changes}, related_record_id=new_id)
+    return {'reversal_id': mirror_id, 'new_id': new_id}
+
+
+def reverse_entry(cur, table, row_id, negate, category, reason, user,
+                  changes=None, is_admin=False, now=None):
+    """
+    Explicit reverse after the edit window, optionally with a corrected
+    replacement entry. Returns {'reversal_id', 'new_id' (or None)}.
+    """
+    validate_reason(cur, category, reason)
+    _require(correction_policy(cur, table, row_id, is_admin, now), 'reverse')
+    before = _snapshot(cur, table, row_id)
+    mirror_id, new_id = _reverse_and_replace(cur, table, row_id, changes, negate)
+    log_correction(cur, table, row_id, 'REVERSE', category, reason, user,
+                   before, {**before, **(changes or {})}, related_record_id=new_id or mirror_id)
+    return {'reversal_id': mirror_id, 'new_id': new_id}
+
+
+def cancel_entry(cur, table, row_id, category, reason, user, is_admin=False, now=None):
+    """Cancel a duplicate or an entry that never happened. The row is kept."""
+    if category not in CANCEL_CATEGORIES:
+        raise CorrectionError("Cancel is only for a duplicate entry or one that did not happen; "
+                              "use Edit or Reverse for anything else")
+    validate_reason(cur, category, reason)
+    _require(correction_policy(cur, table, row_id, is_admin, now), 'cancel')
+    cancel_row(cur, table, row_id)
+    log_correction(cur, table, row_id, 'CANCEL', category, reason, user)

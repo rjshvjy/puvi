@@ -61,9 +61,6 @@ def _build_template():
     cur.execute('CREATE EXTENSION IF NOT EXISTS "uuid-ossp"')
     cur.execute("CREATE EXTENSION IF NOT EXISTS pgcrypto")
     cur.execute((HERE / "db" / "schema.sql").read_text())
-    # Migrations not yet in the snapshot; each one is idempotent.
-    for migration in sorted((BACKEND / "migrations").glob("*.sql")):
-        cur.execute(migration.read_text())
 
     seed = json.loads((HERE / "db" / "seed.json").read_text())
     cur.execute("SET session_replication_role = replica")  # skip FK/trigger order
@@ -98,6 +95,10 @@ def _build_template():
             f'SELECT setval(%s, COALESCE((SELECT MAX("{col}") FROM public."{table}"), 0) + 1, false)',
             (f"public.{seq}",),
         )
+    # Then the migrations, in order, as they were run on the live database
+    # after this data existed. Each one is idempotent.
+    for migration in sorted((BACKEND / "migrations").glob("*.sql")):
+        cur.execute(migration.read_text())
     conn.close()
 
     admin = _admin()
