@@ -283,207 +283,148 @@ def create_material():
         close_connection(conn, cur)
 
 
+def create_purchase(cur, data, keep_code=None):
+    """
+    Insert one multi-item purchase with its stock effect, inside the caller's
+    transaction. Used by add_purchase and by a correction's replacement entry.
+
+    keep_code: a traceable code to reuse for the first item (a corrected
+    replacement keeps the original's code when material and supplier are
+    unchanged), instead of drawing a new serial.
+
+    Raises ValueError for input the user must fix. Returns
+    {'purchase_id', 'total_cost', 'traceable_codes'}.
+    """
+    if not data.get('items'):
+        raise ValueError('At least one item is required')
+
+    cur.execute("SELECT short_code FROM suppliers WHERE supplier_id = %s", (data['supplier_id'],))
+    supplier_result = cur.fetchone()
+    if not supplier_result or not supplier_result[0]:
+        raise ValueError('Supplier short code not set. Please set a 3-letter code for this supplier first.')
+
+    # Totals: GST is charged on item amount + item-level charges
+    subtotal = Decimal('0')
+    total_gst = Decimal('0')
+    for item in data['items']:
+        if safe_decimal(item.get('quantity')) <= 0:
+            raise ValueError('Every item needs a quantity above zero')
+        amount = safe_decimal(item['quantity']) * safe_decimal(item['rate'])
+        subtotal += amount
+        taxable_amount = (amount + safe_decimal(item.get('transport_charges', 0))
+                          + safe_decimal(item.get('handling_charges', 0)))
+        total_gst += taxable_amount * safe_decimal(item['gst_rate']) / 100
+
+    transport_cost = safe_decimal(data.get('transport_cost', 0))
+    handling_charges = safe_decimal(data.get('handling_charges', 0))
+    total_cost = subtotal + total_gst + transport_cost + handling_charges
+
+    purchase_date = data['purchase_date']
+    if not isinstance(purchase_date, int):
+        purchase_date = date_to_day_number(purchase_date)
+
+    cur.execute("""
+        INSERT INTO purchases (
+            supplier_id, invoice_ref, purchase_date,
+            transport_cost, loading_charges,
+            subtotal, total_gst_amount, total_cost
+        )
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+        RETURNING purchase_id
+    """, (data['supplier_id'], data['invoice_ref'], purchase_date,
+          float(transport_cost), float(handling_charges),
+          float(subtotal), float(total_gst), float(total_cost)))
+    purchase_id = cur.fetchone()[0]
+
+    traceable_codes = []
+    for index, item in enumerate(data['items']):
+        cur.execute("SELECT short_code FROM materials WHERE material_id = %s", (item['material_id'],))
+        material_result = cur.fetchone()
+        if not material_result or not material_result[0]:
+            raise ValueError(f'Material short code not set for material ID {item["material_id"]}. '
+                             'Please set short codes for all materials first.')
+
+        quantity = safe_decimal(item['quantity'])
+        rate = safe_decimal(item['rate'])
+        amount = quantity * rate
+        gst_rate = safe_decimal(item['gst_rate'])
+        item_transport = safe_decimal(item.get('transport_charges', 0))
+        item_handling = safe_decimal(item.get('handling_charges', 0))
+        gst_amount = (amount + item_transport + item_handling) * gst_rate / 100
+        item_total = amount + gst_amount + item_transport + item_handling
+        landed_cost_per_unit = item_total / quantity if quantity > 0 else 0
+
+        if index == 0 and keep_code:
+            traceable_code = keep_code
+        else:
+            traceable_code = generate_purchase_traceable_code(
+                item['material_id'], data['supplier_id'], purchase_date, cur)
+        traceable_codes.append(traceable_code)
+
+        cur.execute("""
+            INSERT INTO purchase_items (
+                purchase_id, material_id, quantity, rate, amount,
+                gst_rate, gst_amount, transport_charges, handling_charges,
+                total_amount, landed_cost_per_unit
+            )
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+        """, (purchase_id, item['material_id'], float(quantity), float(rate), float(amount),
+              float(gst_rate), float(gst_amount), float(item_transport), float(item_handling),
+              float(item_total), float(landed_cost_per_unit)))
+
+        update_inventory(item['material_id'], float(quantity), float(landed_cost_per_unit), None, cur)
+
+        cur.execute("""
+            UPDATE materials
+            SET current_cost = (
+                SELECT weighted_avg_cost FROM inventory
+                WHERE material_id = %s ORDER BY inventory_id DESC LIMIT 1
+            ),
+            last_updated = %s
+            WHERE material_id = %s
+        """, (item['material_id'], purchase_date, item['material_id']))
+
+    # The purchase carries its first item's code (batches link to it)
+    cur.execute("UPDATE purchases SET traceable_code = %s WHERE purchase_id = %s",
+                (traceable_codes[0], purchase_id))
+
+    return {'purchase_id': purchase_id, 'total_cost': float(total_cost),
+            'traceable_codes': traceable_codes}
+
+
 @purchase_bp.route('/api/add_purchase', methods=['POST'])
 def add_purchase():
     """Add a new multi-item purchase transaction with traceability"""
     data = request.json
     conn = get_db_connection()
     cur = conn.cursor()
-    
+
     try:
-        # Validate required fields
         required = ['supplier_id', 'invoice_ref', 'purchase_date', 'items']
         is_valid, missing = validate_required_fields(data, required)
-        
         if not is_valid:
             return jsonify({
                 'success': False,
                 'error': f'Missing required fields: {", ".join(missing)}'
             }), 400
-        
-        if not data['items'] or len(data['items']) == 0:
-            return jsonify({
-                'success': False,
-                'error': 'At least one item is required'
-            }), 400
-        
-        # Check if supplier has short code
-        cur.execute("""
-            SELECT short_code FROM suppliers WHERE supplier_id = %s
-        """, (data['supplier_id'],))
-        supplier_result = cur.fetchone()
-        
-        if not supplier_result or not supplier_result[0]:
-            return jsonify({
-                'success': False,
-                'error': 'Supplier short code not set. Please set a 3-letter code for this supplier first.'
-            }), 400
-        
-        # Begin transaction
-        cur.execute("BEGIN")
-        
-        # Calculate totals
-        subtotal = Decimal('0')
-        total_gst = Decimal('0')
-        
-        # First pass - calculate subtotal and GST
-        for item in data['items']:
-            amount = safe_decimal(item['quantity']) * safe_decimal(item['rate'])
-            subtotal += amount
-            
-            # GST on item amount + allocated charges
-            item_transport = safe_decimal(item.get('transport_charges', 0))
-            item_handling = safe_decimal(item.get('handling_charges', 0))
-            taxable_amount = amount + item_transport + item_handling
-            gst_amount = taxable_amount * safe_decimal(item['gst_rate']) / 100
-            total_gst += gst_amount
-        
-        # Total cost including charges at header level
-        transport_cost = safe_decimal(data.get('transport_cost', 0))
-        handling_charges = safe_decimal(data.get('handling_charges', 0))  
-        total_cost = subtotal + total_gst + transport_cost + handling_charges
-        
-        # Convert date
-        purchase_date = date_to_day_number(data['purchase_date'])
-        
-        # Insert purchase header
-        cur.execute("""
-            INSERT INTO purchases (
-                supplier_id, invoice_ref, purchase_date,
-                transport_cost, loading_charges, 
-                subtotal, total_gst_amount, total_cost
-            )
-            VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
-            RETURNING purchase_id
-        """, (
-            data['supplier_id'],
-            data['invoice_ref'],
-            purchase_date,
-            float(transport_cost),
-            float(handling_charges),
-            float(subtotal),
-            float(total_gst),
-            float(total_cost)
-        ))
-        
-        purchase_id = cur.fetchone()[0]
-        
-        # Insert purchase items with traceable codes
-        traceable_codes = []
-        
-        for item in data['items']:
-            # Check if material has short code
-            cur.execute("""
-                SELECT short_code FROM materials WHERE material_id = %s
-            """, (item['material_id'],))
-            material_result = cur.fetchone()
-            
-            if not material_result or not material_result[0]:
-                conn.rollback()
-                return jsonify({
-                    'success': False,
-                    'error': f'Material short code not set for material ID {item["material_id"]}. Please set short codes for all materials first.'
-                }), 400
-            
-            quantity = safe_decimal(item['quantity'])
-            rate = safe_decimal(item['rate'])
-            amount = quantity * rate
-            gst_rate = safe_decimal(item['gst_rate'])
-            
-            # Item-level charges
-            item_transport = safe_decimal(item.get('transport_charges', 0))
-            item_handling = safe_decimal(item.get('handling_charges', 0))
-            
-            # Calculate GST on (amount + charges)
-            taxable_amount = amount + item_transport + item_handling
-            gst_amount = taxable_amount * gst_rate / 100
-            
-            # Total for this item
-            item_total = amount + gst_amount + item_transport + item_handling
-            landed_cost_per_unit = item_total / quantity if quantity > 0 else 0
-            
-            # Generate traceable code for this item
-            try:
-                traceable_code = generate_purchase_traceable_code(
-                    item['material_id'],
-                    data['supplier_id'],
-                    purchase_date,
-                    cur
-                )
-                traceable_codes.append(traceable_code)
-            except Exception as e:
-                conn.rollback()
-                return jsonify({
-                    'success': False,
-                    'error': f'Error generating traceable code: {str(e)}'
-                }), 500
-            
-            # Insert item
-            cur.execute("""
-                INSERT INTO purchase_items (
-                    purchase_id, material_id, quantity, rate, amount,
-                    gst_rate, gst_amount, transport_charges, handling_charges,
-                    total_amount, landed_cost_per_unit
-                )
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
-            """, (
-                purchase_id,
-                item['material_id'],
-                float(quantity),
-                float(rate),
-                float(amount),
-                float(gst_rate),
-                float(gst_amount),
-                float(item_transport),
-                float(item_handling),
-                float(item_total),
-                float(landed_cost_per_unit)
-            ))
-            
-            # Update inventory
-            update_inventory(
-                item['material_id'],
-                float(quantity),
-                float(landed_cost_per_unit),
-                conn,
-                cur
-            )
-            
-            # Update material's current cost
-            cur.execute("""
-                UPDATE materials 
-                SET current_cost = (
-                    SELECT weighted_avg_cost 
-                    FROM inventory 
-                    WHERE material_id = %s 
-                    ORDER BY inventory_id DESC 
-                    LIMIT 1
-                ),
-                last_updated = %s
-                WHERE material_id = %s
-            """, (item['material_id'], purchase_date, item['material_id']))
-        
-        # Update purchase record with traceable codes (store first code as reference)
-        if traceable_codes:
-            cur.execute("""
-                UPDATE purchases
-                SET traceable_code = %s
-                WHERE purchase_id = %s
-            """, (traceable_codes[0], purchase_id))
-        
-        # Commit transaction
+
+        try:
+            result = create_purchase(cur, data)
+        except ValueError as e:
+            conn.rollback()
+            return jsonify({'success': False, 'error': str(e)}), 400
+
         conn.commit()
-        
         return jsonify({
             'success': True,
             'message': 'Purchase added successfully with traceable codes',
-            'purchase_id': purchase_id,
+            'purchase_id': result['purchase_id'],
             'invoice_ref': data['invoice_ref'],
-            'total_cost': float(total_cost),
+            'total_cost': result['total_cost'],
             'items_count': len(data['items']),
-            'traceable_codes': traceable_codes
+            'traceable_codes': result['traceable_codes']
         }), 201
-        
+
     except Exception as e:
         conn.rollback()
         import traceback

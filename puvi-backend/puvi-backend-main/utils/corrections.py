@@ -142,7 +142,7 @@ def supersede_row(cur, table, row_id, changes):
     return new_id
 
 
-def reverse_row(cur, table, row_id, negate):
+def reverse_row(cur, table, row_id, negate, overrides=None):
     """
     Write a mirror row that nets an active row to zero and return its id.
 
@@ -157,8 +157,8 @@ def reverse_row(cur, table, row_id, negate):
     current = cur.fetchone()
     flipped = {c: (-v if v is not None else None) for c, v in zip(negate, current)}
     cur.execute(f'UPDATE public."{table}" SET record_status = %s WHERE "{pk}" = %s', ('reversed', row_id))
-    mirror_id = copy_row(cur, table, row_id, {**flipped, 'reversal_of': row_id, 'is_reversal': True,
-                                              'record_status': 'reversed'})
+    mirror_id = copy_row(cur, table, row_id, {**(overrides or {}), **flipped, 'reversal_of': row_id,
+                                              'is_reversal': True, 'record_status': 'reversed'})
     cur.execute(f'UPDATE public."{table}" SET reversed_by = %s WHERE "{pk}" = %s', (mirror_id, row_id))
     return mirror_id
 
@@ -179,8 +179,9 @@ def cancel_row(cur, table, row_id):
 #   2. After the window, corrections go through an explicit Reverse (with an
 #      optional corrected replacement), or Cancel for a duplicate or an entry
 #      that never happened.
-#   3. Once a month's GST return is filed (gst_return_filings), entries dated
-#      in that month can be corrected only by an admin, after a warning.
+#   3. Once a month's GST return is filed (gst_return_filings), entries that
+#      carry GST (GST_TABLES) dated in that month can be corrected only by an
+#      admin, after a warning.
 #   4. Hard lock only when a year's accounts are finalised
 #      (system_configuration.corrections_locked_upto). Nothing can be
 #      corrected on or before that date.
@@ -205,6 +206,11 @@ DATE_COLUMNS = {
     'oil_cake_sales': 'sale_date',
 }
 PARENT = {'purchase_items': ('purchases', 'purchase_id')}
+
+# Entries that carry GST. Only these need an admin once the month's GST return
+# is filed (owner's decision, 05-12-2026). Production, blending, packing and
+# transfers follow the edit window and the year-end lock only.
+GST_TABLES = ('purchases', 'purchase_items', 'sku_outbound', 'oil_cake_sales', 'material_writeoffs')
 
 CANCEL_CATEGORIES = ('DUPLICATE', 'FICTITIOUS')
 DEFAULT_EDIT_WINDOW_HOURS = 24
@@ -273,7 +279,7 @@ def correction_policy(cur, table, row_id, is_admin=False, now=None):
 
     in_window = created_at is not None and now - created_at <= timedelta(hours=edit_window_hours(cur))
 
-    if day is not None:
+    if day is not None and table in GST_TABLES:
         period = _period(day)
         cur.execute("SELECT 1 FROM gst_return_filings WHERE period = %s", (period,))
         if cur.fetchone():

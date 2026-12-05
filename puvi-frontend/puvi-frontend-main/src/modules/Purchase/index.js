@@ -4,6 +4,7 @@
 // UPDATED: Dynamic UOM fetching from uom_master
 
 import React, { useState, useEffect } from 'react';
+import PurchaseEntry from './PurchaseEntry';
 import api, { purchaseAPI, mastersAPI } from '../../services/api';
 import './Purchase.css';
 
@@ -16,6 +17,8 @@ const Purchase = () => {
   const [showHistory, setShowHistory] = useState(false);
   const [showMaterialForm, setShowMaterialForm] = useState(false);
   const [purchaseHistory, setPurchaseHistory] = useState([]);
+  const [openPurchaseId, setOpenPurchaseId] = useState(null);
+  const [entryNotice, setEntryNotice] = useState('');
   
   // NEW: State for dynamic units
   const [units, setUnits] = useState([]);
@@ -625,6 +628,8 @@ Items: ${response.items_count}`);
   // Format date for display
   const formatDate = (dateStr) => {
     if (!dateStr) return '';
+    // The API already sends DD-MM-YYYY
+    if (/^\d{2}-\d{2}-\d{4}$/.test(dateStr)) return dateStr;
     const date = new Date(dateStr);
     return date.toLocaleDateString('en-GB'); // DD/MM/YYYY format
   };
@@ -1201,6 +1206,14 @@ Items: ${response.items_count}`);
             </button>
           </div>
         </form>
+      ) : openPurchaseId ? (
+        <PurchaseEntry
+          key={openPurchaseId}
+          purchaseId={openPurchaseId}
+          initialNotice={entryNotice}
+          onOpen={(id, notice = '') => { setEntryNotice(notice); setOpenPurchaseId(id); }}
+          onBack={() => { setEntryNotice(''); setOpenPurchaseId(null); fetchPurchaseHistory(); }}
+        />
       ) : (
         <div className="purchase-history">
           <div className="form-card">
@@ -1222,7 +1235,11 @@ Items: ${response.items_count}`);
                   {purchaseHistory.map((purchase) => (
                     <tr key={purchase.purchase_id}>
                       <td>{formatDate(purchase.purchase_date)}</td>
-                      <td>{purchase.invoice_ref}</td>
+                      <td>
+                        <button className="pe-linkbtn" onClick={() => { setEntryNotice(''); setOpenPurchaseId(purchase.purchase_id); }}>
+                          {purchase.invoice_ref}
+                        </button>
+                      </td>
                       <td>{purchase.supplier_name}</td>
                       <td>{purchase.item_count}</td>
                       <td>₹{purchase.total_cost.toFixed(2)}</td>
@@ -1230,7 +1247,7 @@ Items: ${response.items_count}`);
                         {purchase.traceable_code || '-'}
                       </td>
                       <td>
-                        <button className="btn-view">View</button>
+                        <button className="btn-view" onClick={() => { setEntryNotice(''); setOpenPurchaseId(purchase.purchase_id); }}>Open</button>
                       </td>
                     </tr>
                   ))}
