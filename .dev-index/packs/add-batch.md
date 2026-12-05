@@ -1,5 +1,5 @@
 # Feature Pack: ADD-BATCH
-Generated: 2025-09-11T10:55:00.571Z
+Generated: 2026-12-05T16:01:38.655Z
 Routes: 1 | Tables: 13 | Files: 1
 
 ## Table of Contents

@@ -1,5 +1,5 @@
 # Feature Pack: CONFIG
-Generated: 2025-09-11T10:55:00.583Z
+Generated: 2026-12-05T16:01:38.663Z
 Routes: 5 | Tables: 8 | Files: 1
 
 ## Table of Contents

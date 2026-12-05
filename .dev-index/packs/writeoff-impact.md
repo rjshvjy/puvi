@@ -1,5 +1,5 @@
 # Feature Pack: WRITEOFF-IMPACT
-Generated: 2025-09-11T10:55:00.580Z
+Generated: 2026-12-05T16:01:38.661Z
 Routes: 2 | Tables: 15 | Files: 2
 
 ## Table of Contents
@@ -31,7 +31,7 @@ GET    /api/writeoff_impact
 | sku_master | batch-production, masters-crud, material-writeoff | 🔴 HIGH | Changes affect 9 other modules |
 | sku_production | material-writeoff, sku-management, sku-outbound | 🔴 HIGH | Changes affect 5 other modules |
 | v_writeoff_trends | writeoff-analytics | 🟡 MEDIUM | Changes affect 1 other modules |
-| writeoff | material-writeoff, writeoff-analytics | 🟡 MEDIUM | Changes affect 2 other modules |
+| writeoff | material-writeoff | 🟡 MEDIUM | Changes affect 1 other modules |
 | writeoff_impact_tracking | material-writeoff, writeoff-analytics | 🟡 MEDIUM | Changes affect 2 other modules |
 | writeoff_monthly_summary | material-writeoff, writeoff-analytics | 🟡 MEDIUM | Changes affect 2 other modules |
 | writeoff_reasons | material-writeoff, system-config, writeoff-analytics | 🔴 HIGH | Changes affect 3 other modules |

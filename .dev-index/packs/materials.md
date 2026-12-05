@@ -1,5 +1,5 @@
 # Feature Pack: MATERIALS
-Generated: 2025-09-11T10:55:00.582Z
+Generated: 2026-12-05T16:01:38.662Z
 Routes: 4 | Tables: 15 | Files: 2
 
 ## Table of Contents

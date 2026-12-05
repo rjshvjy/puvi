@@ -1,5 +1,5 @@
 # Feature Pack: OPENING-BALANCE
-Generated: 2025-09-11T10:55:00.582Z
+Generated: 2026-12-05T16:01:38.662Z
 Routes: 8 | Tables: 11 | Files: 1
 
 ## Table of Contents

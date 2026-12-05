@@ -1,5 +1,5 @@
 # Feature Pack: COST-ELEMENTS
-Generated: 2025-09-11T10:55:00.574Z
+Generated: 2026-12-05T16:01:38.656Z
 Routes: 12 | Tables: 7 | Files: 1
 
 ## Table of Contents
