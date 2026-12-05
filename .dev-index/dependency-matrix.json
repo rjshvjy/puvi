@@ -1,8 +1,8 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-12-05T17:03:35.534Z",
+  "generatedAt": "2026-12-05T17:07:47.817Z",
   "summary": {
-    "totalTables": 69,
+    "totalTables": 71,
     "sharedTables": 38,
     "hardcodedCategories": 0,
     "migrationOpportunities": 0
@@ -1639,6 +1639,34 @@
         "writeoff-analytics": {
           "files": [
             "puvi-backend/puvi-backend-main/modules/writeoff_analytics.py"
+          ],
+          "queryCount": 0
+        }
+      }
+    },
+    "pg_attribute": {
+      "usedBy": [
+        "unknown"
+      ],
+      "fileCount": 1,
+      "operations": {
+        "unknown": {
+          "files": [
+            "puvi-backend/puvi-backend-main/utils/corrections.py"
+          ],
+          "queryCount": 0
+        }
+      }
+    },
+    "public": {
+      "usedBy": [
+        "unknown"
+      ],
+      "fileCount": 1,
+      "operations": {
+        "unknown": {
+          "files": [
+            "puvi-backend/puvi-backend-main/utils/corrections.py"
           ],
           "queryCount": 0
         }
