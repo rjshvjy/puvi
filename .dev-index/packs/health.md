@@ -1,5 +1,5 @@
 # Feature Pack: HEALTH
-Generated: 2026-12-05T16:01:38.663Z
+Generated: 2026-12-05T16:58:05.702Z
 Routes: 1 | Tables: 10 | Files: 1
 
 ## Table of Contents

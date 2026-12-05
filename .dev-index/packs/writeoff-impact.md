@@ -1,5 +1,5 @@
 # Feature Pack: WRITEOFF-IMPACT
-Generated: 2026-12-05T16:01:38.661Z
+Generated: 2026-12-05T16:58:05.701Z
 Routes: 2 | Tables: 15 | Files: 2
 
 ## Table of Contents

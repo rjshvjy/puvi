@@ -1,5 +1,5 @@
 # Feature Pack: ADD-SKU-WRITEOFF
-Generated: 2026-12-05T16:01:38.660Z
+Generated: 2026-12-05T16:58:05.700Z
 Routes: 1 | Tables: 13 | Files: 1
 
 ## Table of Contents

@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generatedAt": "2026-12-05T16:01:37.909Z",
+  "generatedAt": "2026-12-05T16:58:04.987Z",
   "filesScanned": 71,
   "jsFilesScanned": 44,
   "pyFilesScanned": 27,
@@ -1487,13 +1487,13 @@
       "usedIn": [
         "puvi-frontend/puvi-frontend-main/src/App.js",
         "puvi-frontend/puvi-frontend-main/src/index.js",
+        "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/BatchProductionReport.js",
+        "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
         "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
         "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/CostCapture.js",
         "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/CostElementsManager.js",
         "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/TimeTracker.js",
         "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/index.js",
-        "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/BatchProductionReport.js",
-        "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
         "puvi-frontend/puvi-frontend-main/src/modules/MasterData/CustomerManager.js",
         "puvi-frontend/puvi-frontend-main/src/modules/MasterData/LocationsManager.js",
         "puvi-frontend/puvi-frontend-main/src/modules/MastersManagement/index.js",
@@ -1514,14 +1514,14 @@
         "puvi-frontend/puvi-frontend-main/src/modules/SKUManagement/components/ProductionHistory.js",
         "puvi-frontend/puvi-frontend-main/src/modules/SKUManagement/components/ProductionSummaryReport.js",
         "puvi-frontend/puvi-frontend-main/src/modules/SKUManagement/components/SKUMaster.js",
-        "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
         "puvi-frontend/puvi-frontend-main/src/components/Masters/MasterForm.jsx",
         "puvi-frontend/puvi-frontend-main/src/components/Masters/MastersList.jsx",
         "puvi-frontend/puvi-frontend-main/src/components/Masters/OilConfigurationDashboard.jsx",
         "puvi-frontend/puvi-frontend-main/src/components/Masters/SubcategoriesList.jsx",
         "puvi-frontend/puvi-frontend-main/src/components/Masters/SubcategoryForm.jsx",
         "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-        "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx"
+        "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
+        "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js"
       ]
     },
     {
@@ -1628,12 +1628,18 @@
       ]
     },
     {
+      "from": "./BatchProductionReport.css",
+      "usedIn": [
+        "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/BatchProductionReport.js"
+      ]
+    },
+    {
       "from": "../../services/api",
       "usedIn": [
+        "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
         "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/CostCapture.js",
         "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/TimeTracker.js",
         "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/index.js",
-        "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
         "puvi-frontend/puvi-frontend-main/src/modules/MasterData/CustomerManager.js",
         "puvi-frontend/puvi-frontend-main/src/modules/MasterData/LocationsManager.js",
         "puvi-frontend/puvi-frontend-main/src/modules/MaterialSales/index.js",
@@ -1641,31 +1647,6 @@
         "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
         "puvi-frontend/puvi-frontend-main/src/modules/SKUOutbound/OutboundEntry.js",
         "puvi-frontend/puvi-frontend-main/src/modules/SKUOutbound/OutboundHistory.js"
-      ]
-    },
-    {
-      "from": "./CostElementsManager",
-      "usedIn": [
-        "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/index.js"
-      ]
-    },
-    {
-      "from": "../../utils/dateUtils",
-      "usedIn": [
-        "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/index.js",
-        "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js"
-      ]
-    },
-    {
-      "from": "./CostManagement.css",
-      "usedIn": [
-        "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/index.js"
-      ]
-    },
-    {
-      "from": "./BatchProductionReport.css",
-      "usedIn": [
-        "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/BatchProductionReport.js"
       ]
     },
     {
@@ -1681,9 +1662,28 @@
       ]
     },
     {
+      "from": "../../utils/dateUtils",
+      "usedIn": [
+        "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+        "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/index.js"
+      ]
+    },
+    {
       "from": "./BatchProduction.css",
       "usedIn": [
         "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js"
+      ]
+    },
+    {
+      "from": "./CostElementsManager",
+      "usedIn": [
+        "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/index.js"
+      ]
+    },
+    {
+      "from": "./CostManagement.css",
+      "usedIn": [
+        "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/index.js"
       ]
     },
     {
@@ -1909,12 +1909,6 @@
       ]
     },
     {
-      "from": "./CostElementRow.css",
-      "usedIn": [
-        "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js"
-      ]
-    },
-    {
       "from": "./MasterForm.css",
       "usedIn": [
         "puvi-frontend/puvi-frontend-main/src/components/Masters/MasterForm.jsx"
@@ -1924,6 +1918,12 @@
       "from": "../../modules/MastersManagement/MastersManagement.css",
       "usedIn": [
         "puvi-frontend/puvi-frontend-main/src/components/Masters/OilConfigurationDashboard.jsx"
+      ]
+    },
+    {
+      "from": "./CostElementRow.css",
+      "usedIn": [
+        "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js"
       ]
     },
     {
@@ -2180,6 +2180,24 @@
       "type": "default-export"
     },
     {
+      "name": "BatchProductionReport",
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/BatchProductionReport.js",
+      "line": 7,
+      "type": "const"
+    },
+    {
+      "name": "BatchProduction",
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 136,
+      "type": "const"
+    },
+    {
+      "name": "StepIndicator",
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 772,
+      "type": "const"
+    },
+    {
       "name": "Blending",
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
       "line": 9,
@@ -2207,24 +2225,6 @@
       "name": "CostManagement",
       "file": "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/index.js",
       "line": 12,
-      "type": "const"
-    },
-    {
-      "name": "BatchProductionReport",
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/BatchProductionReport.js",
-      "line": 7,
-      "type": "const"
-    },
-    {
-      "name": "BatchProduction",
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 136,
-      "type": "const"
-    },
-    {
-      "name": "StepIndicator",
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 772,
       "type": "const"
     },
     {
@@ -2302,37 +2302,37 @@
     {
       "name": "StatusBadge",
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 155,
+      "line": 159,
       "type": "const"
     },
     {
       "name": "ActionButtons",
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 183,
+      "line": 187,
       "type": "const"
     },
     {
       "name": "DeleteModal",
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 224,
+      "line": 228,
       "type": "const"
     },
     {
       "name": "AuditModal",
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 276,
+      "line": 280,
       "type": "const"
     },
     {
       "name": "EditModal",
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 374,
+      "line": 378,
       "type": "const"
     },
     {
       "name": "TransactionManager",
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 549,
+      "line": 553,
       "type": "const"
     },
     {
@@ -2381,12 +2381,6 @@
       "name": "SKUMaster",
       "file": "puvi-frontend/puvi-frontend-main/src/modules/SKUManagement/components/SKUMaster.js",
       "line": 9,
-      "type": "const"
-    },
-    {
-      "name": "CostElementRow",
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 30,
       "type": "const"
     },
     {
@@ -2490,10 +2484,28 @@
       "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
       "line": 34,
       "type": "const"
+    },
+    {
+      "name": "CostElementRow",
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 30,
+      "type": "const"
     }
   ],
   "tags": [],
   "hardcodedValues": [
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/BatchProductionReport.js",
+      "line": 162,
+      "type": "object",
+      "code": "Generated: {new Date().toLocaleString('en-IN')}"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 1634,
+      "type": "object",
+      "code": "Generated: {new Date().toLocaleString('en-IN')}"
+    },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/CostElementsManager.js",
       "line": 207,
@@ -2545,18 +2557,6 @@
       "line": 366,
       "type": "object",
       "code": "configButton: {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/BatchProductionReport.js",
-      "line": 162,
-      "type": "object",
-      "code": "Generated: {new Date().toLocaleString('en-IN')}"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 1634,
-      "type": "object",
-      "code": "Generated: {new Date().toLocaleString('en-IN')}"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/MaterialSales/index.js",
@@ -11432,6 +11432,198 @@
       "isAsync": false
     },
     {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/BatchProductionReport.js",
+      "line": 7,
+      "name": "BatchProductionReport",
+      "params": "{ reportData, onPrint, onClose }",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/BatchProductionReport.js",
+      "line": 22,
+      "name": "handlePrint",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 61,
+      "name": "getOilYieldStatus",
+      "params": "oilType, yieldPercent",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 136,
+      "name": "BatchProduction",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 196,
+      "name": "fetchAvailableSeeds",
+      "params": "",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 208,
+      "name": "fetchOilCakeRates",
+      "params": "",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 219,
+      "name": "fetchBatchHistory",
+      "params": "",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 251,
+      "name": "handleSeedSelection",
+      "params": "seed",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 269,
+      "name": "calculateDryingLoss",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 277,
+      "name": "calculateYieldPercentages",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 292,
+      "name": "handleCostsUpdate",
+      "params": "stage, costs",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 309,
+      "name": "handleTimeCalculated",
+      "params": "timeData",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 314,
+      "name": "goToStep",
+      "params": "step",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 320,
+      "name": "nextStep",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 327,
+      "name": "prevStep",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 332,
+      "name": "validateCurrentStep",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 388,
+      "name": "calculateTotalCost",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 406,
+      "name": "generateCostDetailsForSubmission",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 447,
+      "name": "generateBatchReport",
+      "params": "batchId, batchCode, traceableCode = null",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 520,
+      "name": "handlePrintReport",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 646,
+      "name": "handleSubmit",
+      "params": "e",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 657,
+      "name": "saveBatch",
+      "params": "",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 739,
+      "name": "resetForm",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 772,
+      "name": "StepIndicator",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
       "line": 9,
       "name": "Blending",
@@ -11900,198 +12092,6 @@
       "line": 234,
       "name": "getCategoryColor",
       "params": "category",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/BatchProductionReport.js",
-      "line": 7,
-      "name": "BatchProductionReport",
-      "params": "{ reportData, onPrint, onClose }",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/BatchProductionReport.js",
-      "line": 22,
-      "name": "handlePrint",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 61,
-      "name": "getOilYieldStatus",
-      "params": "oilType, yieldPercent",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 136,
-      "name": "BatchProduction",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 196,
-      "name": "fetchAvailableSeeds",
-      "params": "",
-      "type": "arrow",
-      "isAsync": true
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 208,
-      "name": "fetchOilCakeRates",
-      "params": "",
-      "type": "arrow",
-      "isAsync": true
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 219,
-      "name": "fetchBatchHistory",
-      "params": "",
-      "type": "arrow",
-      "isAsync": true
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 251,
-      "name": "handleSeedSelection",
-      "params": "seed",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 269,
-      "name": "calculateDryingLoss",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 277,
-      "name": "calculateYieldPercentages",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 292,
-      "name": "handleCostsUpdate",
-      "params": "stage, costs",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 309,
-      "name": "handleTimeCalculated",
-      "params": "timeData",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 314,
-      "name": "goToStep",
-      "params": "step",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 320,
-      "name": "nextStep",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 327,
-      "name": "prevStep",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 332,
-      "name": "validateCurrentStep",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 388,
-      "name": "calculateTotalCost",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 406,
-      "name": "generateCostDetailsForSubmission",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 447,
-      "name": "generateBatchReport",
-      "params": "batchId, batchCode, traceableCode = null",
-      "type": "arrow",
-      "isAsync": true
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 520,
-      "name": "handlePrintReport",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 646,
-      "name": "handleSubmit",
-      "params": "e",
-      "type": "arrow",
-      "isAsync": true
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 657,
-      "name": "saveBatch",
-      "params": "",
-      "type": "arrow",
-      "isAsync": true
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 739,
-      "name": "resetForm",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 772,
-      "name": "StepIndicator",
-      "params": "",
       "type": "arrow",
       "isAsync": false
     },
@@ -13329,7 +13329,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 16,
+      "line": 20,
       "name": "apiCall",
       "params": "url, options = {}",
       "type": "arrow",
@@ -13337,7 +13337,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 40,
+      "line": 44,
       "name": "formatDateForDisplay",
       "params": "dateValue",
       "type": "arrow",
@@ -13345,7 +13345,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 68,
+      "line": 72,
       "name": "formatDateForAPI",
       "params": "dateString",
       "type": "arrow",
@@ -13353,7 +13353,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 155,
+      "line": 159,
       "name": "StatusBadge",
       "params": "{ status, editStatus, boundaryMissed }",
       "type": "arrow",
@@ -13361,7 +13361,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 156,
+      "line": 160,
       "name": "getStatusConfig",
       "params": "",
       "type": "arrow",
@@ -13369,7 +13369,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 183,
+      "line": 187,
       "name": "ActionButtons",
       "params": "{ record, permissions, onEdit, onDelete, onViewAudit }",
       "type": "arrow",
@@ -13377,7 +13377,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 224,
+      "line": 228,
       "name": "DeleteModal",
       "params": "{ isOpen, record, onConfirm, onCancel, loading }",
       "type": "arrow",
@@ -13385,7 +13385,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 276,
+      "line": 280,
       "name": "AuditModal",
       "params": "{ isOpen, record, module, onClose }",
       "type": "arrow",
@@ -13393,7 +13393,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 286,
+      "line": 290,
       "name": "fetchAuditTrail",
       "params": "",
       "type": "arrow",
@@ -13401,7 +13401,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 304,
+      "line": 308,
       "name": "getPrimaryKey",
       "params": "module",
       "type": "arrow",
@@ -13409,7 +13409,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 374,
+      "line": 378,
       "name": "EditModal",
       "params": "{ isOpen, record, module, permissions, onSave, onCancel }",
       "type": "arrow",
@@ -13417,7 +13417,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 386,
+      "line": 390,
       "name": "handleFieldChange",
       "params": "field, value",
       "type": "arrow",
@@ -13425,7 +13425,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 399,
+      "line": 403,
       "name": "isFieldEditable",
       "params": "field",
       "type": "arrow",
@@ -13433,7 +13433,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 420,
+      "line": 424,
       "name": "handleSubmit",
       "params": "e",
       "type": "arrow",
@@ -13441,7 +13441,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 549,
+      "line": 553,
       "name": "TransactionManager",
       "params": "",
       "type": "arrow",
@@ -13449,7 +13449,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 591,
+      "line": 595,
       "name": "loadRecords",
       "params": "",
       "type": "arrow",
@@ -13457,7 +13457,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 622,
+      "line": 626,
       "name": "loadStats",
       "params": "",
       "type": "arrow",
@@ -13465,7 +13465,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 634,
+      "line": 638,
       "name": "getPrimaryKey",
       "params": "module",
       "type": "arrow",
@@ -13473,7 +13473,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 648,
+      "line": 652,
       "name": "handleEdit",
       "params": "record",
       "type": "arrow",
@@ -13481,7 +13481,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 677,
+      "line": 681,
       "name": "handleSaveEdit",
       "params": "updatedData",
       "type": "arrow",
@@ -13489,7 +13489,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 701,
+      "line": 705,
       "name": "handleDelete",
       "params": "record",
       "type": "arrow",
@@ -13497,7 +13497,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 709,
+      "line": 713,
       "name": "handleConfirmDelete",
       "params": "reason",
       "type": "arrow",
@@ -13505,7 +13505,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 733,
+      "line": 737,
       "name": "handleViewAudit",
       "params": "record",
       "type": "arrow",
@@ -13513,7 +13513,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 741,
+      "line": 745,
       "name": "showMessage",
       "params": "type, text",
       "type": "arrow",
@@ -13521,7 +13521,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 747,
+      "line": 751,
       "name": "handleFilterChange",
       "params": "field, value",
       "type": "arrow",
@@ -14448,22 +14448,6 @@
       "isAsync": false
     },
     {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 76,
-      "name": "handleRateChange",
-      "params": "e",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 83,
-      "name": "getCategoryClass",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
       "file": "puvi-frontend/puvi-frontend-main/src/components/Masters/MasterForm.jsx",
       "line": 13,
       "name": "apiCall",
@@ -15276,6 +15260,22 @@
       "line": 96,
       "name": "formatCurrency",
       "params": "amount",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 76,
+      "name": "handleRateChange",
+      "params": "e",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 83,
+      "name": "getCategoryClass",
+      "params": "",
       "type": "arrow",
       "isAsync": false
     },
@@ -17510,6 +17510,234 @@
       "hook": "useEffect"
     },
     {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/BatchProductionReport.js",
+      "line": 8,
+      "type": "useRef",
+      "hook": "useRef"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 138,
+      "type": "useState",
+      "name": "currentStep",
+      "setter": "setCurrentStep",
+      "initial": 1
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 138,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 139,
+      "type": "useState",
+      "name": "completedSteps",
+      "setter": "setCompletedSteps",
+      "initial": "[]"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 139,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 142,
+      "type": "useState",
+      "name": "loading",
+      "setter": "setLoading",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 142,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 143,
+      "type": "useState",
+      "name": "message",
+      "setter": "setMessage",
+      "initial": ""
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 143,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 144,
+      "type": "useState",
+      "name": "activeTab",
+      "setter": "setActiveTab",
+      "initial": "new"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 144,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 147,
+      "type": "useState",
+      "name": "availableSeeds",
+      "setter": "setAvailableSeeds",
+      "initial": "[]"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 147,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 148,
+      "type": "useState",
+      "name": "selectedSeed",
+      "setter": "setSelectedSeed",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 148,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 149,
+      "type": "useState",
+      "name": "batchHistory",
+      "setter": "setBatchHistory",
+      "initial": "[]"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 149,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 150,
+      "type": "useState",
+      "name": "oilCakeRates",
+      "setter": "setOilCakeRates",
+      "initial": "{}"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 150,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 153,
+      "type": "useState",
+      "name": "batchData",
+      "setter": "setBatchData",
+      "initial": "{}"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 153,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 170,
+      "type": "useState",
+      "name": "stageCosts",
+      "setter": "setStageCosts",
+      "initial": "{}"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 170,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 178,
+      "type": "useState",
+      "name": "timeTrackingData",
+      "setter": "setTimeTrackingData",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 178,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 181,
+      "type": "useState",
+      "name": "showReport",
+      "setter": "setShowReport",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 181,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 182,
+      "type": "useState",
+      "name": "reportData",
+      "setter": "setReportData",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 182,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 183,
+      "type": "useState",
+      "name": "loadingReports",
+      "setter": "setLoadingReports",
+      "initial": "{}"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 183,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 184,
+      "type": "useRef",
+      "hook": "useRef"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 187,
+      "type": "useEffect",
+      "hook": "useEffect"
+    },
+    {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
       "line": 10,
       "type": "useState",
@@ -18162,234 +18390,6 @@
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/index.js",
       "line": 44,
-      "type": "useEffect",
-      "hook": "useEffect"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/BatchProductionReport.js",
-      "line": 8,
-      "type": "useRef",
-      "hook": "useRef"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 138,
-      "type": "useState",
-      "name": "currentStep",
-      "setter": "setCurrentStep",
-      "initial": 1
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 138,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 139,
-      "type": "useState",
-      "name": "completedSteps",
-      "setter": "setCompletedSteps",
-      "initial": "[]"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 139,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 142,
-      "type": "useState",
-      "name": "loading",
-      "setter": "setLoading",
-      "initial": null
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 142,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 143,
-      "type": "useState",
-      "name": "message",
-      "setter": "setMessage",
-      "initial": ""
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 143,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 144,
-      "type": "useState",
-      "name": "activeTab",
-      "setter": "setActiveTab",
-      "initial": "new"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 144,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 147,
-      "type": "useState",
-      "name": "availableSeeds",
-      "setter": "setAvailableSeeds",
-      "initial": "[]"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 147,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 148,
-      "type": "useState",
-      "name": "selectedSeed",
-      "setter": "setSelectedSeed",
-      "initial": null
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 148,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 149,
-      "type": "useState",
-      "name": "batchHistory",
-      "setter": "setBatchHistory",
-      "initial": "[]"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 149,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 150,
-      "type": "useState",
-      "name": "oilCakeRates",
-      "setter": "setOilCakeRates",
-      "initial": "{}"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 150,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 153,
-      "type": "useState",
-      "name": "batchData",
-      "setter": "setBatchData",
-      "initial": "{}"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 153,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 170,
-      "type": "useState",
-      "name": "stageCosts",
-      "setter": "setStageCosts",
-      "initial": "{}"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 170,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 178,
-      "type": "useState",
-      "name": "timeTrackingData",
-      "setter": "setTimeTrackingData",
-      "initial": null
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 178,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 181,
-      "type": "useState",
-      "name": "showReport",
-      "setter": "setShowReport",
-      "initial": null
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 181,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 182,
-      "type": "useState",
-      "name": "reportData",
-      "setter": "setReportData",
-      "initial": null
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 182,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 183,
-      "type": "useState",
-      "name": "loadingReports",
-      "setter": "setLoadingReports",
-      "initial": "{}"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 183,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 184,
-      "type": "useRef",
-      "hook": "useRef"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 187,
       "type": "useEffect",
       "hook": "useEffect"
     },
@@ -20190,7 +20190,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 225,
+      "line": 229,
       "type": "useState",
       "name": "reason",
       "setter": "setReason",
@@ -20198,13 +20198,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 225,
+      "line": 229,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 277,
+      "line": 281,
       "type": "useState",
       "name": "auditData",
       "setter": "setAuditData",
@@ -20212,13 +20212,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 277,
+      "line": 281,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 278,
+      "line": 282,
       "type": "useState",
       "name": "loading",
       "setter": "setLoading",
@@ -20226,19 +20226,19 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 278,
+      "line": 282,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 280,
+      "line": 284,
       "type": "useEffect",
       "hook": "useEffect"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 375,
+      "line": 379,
       "type": "useState",
       "name": "formData",
       "setter": "setFormData",
@@ -20246,13 +20246,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 375,
+      "line": 379,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 376,
+      "line": 380,
       "type": "useState",
       "name": "loading",
       "setter": "setLoading",
@@ -20260,13 +20260,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 376,
+      "line": 380,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 377,
+      "line": 381,
       "type": "useState",
       "name": "errors",
       "setter": "setErrors",
@@ -20274,19 +20274,19 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 377,
+      "line": 381,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 379,
+      "line": 383,
       "type": "useEffect",
       "hook": "useEffect"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 551,
+      "line": 555,
       "type": "useState",
       "name": "activeModule",
       "setter": "setActiveModule",
@@ -20294,13 +20294,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 551,
+      "line": 555,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 552,
+      "line": 556,
       "type": "useState",
       "name": "records",
       "setter": "setRecords",
@@ -20308,13 +20308,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 552,
+      "line": 556,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 553,
+      "line": 557,
       "type": "useState",
       "name": "loading",
       "setter": "setLoading",
@@ -20322,13 +20322,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 553,
+      "line": 557,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 554,
+      "line": 558,
       "type": "useState",
       "name": "error",
       "setter": "setError",
@@ -20336,13 +20336,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 554,
+      "line": 558,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 555,
+      "line": 559,
       "type": "useState",
       "name": "message",
       "setter": "setMessage",
@@ -20350,13 +20350,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 555,
+      "line": 559,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 558,
+      "line": 562,
       "type": "useState",
       "name": "filters",
       "setter": "setFilters",
@@ -20364,13 +20364,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 558,
+      "line": 562,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 565,
+      "line": 569,
       "type": "useState",
       "name": "deleteModal",
       "setter": "setDeleteModal",
@@ -20378,13 +20378,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 565,
+      "line": 569,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 570,
+      "line": 574,
       "type": "useState",
       "name": "editModal",
       "setter": "setEditModal",
@@ -20392,13 +20392,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 570,
+      "line": 574,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 576,
+      "line": 580,
       "type": "useState",
       "name": "auditModal",
       "setter": "setAuditModal",
@@ -20406,13 +20406,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 576,
+      "line": 580,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 582,
+      "line": 586,
       "type": "useState",
       "name": "stats",
       "setter": "setStats",
@@ -20420,13 +20420,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 582,
+      "line": 586,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 585,
+      "line": 589,
       "type": "useEffect",
       "hook": "useEffect"
     },
@@ -22062,46 +22062,6 @@
       "hook": "useEffect"
     },
     {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 46,
-      "type": "useState",
-      "name": "localOverrideRate",
-      "setter": "setLocalOverrideRate",
-      "initial": null
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 46,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 47,
-      "type": "useState",
-      "name": "showOverrideWarning",
-      "setter": "setShowOverrideWarning",
-      "initial": null
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 47,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 61,
-      "type": "useEffect",
-      "hook": "useEffect"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 71,
-      "type": "useEffect",
-      "hook": "useEffect"
-    },
-    {
       "file": "puvi-frontend/puvi-frontend-main/src/components/Masters/MasterForm.jsx",
       "line": 304,
       "type": "useState",
@@ -23164,6 +23124,46 @@
     {
       "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
       "line": 44,
+      "type": "useEffect",
+      "hook": "useEffect"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 46,
+      "type": "useState",
+      "name": "localOverrideRate",
+      "setter": "setLocalOverrideRate",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 46,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 47,
+      "type": "useState",
+      "name": "showOverrideWarning",
+      "setter": "setShowOverrideWarning",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 47,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 61,
+      "type": "useEffect",
+      "hook": "useEffect"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 71,
       "type": "useEffect",
       "hook": "useEffect"
     }
@@ -24437,6 +24437,78 @@
       "code": "} catch (error) {"
     },
     {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 197,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 202,
+      "type": "catch",
+      "code": "} catch (error) {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 209,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 214,
+      "type": "catch",
+      "code": "} catch (error) {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 220,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 244,
+      "type": "catch",
+      "code": "} catch (error) {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 450,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 507,
+      "type": "catch",
+      "code": "} catch (error) {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 661,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 705,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 711,
+      "type": "catch",
+      "code": "} catch (timeError) {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+      "line": 731,
+      "type": "catch",
+      "code": "} catch (error) {"
+    },
+    {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
       "line": 50,
       "type": "try-catch",
@@ -24661,78 +24733,6 @@
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/index.js",
       "line": 212,
-      "type": "catch",
-      "code": "} catch (error) {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 197,
-      "type": "try-catch",
-      "code": "try {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 202,
-      "type": "catch",
-      "code": "} catch (error) {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 209,
-      "type": "try-catch",
-      "code": "try {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 214,
-      "type": "catch",
-      "code": "} catch (error) {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 220,
-      "type": "try-catch",
-      "code": "try {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 244,
-      "type": "catch",
-      "code": "} catch (error) {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 450,
-      "type": "try-catch",
-      "code": "try {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 507,
-      "type": "catch",
-      "code": "} catch (error) {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 661,
-      "type": "try-catch",
-      "code": "try {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 705,
-      "type": "try-catch",
-      "code": "try {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 711,
-      "type": "catch",
-      "code": "} catch (timeError) {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-      "line": 731,
       "type": "catch",
       "code": "} catch (error) {"
     },
@@ -25278,97 +25278,97 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 17,
+      "line": 21,
       "type": "try-catch",
       "code": "try {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 33,
+      "line": 37,
       "type": "catch",
       "code": "} catch (error) {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 288,
+      "line": 292,
       "type": "try-catch",
       "code": "try {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 296,
+      "line": 300,
       "type": "catch",
       "code": "} catch (error) {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 423,
+      "line": 427,
       "type": "try-catch",
       "code": "try {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 425,
+      "line": 429,
       "type": "catch",
       "code": "} catch (error) {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 595,
+      "line": 599,
       "type": "try-catch",
       "code": "try {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 613,
+      "line": 617,
       "type": "catch",
       "code": "} catch (err) {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 623,
+      "line": 627,
       "type": "try-catch",
       "code": "try {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 628,
+      "line": 632,
       "type": "catch",
       "code": "} catch (err) {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 652,
+      "line": 656,
       "type": "try-catch",
       "code": "try {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 671,
+      "line": 675,
       "type": "catch",
       "code": "} catch (err) {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 681,
+      "line": 685,
       "type": "try-catch",
       "code": "try {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 695,
+      "line": 699,
       "type": "catch",
       "code": "} catch (err) {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 713,
+      "line": 717,
       "type": "try-catch",
       "code": "try {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
-      "line": 727,
+      "line": 731,
       "type": "catch",
       "code": "} catch (err) {"
     },
