@@ -1,11 +1,11 @@
 # PUVI System - Dependency Analysis Report
 
-**Generated:** 2026-12-05T17:07:47.817Z
+**Generated:** 2026-12-05T17:27:51.803Z
 **Version:** 1.0
 
 ## Executive Summary
 
-- **Total Tables:** 71
+- **Total Tables:** 74
 - **Shared Tables:** 38 (cross-module dependencies)
 - **Hardcoded Categories:** 0
 - **Migration Opportunities:** 0

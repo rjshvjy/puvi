@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generatedAt": "2026-12-05T17:07:46.827Z",
+  "generatedAt": "2026-12-05T17:27:51.016Z",
   "filesScanned": 72,
   "jsFilesScanned": 44,
   "pyFilesScanned": 28,
@@ -1489,11 +1489,11 @@
         "puvi-frontend/puvi-frontend-main/src/index.js",
         "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/BatchProductionReport.js",
         "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
+        "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
         "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/CostCapture.js",
         "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/CostElementsManager.js",
         "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/TimeTracker.js",
         "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/index.js",
-        "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
         "puvi-frontend/puvi-frontend-main/src/modules/MasterData/CustomerManager.js",
         "puvi-frontend/puvi-frontend-main/src/modules/MasterData/LocationsManager.js",
         "puvi-frontend/puvi-frontend-main/src/modules/MastersManagement/index.js",
@@ -2198,6 +2198,12 @@
       "type": "const"
     },
     {
+      "name": "Blending",
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 9,
+      "type": "const"
+    },
+    {
       "name": "CostCapture",
       "file": "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/CostCapture.js",
       "line": 10,
@@ -2219,12 +2225,6 @@
       "name": "CostManagement",
       "file": "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/index.js",
       "line": 12,
-      "type": "const"
-    },
-    {
-      "name": "Blending",
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 9,
       "type": "const"
     },
     {
@@ -10259,7 +10259,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 60,
+      "line": 62,
       "type": "SELECT",
       "tables": [
         "pg_attribute"
@@ -10268,7 +10268,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 87,
+      "line": 89,
       "type": "SELECT",
       "tables": [
         "pg_attribute",
@@ -10278,7 +10278,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 108,
+      "line": 110,
       "type": "SELECT",
       "tables": [
         "pg_attribute",
@@ -10288,7 +10288,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 118,
+      "line": 120,
       "type": "SELECT",
       "tables": [
         "pg_attribute",
@@ -10298,7 +10298,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 137,
+      "line": 139,
       "type": "UPDATE",
       "tables": [
         "pg_attribute",
@@ -10308,7 +10308,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 139,
+      "line": 141,
       "type": "UPDATE",
       "tables": [
         "pg_attribute",
@@ -10318,7 +10318,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 153,
+      "line": 155,
       "type": "SELECT",
       "tables": [
         "pg_attribute",
@@ -10328,7 +10328,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 157,
+      "line": 159,
       "type": "UPDATE",
       "tables": [
         "pg_attribute",
@@ -10338,7 +10338,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 160,
+      "line": 162,
       "type": "UPDATE",
       "tables": [
         "pg_attribute",
@@ -10348,13 +10348,97 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 168,
+      "line": 170,
       "type": "UPDATE",
       "tables": [
         "pg_attribute",
         "public"
       ],
       "preview": "cur.execute(f'UPDATE public.\"{table}\" SET record_status = %s WHERE \"{pk}\" = %s', ('cancelled', row_i"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
+      "line": 215,
+      "type": "SELECT",
+      "tables": [
+        "pg_attribute",
+        "public",
+        "system_configuration"
+      ],
+      "preview": "cur.execute(\"SELECT config_value FROM system_configuration WHERE config_key = %s\", (key,))"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
+      "line": 235,
+      "type": "SELECT",
+      "tables": [
+        "pg_attribute",
+        "public",
+        "system_configuration"
+      ],
+      "preview": "cur.execute(f'''SELECT c.record_status, p.\"{DATE_COLUMNS[parent]}\", p.created_at"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
+      "line": 239,
+      "type": "SELECT",
+      "tables": [
+        "pg_attribute",
+        "public",
+        "system_configuration"
+      ],
+      "preview": "cur.execute(f'''SELECT record_status, \"{DATE_COLUMNS[table]}\", created_at"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
+      "line": 278,
+      "type": "SELECT",
+      "tables": [
+        "pg_attribute",
+        "public",
+        "system_configuration",
+        "gst_return_filings"
+      ],
+      "preview": "cur.execute(\"SELECT 1 FROM gst_return_filings WHERE period = %s\", (period,))"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
+      "line": 303,
+      "type": "SELECT",
+      "tables": [
+        "pg_attribute",
+        "public",
+        "system_configuration",
+        "gst_return_filings"
+      ],
+      "preview": "cur.execute(f'SELECT * FROM public.\"{table}\" WHERE \"{pk}\" = %s', (row_id,))"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
+      "line": 311,
+      "type": "SELECT",
+      "tables": [
+        "pg_attribute",
+        "public",
+        "system_configuration",
+        "gst_return_filings",
+        "correction_categories"
+      ],
+      "preview": "cur.execute(\"SELECT is_active FROM correction_categories WHERE code = %s\", (category,))"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
+      "line": 324,
+      "type": "INSERT",
+      "tables": [
+        "pg_attribute",
+        "public",
+        "system_configuration",
+        "gst_return_filings",
+        "correction_categories",
+        "transaction_audit_log"
+      ],
+      "preview": "cur.execute(\"\"\""
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/expiry_utils.py",
@@ -11134,6 +11218,7 @@
       "name": "system_configuration",
       "files": [
         "puvi-backend/puvi-backend-main/modules/opening_balance.py",
+        "puvi-backend/puvi-backend-main/utils/corrections.py",
         "puvi-backend/puvi-backend-main/app.py"
       ]
     },
@@ -11280,6 +11365,24 @@
     },
     {
       "name": "public",
+      "files": [
+        "puvi-backend/puvi-backend-main/utils/corrections.py"
+      ]
+    },
+    {
+      "name": "gst_return_filings",
+      "files": [
+        "puvi-backend/puvi-backend-main/utils/corrections.py"
+      ]
+    },
+    {
+      "name": "correction_categories",
+      "files": [
+        "puvi-backend/puvi-backend-main/utils/corrections.py"
+      ]
+    },
+    {
+      "name": "transaction_audit_log",
       "files": [
         "puvi-backend/puvi-backend-main/utils/corrections.py"
       ]
@@ -11735,6 +11838,118 @@
       "isAsync": false
     },
     {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 9,
+      "name": "Blending",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 49,
+      "name": "fetchOilTypes",
+      "params": "",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 64,
+      "name": "fetchAvailableResultTypes",
+      "params": "",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 77,
+      "name": "checkResultOilTypeNeeded",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 100,
+      "name": "fetchBatchesForOilType",
+      "params": "oilType, componentId",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 115,
+      "name": "fetchBlendHistory",
+      "params": "",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 127,
+      "name": "handleOilTypeChange",
+      "params": "componentId, oilType",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 147,
+      "name": "handleBatchChange",
+      "params": "componentId, batchId",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 171,
+      "name": "handlePercentageChange",
+      "params": "componentId, percentage",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 181,
+      "name": "addComponent",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 197,
+      "name": "removeComponent",
+      "params": "componentId",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 204,
+      "name": "calculateTotals",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 231,
+      "name": "isDifferentOilsMix",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 237,
+      "name": "handleSubmit",
+      "params": "",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/CostCapture.js",
       "line": 30,
       "name": "getActivityFromStage",
@@ -12093,118 +12308,6 @@
       "params": "category",
       "type": "arrow",
       "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 9,
-      "name": "Blending",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 49,
-      "name": "fetchOilTypes",
-      "params": "",
-      "type": "arrow",
-      "isAsync": true
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 64,
-      "name": "fetchAvailableResultTypes",
-      "params": "",
-      "type": "arrow",
-      "isAsync": true
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 77,
-      "name": "checkResultOilTypeNeeded",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 100,
-      "name": "fetchBatchesForOilType",
-      "params": "oilType, componentId",
-      "type": "arrow",
-      "isAsync": true
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 115,
-      "name": "fetchBlendHistory",
-      "params": "",
-      "type": "arrow",
-      "isAsync": true
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 127,
-      "name": "handleOilTypeChange",
-      "params": "componentId, oilType",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 147,
-      "name": "handleBatchChange",
-      "params": "componentId, batchId",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 171,
-      "name": "handlePercentageChange",
-      "params": "componentId, percentage",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 181,
-      "name": "addComponent",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 197,
-      "name": "removeComponent",
-      "params": "componentId",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 204,
-      "name": "calculateTotals",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 231,
-      "name": "isDifferentOilsMix",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 237,
-      "name": "handleSubmit",
-      "params": "",
-      "type": "arrow",
-      "isAsync": true
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/MasterData/CustomerManager.js",
@@ -17096,7 +17199,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 48,
+      "line": 50,
       "name": "_cols",
       "params": "names",
       "type": "python",
@@ -17104,7 +17207,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 52,
+      "line": 54,
       "name": "_pk",
       "params": "table",
       "type": "python",
@@ -17112,7 +17215,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 58,
+      "line": 60,
       "name": "table_columns",
       "params": "cur, table",
       "type": "python",
@@ -17120,7 +17223,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 69,
+      "line": 71,
       "name": "copy_row",
       "params": "cur, table, row_id, overrides=None",
       "type": "python",
@@ -17128,7 +17231,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 116,
+      "line": 118,
       "name": "_require_active",
       "params": "cur, table, row_id",
       "type": "python",
@@ -17136,7 +17239,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 126,
+      "line": 128,
       "name": "supersede_row",
       "params": "cur, table, row_id, changes",
       "type": "python",
@@ -17144,7 +17247,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 143,
+      "line": 145,
       "name": "reverse_row",
       "params": "cur, table, row_id, negate",
       "type": "python",
@@ -17152,9 +17255,105 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 164,
+      "line": 166,
       "name": "cancel_row",
       "params": "cur, table, row_id",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
+      "line": 214,
+      "name": "_config",
+      "params": "cur, key",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
+      "line": 220,
+      "name": "edit_window_hours",
+      "params": "cur",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
+      "line": 225,
+      "name": "hard_lock_day",
+      "params": "cur",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
+      "line": 230,
+      "name": "_entry_facts",
+      "params": "cur, table, row_id",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
+      "line": 247,
+      "name": "_period",
+      "params": "day_number",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
+      "line": 252,
+      "name": "correction_policy",
+      "params": "cur, table, row_id, is_admin=False, now=None",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
+      "line": 294,
+      "name": "_require",
+      "params": "policy, action",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
+      "line": 301,
+      "name": "_snapshot",
+      "params": "cur, table, row_id",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
+      "line": 307,
+      "name": "validate_reason",
+      "params": "cur, category, reason",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
+      "line": 337,
+      "name": "_reverse_and_replace",
+      "params": "cur, table, row_id, changes, negate",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
+      "line": 345,
+      "name": "edit_entry",
+      "params": "cur, table, row_id, changes, negate, category, reason, user, is_admin=False, now=None",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
+      "line": 374,
+      "name": "cancel_entry",
+      "params": "cur, table, row_id, category, reason, user, is_admin=False, now=None",
       "type": "python",
       "isRoute": false
     },
@@ -17913,6 +18112,158 @@
       "hook": "useEffect"
     },
     {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 10,
+      "type": "useState",
+      "name": "oilTypes",
+      "setter": "setOilTypes",
+      "initial": "[]"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 10,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 11,
+      "type": "useState",
+      "name": "blendHistory",
+      "setter": "setBlendHistory",
+      "initial": "[]"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 11,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 12,
+      "type": "useState",
+      "name": "showHistory",
+      "setter": "setShowHistory",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 12,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 13,
+      "type": "useState",
+      "name": "loading",
+      "setter": "setLoading",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 13,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 14,
+      "type": "useState",
+      "name": "message",
+      "setter": "setMessage",
+      "initial": ""
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 14,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 17,
+      "type": "useState",
+      "name": "resultOilType",
+      "setter": "setResultOilType",
+      "initial": ""
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 17,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 18,
+      "type": "useState",
+      "name": "availableResultTypes",
+      "setter": "setAvailableResultTypes",
+      "initial": "[]"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 18,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 21,
+      "type": "useState",
+      "name": "blendData",
+      "setter": "setBlendData",
+      "initial": "{}"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 21,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 29,
+      "type": "useState",
+      "name": "components",
+      "setter": "setComponents",
+      "initial": "[]"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 29,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 35,
+      "type": "useState",
+      "name": "batchesForComponents",
+      "setter": "setBatchesForComponents",
+      "initial": "{}"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 35,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 40,
+      "type": "useEffect",
+      "hook": "useEffect"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 45,
+      "type": "useEffect",
+      "hook": "useEffect"
+    },
+    {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/CostCapture.js",
       "line": 22,
       "type": "useState",
@@ -18413,158 +18764,6 @@
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/index.js",
       "line": 44,
-      "type": "useEffect",
-      "hook": "useEffect"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 10,
-      "type": "useState",
-      "name": "oilTypes",
-      "setter": "setOilTypes",
-      "initial": "[]"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 10,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 11,
-      "type": "useState",
-      "name": "blendHistory",
-      "setter": "setBlendHistory",
-      "initial": "[]"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 11,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 12,
-      "type": "useState",
-      "name": "showHistory",
-      "setter": "setShowHistory",
-      "initial": null
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 12,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 13,
-      "type": "useState",
-      "name": "loading",
-      "setter": "setLoading",
-      "initial": null
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 13,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 14,
-      "type": "useState",
-      "name": "message",
-      "setter": "setMessage",
-      "initial": ""
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 14,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 17,
-      "type": "useState",
-      "name": "resultOilType",
-      "setter": "setResultOilType",
-      "initial": ""
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 17,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 18,
-      "type": "useState",
-      "name": "availableResultTypes",
-      "setter": "setAvailableResultTypes",
-      "initial": "[]"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 18,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 21,
-      "type": "useState",
-      "name": "blendData",
-      "setter": "setBlendData",
-      "initial": "{}"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 21,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 29,
-      "type": "useState",
-      "name": "components",
-      "setter": "setComponents",
-      "initial": "[]"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 29,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 35,
-      "type": "useState",
-      "name": "batchesForComponents",
-      "setter": "setBatchesForComponents",
-      "initial": "{}"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 35,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 40,
-      "type": "useEffect",
-      "hook": "useEffect"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 45,
       "type": "useEffect",
       "hook": "useEffect"
     },
@@ -24684,6 +24883,66 @@
       "code": "} catch (error) {"
     },
     {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 50,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 58,
+      "type": "catch",
+      "code": "} catch (error) {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 65,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 72,
+      "type": "catch",
+      "code": "} catch (error) {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 101,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 110,
+      "type": "catch",
+      "code": "} catch (error) {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 116,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 122,
+      "type": "catch",
+      "code": "} catch (error) {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 266,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 329,
+      "type": "catch",
+      "code": "} catch (error) {"
+    },
+    {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/CostCapture.js",
       "line": 275,
       "type": "try-catch",
@@ -24848,66 +25107,6 @@
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/index.js",
       "line": 212,
-      "type": "catch",
-      "code": "} catch (error) {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 50,
-      "type": "try-catch",
-      "code": "try {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 58,
-      "type": "catch",
-      "code": "} catch (error) {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 65,
-      "type": "try-catch",
-      "code": "try {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 72,
-      "type": "catch",
-      "code": "} catch (error) {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 101,
-      "type": "try-catch",
-      "code": "try {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 110,
-      "type": "catch",
-      "code": "} catch (error) {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 116,
-      "type": "try-catch",
-      "code": "try {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 122,
-      "type": "catch",
-      "code": "} catch (error) {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 266,
-      "type": "try-catch",
-      "code": "try {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 329,
       "type": "catch",
       "code": "} catch (error) {"
     },
@@ -28832,7 +29031,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 131,
+      "line": 133,
       "type": "except",
       "code": "except `changes`. The old row is kept, marked superseded, and points at the"
     },
@@ -29256,9 +29455,9 @@
     "exports": 45,
     "imports": 67,
     "hardcodedValues": 26,
-    "databaseQueries": 547,
-    "databaseTables": 71,
-    "functions": 788,
+    "databaseQueries": 554,
+    "databaseTables": 74,
+    "functions": 800,
     "stateHooks": 828,
     "missingEndpoints": 1,
     "errorHandlers": 751

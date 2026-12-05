@@ -1,8 +1,8 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-12-05T17:07:47.817Z",
+  "generatedAt": "2026-12-05T17:27:51.803Z",
   "summary": {
-    "totalTables": 71,
+    "totalTables": 74,
     "sharedTables": 38,
     "hardcodedCategories": 0,
     "migrationOpportunities": 0
@@ -1277,7 +1277,7 @@
         "opening-balance",
         "unknown"
       ],
-      "fileCount": 2,
+      "fileCount": 3,
       "operations": {
         "opening-balance": {
           "files": [
@@ -1287,6 +1287,7 @@
         },
         "unknown": {
           "files": [
+            "puvi-backend/puvi-backend-main/utils/corrections.py",
             "puvi-backend/puvi-backend-main/app.py"
           ],
           "queryCount": 0
@@ -1659,6 +1660,48 @@
       }
     },
     "public": {
+      "usedBy": [
+        "unknown"
+      ],
+      "fileCount": 1,
+      "operations": {
+        "unknown": {
+          "files": [
+            "puvi-backend/puvi-backend-main/utils/corrections.py"
+          ],
+          "queryCount": 0
+        }
+      }
+    },
+    "gst_return_filings": {
+      "usedBy": [
+        "unknown"
+      ],
+      "fileCount": 1,
+      "operations": {
+        "unknown": {
+          "files": [
+            "puvi-backend/puvi-backend-main/utils/corrections.py"
+          ],
+          "queryCount": 0
+        }
+      }
+    },
+    "correction_categories": {
+      "usedBy": [
+        "unknown"
+      ],
+      "fileCount": 1,
+      "operations": {
+        "unknown": {
+          "files": [
+            "puvi-backend/puvi-backend-main/utils/corrections.py"
+          ],
+          "queryCount": 0
+        }
+      }
+    },
+    "transaction_audit_log": {
       "usedBy": [
         "unknown"
       ],
@@ -2166,7 +2209,7 @@
         "unknown"
       ],
       "moduleCount": 2,
-      "fileCount": 2,
+      "fileCount": 3,
       "risk": "LOW",
       "recommendation": "Changes will affect opening-balance, unknown"
     },
