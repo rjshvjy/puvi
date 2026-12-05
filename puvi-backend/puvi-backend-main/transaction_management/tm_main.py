@@ -38,15 +38,7 @@ from .tm_input_operations import (
     get_writeoff_for_adjustment,
     approve_purchase_return,
     get_correction_summary,
-    # Legacy functions (kept for backward compatibility during transition)
-    get_purchase_for_edit,
-    update_purchase,
-    delete_purchase,
-    get_writeoff_for_edit,
-    update_writeoff,
-    delete_writeoff,
-    list_purchases_with_status,
-    list_writeoffs_with_status
+    # Legacy edit/delete names are defined as stubs below (no longer in tm_input_operations)
 )
 
 from .tm_production_operations import (
@@ -123,10 +115,6 @@ def delete_writeoff(writeoff_id, reason='', user='System'):
 def list_purchases_with_status(filters=None):
     """Legacy stub - redirects to new status function"""
     return list_purchases_with_correction_status(filters)
-
-def list_writeoffs_with_status(filters=None):
-    """Legacy stub - already exists in new module"""
-    return list_writeoffs_with_status(filters)
 
 # ============================================
 # MODULE OPERATIONS MAPPING (UPDATED)

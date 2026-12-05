@@ -504,6 +504,22 @@ def refresh_writeoff_metrics():
         close_connection(conn, cur)
 
 
+def _get_byproduct_name(reference_type, reference_id):
+    """Helper to get byproduct name"""
+    if reference_type == 'oil_cake':
+        return 'Oil Cake'
+    elif reference_type == 'sludge':
+        return 'Sludge'
+    return 'Unknown'
+
+
+def _get_byproduct_category(reference_type):
+    """Helper to get byproduct category"""
+    if reference_type in ['oil_cake', 'sludge']:
+        return 'By-product'
+    return 'Material'
+
+
 @writeoff_analytics_bp.route('/api/writeoff_report/<int:writeoff_id>', methods=['GET'])
 def get_writeoff_report(writeoff_id):
     """Generate printable writeoff certificate/report"""
@@ -554,8 +570,8 @@ def get_writeoff_report(writeoff_id):
             'writeoff_number': f'WO-{integer_to_date(row[2], "%Y")}-{str(row[0]).zfill(4)}',
             'writeoff_date': integer_to_date(row[2]),
             'material_details': {
-                'name': row[15] if row[15] else self._get_byproduct_name(row[10], row[11]),
-                'category': row[17] if row[17] else self._get_byproduct_category(row[10]),
+                'name': row[15] if row[15] else _get_byproduct_name(row[10], row[11]),
+                'category': row[17] if row[17] else _get_byproduct_category(row[10]),
                 'quantity': float(row[3]),
                 'unit': row[16] if row[16] else 'kg',
                 'rate': float(row[4]),
@@ -609,17 +625,4 @@ def get_writeoff_report(writeoff_id):
         return jsonify({'success': False, 'error': str(e)}), 500
     finally:
         close_connection(conn, cur)
-    
-    def _get_byproduct_name(self, reference_type, reference_id):
-        """Helper to get byproduct name"""
-        if reference_type == 'oil_cake':
-            return 'Oil Cake'
-        elif reference_type == 'sludge':
-            return 'Sludge'
-        return 'Unknown'
-    
-    def _get_byproduct_category(self, reference_type):
-        """Helper to get byproduct category"""
-        if reference_type in ['oil_cake', 'sludge']:
-            return 'By-product'
-        return 'Material'
+
