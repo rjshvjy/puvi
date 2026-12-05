@@ -15,6 +15,7 @@ from db_utils import get_db_connection, close_connection, synchronize_all_sequen
 
 # Import all module blueprints
 from modules.purchase import purchase_bp
+from modules.purchase_corrections import purchase_corrections_bp
 from modules.material_writeoff import writeoff_bp
 from modules.writeoff_analytics import writeoff_analytics_bp
 from modules.batch_production import batch_bp
@@ -99,6 +100,7 @@ def ensure_cors_headers(response):
 
 # Register all blueprints
 app.register_blueprint(purchase_bp)
+app.register_blueprint(purchase_corrections_bp)
 app.register_blueprint(writeoff_bp)
 app.register_blueprint(writeoff_analytics_bp)
 app.register_blueprint(batch_bp)
