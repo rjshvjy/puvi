@@ -1,0 +1,35 @@
+name: Backend tests
+
+on:
+  pull_request:
+    paths:
+      - "puvi-backend/**"
+      - ".github/workflows/backend-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "puvi-backend/**"
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: puvi-backend/puvi-backend-main
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - run: ./tests/run_tests.sh
+        env:
+          PUVI_TEST_PG: postgresql://postgres:postgres@localhost:5432/postgres
