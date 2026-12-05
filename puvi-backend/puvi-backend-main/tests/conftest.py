@@ -61,6 +61,9 @@ def _build_template():
     cur.execute('CREATE EXTENSION IF NOT EXISTS "uuid-ossp"')
     cur.execute("CREATE EXTENSION IF NOT EXISTS pgcrypto")
     cur.execute((HERE / "db" / "schema.sql").read_text())
+    # Migrations not yet in the snapshot; each one is idempotent.
+    for migration in sorted((BACKEND / "migrations").glob("*.sql")):
+        cur.execute(migration.read_text())
 
     seed = json.loads((HERE / "db" / "seed.json").read_text())
     cur.execute("SET session_replication_role = replica")  # skip FK/trigger order
@@ -71,7 +74,9 @@ def _build_template():
                  AND NOT attisdropped AND attgenerated = ''""",
             (f"public.{table}",),
         )
-        cols = ", ".join(f'"{r[0]}"' for r in cur.fetchall())
+        # Only columns the seed carries, so columns added later take their defaults.
+        present = set(rows[0])
+        cols = ", ".join(f'"{r[0]}"' for r in cur.fetchall() if r[0] in present)
         cur.execute(
             f'INSERT INTO public."{table}" ({cols}) '
             f'SELECT {cols} FROM json_populate_recordset(NULL::public."{table}", %s)',
