@@ -1,6 +1,6 @@
 # Table Usage Issues
 
-Generated: 2026-12-05 17:27:53.887567
+Generated: 2026-12-05 17:32:01.008783
 
 ## ⚠️ Orphaned Tables
 These tables exist in database but are not used in any code:
@@ -190,7 +190,7 @@ These tables are referenced in code but don't exist in database:
 - date
   Files: puvi-backend/puvi-backend-main/utils/traceability.py
 - datetime
-  Files: puvi-backend/puvi-backend-main/app.py, puvi-backend/puvi-backend-main/inventory_utils.py, puvi-backend/puvi-backend-main/tests/test_correction_rules.py and 18 more
+  Files: puvi-backend/puvi-backend-main/app.py, puvi-backend/puvi-backend-main/inventory_utils.py, puvi-backend/puvi-backend-main/tests/test_correction_rules.py and 19 more
 - dateutil
   Files: puvi-backend/puvi-backend-main/utils/expiry_utils.py
 - days
@@ -658,7 +658,7 @@ These tables are referenced in code but don't exist in database:
 - static
   Files: puvi-backend/puvi-backend-main/modules/masters_common.py
 - statistics
-  Files: puvi-backend/puvi-backend-main/app.py, puvi-backend/puvi-backend-main/transaction_management/tm_main.py, puvi-backend/puvi-backend-main/modules/opening_balance.py and 2 more
+  Files: puvi-backend/puvi-backend-main/app.py, puvi-backend/puvi-backend-main/tests/test_live_rows_only.py, puvi-backend/puvi-backend-main/transaction_management/tm_main.py and 3 more
 - stats
   Files: puvi-backend/puvi-backend-main/modules/sku_outbound.py
 - status
@@ -742,7 +742,7 @@ These tables are referenced in code but don't exist in database:
 - total_productions
   Files: puvi-backend/puvi-backend-main/modules/sku_management.py
 - total_purchases
-  Files: puvi-backend/puvi-backend-main/modules/purchase.py
+  Files: puvi-backend/puvi-backend-main/tests/test_live_rows_only.py, puvi-backend/puvi-backend-main/modules/purchase.py
 - total_sales
   Files: puvi-backend/puvi-backend-main/modules/material_sales.py
 - total_seed_varieties
@@ -814,7 +814,7 @@ These tables are referenced in code but don't exist in database:
 - user
   Files: puvi-backend/puvi-backend-main/utils/traceability.py
 - utils
-  Files: puvi-backend/puvi-backend-main/tests/test_correction_rules.py, puvi-backend/puvi-backend-main/tests/test_corrections.py, puvi-backend/puvi-backend-main/utils/expiry_utils.py and 17 more
+  Files: puvi-backend/puvi-backend-main/tests/test_correction_rules.py, puvi-backend/puvi-backend-main/tests/test_live_rows_only.py, puvi-backend/puvi-backend-main/tests/test_corrections.py and 18 more
 - v_writeoff_trends
   Files: puvi-backend/puvi-backend-main/modules/writeoff_analytics.py
 - validation

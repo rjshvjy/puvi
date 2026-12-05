@@ -521,7 +521,8 @@ def get_purchase_history():
             FROM purchases p
             LEFT JOIN suppliers s ON p.supplier_id = s.supplier_id
             LEFT JOIN purchase_items pi ON p.purchase_id = pi.purchase_id
-            WHERE 1=1
+                AND pi.record_status = 'active'
+            WHERE p.record_status = 'active'
         """
         
         params = []
@@ -579,6 +580,7 @@ def get_purchase_history():
                 JOIN materials m ON pi.material_id = m.material_id
                 LEFT JOIN subcategories_master s ON m.subcategory_id = s.subcategory_id
                 WHERE pi.purchase_id = %s
+                    AND pi.record_status = 'active'
                 ORDER BY pi.item_id
             """, (row[0],))
             
@@ -617,6 +619,8 @@ def get_purchase_history():
                 COUNT(DISTINCT pi.material_id) as unique_materials
             FROM purchases p
             LEFT JOIN purchase_items pi ON p.purchase_id = pi.purchase_id
+                AND pi.record_status = 'active'
+            WHERE p.record_status = 'active'
         """)
         
         stats = cur.fetchone()

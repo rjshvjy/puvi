@@ -284,13 +284,13 @@ def system_info():
             SELECT 
                 (SELECT COUNT(*) FROM suppliers WHERE is_active = true) as active_suppliers,
                 (SELECT COUNT(*) FROM materials WHERE is_active = true) as active_materials,
-                (SELECT COUNT(*) FROM purchases) as total_purchases,
-                (SELECT COUNT(*) FROM batch) as total_batches,
+                (SELECT COUNT(*) FROM purchases WHERE record_status = 'active') as total_purchases,
+                (SELECT COUNT(*) FROM batch WHERE record_status = 'active') as total_batches,
                 (SELECT COUNT(*) FROM sku_master WHERE is_active = true) as active_skus,
-                (SELECT COUNT(*) FROM sku_production) as total_productions,
+                (SELECT COUNT(*) FROM sku_production WHERE record_status = 'active') as total_productions,
                 (SELECT COUNT(*) FROM locations_master WHERE is_active = true) as active_locations,
                 (SELECT COUNT(*) FROM customers WHERE is_active = true) as active_customers,
-                (SELECT COUNT(*) FROM sku_outbound) as total_outbounds
+                (SELECT COUNT(*) FROM sku_outbound WHERE record_status = 'active') as total_outbounds
         """)
         stats = cur.fetchone()
         
