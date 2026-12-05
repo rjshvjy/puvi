@@ -1,5 +1,5 @@
 # Feature Pack: WRITEOFF-REPORT
-Generated: 2026-12-05T17:35:08.010Z
+Generated: 2026-12-05T23:41:58.576Z
 Routes: 2 | Tables: 15 | Files: 2
 
 ## Table of Contents

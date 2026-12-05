@@ -1,9 +1,9 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-12-05T17:35:07.948Z",
+  "generatedAt": "2026-12-05T23:41:58.518Z",
   "summary": {
-    "totalTables": 74,
-    "sharedTables": 38,
+    "totalTables": 75,
+    "sharedTables": 39,
     "hardcodedCategories": 0,
     "migrationOpportunities": 0
   },
@@ -17,7 +17,7 @@
         "sku-production",
         "unknown"
       ],
-      "fileCount": 6,
+      "fileCount": 7,
       "operations": {
         "batch-production": {
           "files": [
@@ -51,6 +51,7 @@
         },
         "unknown": {
           "files": [
+            "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
             "puvi-backend/puvi-backend-main/app.py"
           ],
           "queryCount": 0
@@ -60,9 +61,10 @@
     "purchase_items": {
       "usedBy": [
         "batch-production",
-        "purchase"
+        "purchase",
+        "unknown"
       ],
-      "fileCount": 2,
+      "fileCount": 3,
       "operations": {
         "batch-production": {
           "files": [
@@ -73,6 +75,12 @@
         "purchase": {
           "files": [
             "puvi-backend/puvi-backend-main/modules/purchase.py"
+          ],
+          "queryCount": 0
+        },
+        "unknown": {
+          "files": [
+            "puvi-backend/puvi-backend-main/utils/purchase_corrections.py"
           ],
           "queryCount": 0
         }
@@ -105,7 +113,7 @@
         "writeoff-analytics",
         "unknown"
       ],
-      "fileCount": 11,
+      "fileCount": 12,
       "operations": {
         "batch-production": {
           "files": [
@@ -163,6 +171,7 @@
         },
         "unknown": {
           "files": [
+            "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
             "puvi-backend/puvi-backend-main/utils/traceability.py",
             "puvi-backend/puvi-backend-main/app.py"
           ],
@@ -183,7 +192,7 @@
         "writeoff-analytics",
         "unknown"
       ],
-      "fileCount": 11,
+      "fileCount": 12,
       "operations": {
         "batch-production": {
           "files": [
@@ -241,6 +250,7 @@
         },
         "unknown": {
           "files": [
+            "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
             "puvi-backend/puvi-backend-main/utils/traceability.py",
             "puvi-backend/puvi-backend-main/app.py"
           ],
@@ -414,7 +424,7 @@
         "sku-production",
         "unknown"
       ],
-      "fileCount": 8,
+      "fileCount": 9,
       "operations": {
         "batch-production": {
           "files": [
@@ -460,6 +470,7 @@
         },
         "unknown": {
           "files": [
+            "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
             "puvi-backend/puvi-backend-main/inventory_utils.py"
           ],
           "queryCount": 0
@@ -623,9 +634,10 @@
     "blend_batch_components": {
       "usedBy": [
         "blending",
-        "sku-production"
+        "sku-production",
+        "unknown"
       ],
-      "fileCount": 2,
+      "fileCount": 3,
       "operations": {
         "blending": {
           "files": [
@@ -638,6 +650,12 @@
             "puvi-backend/puvi-backend-main/modules/sku_production.py"
           ],
           "queryCount": 0
+        },
+        "unknown": {
+          "files": [
+            "puvi-backend/puvi-backend-main/utils/purchase_corrections.py"
+          ],
+          "queryCount": 0
         }
       }
     },
@@ -645,9 +663,10 @@
       "usedBy": [
         "blending",
         "masters-crud",
-        "sku-production"
+        "sku-production",
+        "unknown"
       ],
-      "fileCount": 3,
+      "fileCount": 4,
       "operations": {
         "blending": {
           "files": [
@@ -664,6 +683,12 @@
         "sku-production": {
           "files": [
             "puvi-backend/puvi-backend-main/modules/sku_production.py"
+          ],
+          "queryCount": 0
+        },
+        "unknown": {
+          "files": [
+            "puvi-backend/puvi-backend-main/utils/purchase_corrections.py"
           ],
           "queryCount": 0
         }
@@ -1154,7 +1179,7 @@
         "sku-production",
         "unknown"
       ],
-      "fileCount": 5,
+      "fileCount": 6,
       "operations": {
         "material-writeoff": {
           "files": [
@@ -1182,6 +1207,7 @@
         },
         "unknown": {
           "files": [
+            "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
             "puvi-backend/puvi-backend-main/app.py"
           ],
           "queryCount": 0
@@ -1316,7 +1342,7 @@
         "system-config",
         "unknown"
       ],
-      "fileCount": 6,
+      "fileCount": 7,
       "operations": {
         "opening-balance": {
           "files": [
@@ -1344,6 +1370,7 @@
         },
         "unknown": {
           "files": [
+            "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
             "puvi-backend/puvi-backend-main/utils/traceability.py",
             "puvi-backend/puvi-backend-main/app.py"
           ],
@@ -1563,13 +1590,20 @@
     },
     "sku_oil_allocation": {
       "usedBy": [
-        "sku-production"
+        "sku-production",
+        "unknown"
       ],
-      "fileCount": 1,
+      "fileCount": 2,
       "operations": {
         "sku-production": {
           "files": [
             "puvi-backend/puvi-backend-main/modules/sku_production.py"
+          ],
+          "queryCount": 0
+        },
+        "unknown": {
+          "files": [
+            "puvi-backend/puvi-backend-main/utils/purchase_corrections.py"
           ],
           "queryCount": 0
         }
@@ -1691,11 +1725,12 @@
       "usedBy": [
         "unknown"
       ],
-      "fileCount": 1,
+      "fileCount": 2,
       "operations": {
         "unknown": {
           "files": [
-            "puvi-backend/puvi-backend-main/utils/corrections.py"
+            "puvi-backend/puvi-backend-main/utils/corrections.py",
+            "puvi-backend/puvi-backend-main/utils/purchase_corrections.py"
           ],
           "queryCount": 0
         }
@@ -1705,11 +1740,12 @@
       "usedBy": [
         "unknown"
       ],
-      "fileCount": 1,
+      "fileCount": 2,
       "operations": {
         "unknown": {
           "files": [
-            "puvi-backend/puvi-backend-main/utils/corrections.py"
+            "puvi-backend/puvi-backend-main/utils/corrections.py",
+            "puvi-backend/puvi-backend-main/utils/purchase_corrections.py"
           ],
           "queryCount": 0
         }
@@ -1724,6 +1760,20 @@
         "unknown": {
           "files": [
             "puvi-backend/puvi-backend-main/utils/expiry_utils.py"
+          ],
+          "queryCount": 0
+        }
+      }
+    },
+    "cost_corrections": {
+      "usedBy": [
+        "unknown"
+      ],
+      "fileCount": 1,
+      "operations": {
+        "unknown": {
+          "files": [
+            "puvi-backend/puvi-backend-main/utils/purchase_corrections.py"
           ],
           "queryCount": 0
         }
@@ -1785,7 +1835,7 @@
         "unknown"
       ],
       "moduleCount": 6,
-      "fileCount": 6,
+      "fileCount": 7,
       "risk": "HIGH",
       "recommendation": "⚠️ CRITICAL: Changes require coordination across 6 modules"
     },
@@ -1804,7 +1854,7 @@
         "unknown"
       ],
       "moduleCount": 10,
-      "fileCount": 11,
+      "fileCount": 12,
       "risk": "HIGH",
       "recommendation": "⚠️ CRITICAL: Changes require coordination across 10 modules"
     },
@@ -1823,7 +1873,7 @@
         "unknown"
       ],
       "moduleCount": 10,
-      "fileCount": 11,
+      "fileCount": 12,
       "risk": "HIGH",
       "recommendation": "⚠️ CRITICAL: Changes require coordination across 10 modules"
     },
@@ -1858,7 +1908,7 @@
         "unknown"
       ],
       "moduleCount": 8,
-      "fileCount": 8,
+      "fileCount": 9,
       "risk": "HIGH",
       "recommendation": "⚠️ CRITICAL: Changes require coordination across 8 modules"
     },
@@ -1903,6 +1953,19 @@
       "fileCount": 5,
       "risk": "HIGH",
       "recommendation": "⚠️ CRITICAL: Changes require coordination across 5 modules"
+    },
+    {
+      "table": "blend_batches",
+      "sharedBy": [
+        "blending",
+        "masters-crud",
+        "sku-production",
+        "unknown"
+      ],
+      "moduleCount": 4,
+      "fileCount": 4,
+      "risk": "HIGH",
+      "recommendation": "⚠️ CRITICAL: Changes require coordination across 4 modules"
     },
     {
       "table": "customers",
@@ -1967,7 +2030,7 @@
         "unknown"
       ],
       "moduleCount": 5,
-      "fileCount": 5,
+      "fileCount": 6,
       "risk": "HIGH",
       "recommendation": "⚠️ CRITICAL: Changes require coordination across 5 modules"
     },
@@ -1981,9 +2044,21 @@
         "unknown"
       ],
       "moduleCount": 5,
-      "fileCount": 6,
+      "fileCount": 7,
       "risk": "HIGH",
       "recommendation": "⚠️ CRITICAL: Changes require coordination across 5 modules"
+    },
+    {
+      "table": "purchase_items",
+      "sharedBy": [
+        "batch-production",
+        "purchase",
+        "unknown"
+      ],
+      "moduleCount": 3,
+      "fileCount": 3,
+      "risk": "MEDIUM",
+      "recommendation": "Changes will affect batch-production, purchase, unknown"
     },
     {
       "table": "oil_cake_inventory",
@@ -2010,16 +2085,16 @@
       "recommendation": "Changes will affect batch-production, cost-management, masters-crud"
     },
     {
-      "table": "blend_batches",
+      "table": "blend_batch_components",
       "sharedBy": [
         "blending",
-        "masters-crud",
-        "sku-production"
+        "sku-production",
+        "unknown"
       ],
       "moduleCount": 3,
       "fileCount": 3,
       "risk": "MEDIUM",
-      "recommendation": "Changes will affect blending, masters-crud, sku-production"
+      "recommendation": "Changes will affect blending, sku-production, unknown"
     },
     {
       "table": "sku_expiry_tracking",
@@ -2082,17 +2157,6 @@
       "recommendation": "Changes will affect material-writeoff, opening-balance, writeoff-analytics"
     },
     {
-      "table": "purchase_items",
-      "sharedBy": [
-        "batch-production",
-        "purchase"
-      ],
-      "moduleCount": 2,
-      "fileCount": 2,
-      "risk": "LOW",
-      "recommendation": "Changes will affect batch-production, purchase"
-    },
-    {
       "table": "oil_cake_sales",
       "sharedBy": [
         "batch-production",
@@ -2113,17 +2177,6 @@
       "fileCount": 3,
       "risk": "LOW",
       "recommendation": "Changes will affect batch-production, unknown"
-    },
-    {
-      "table": "blend_batch_components",
-      "sharedBy": [
-        "blending",
-        "sku-production"
-      ],
-      "moduleCount": 2,
-      "fileCount": 2,
-      "risk": "LOW",
-      "recommendation": "Changes will affect blending, sku-production"
     },
     {
       "table": "cost_element_rate_history",
@@ -2256,6 +2309,17 @@
       "fileCount": 2,
       "risk": "LOW",
       "recommendation": "Changes will affect sku-management, sku-production"
+    },
+    {
+      "table": "sku_oil_allocation",
+      "sharedBy": [
+        "sku-production",
+        "unknown"
+      ],
+      "moduleCount": 2,
+      "fileCount": 2,
+      "risk": "LOW",
+      "recommendation": "Changes will affect sku-production, unknown"
     }
   ],
   "migrationOpportunities": [],

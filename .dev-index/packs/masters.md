@@ -1,5 +1,5 @@
 # Feature Pack: MASTERS
-Generated: 2026-12-05T17:35:08.005Z
+Generated: 2026-12-05T23:41:58.571Z
 Routes: 32 | Tables: 16 | Files: 4
 
 ## Table of Contents
@@ -83,7 +83,7 @@ POST   /api/masters/package_sizes/validate
 |-------|-------------|------|--------|
 | batch | batch-production, blending, cost-management | 🔴 HIGH | Changes affect 10 other modules |
 | batch_extended_costs | batch-production, cost-management, masters-crud | 🔴 HIGH | Changes affect 3 other modules |
-| blend_batches | blending, masters-crud, sku-production | 🔴 HIGH | Changes affect 3 other modules |
+| blend_batches | blending, masters-crud, sku-production | 🔴 HIGH | Changes affect 4 other modules |
 | categories_master | blending, masters-crud, material-writeoff | 🔴 HIGH | Changes affect 5 other modules |
 | cost | package-sizes | 🟡 MEDIUM | Changes affect 1 other modules |
 | cost_element_activities | masters-crud | 🟡 MEDIUM | Changes affect 1 other modules |

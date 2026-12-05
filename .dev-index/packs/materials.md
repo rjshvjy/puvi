@@ -1,5 +1,5 @@
 # Feature Pack: MATERIALS
-Generated: 2026-12-05T17:35:08.010Z
+Generated: 2026-12-05T23:41:58.576Z
 Routes: 4 | Tables: 15 | Files: 2
 
 ## Table of Contents
@@ -32,7 +32,7 @@ GET    /api/materials/units
 | inventory | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 8 other modules |
 | material_tags | purchase | 🟡 MEDIUM | Changes affect 1 other modules |
 | materials | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 10 other modules |
-| purchase_items | batch-production, purchase | 🟡 MEDIUM | Changes affect 2 other modules |
+| purchase_items | batch-production, purchase, unknown | 🔴 HIGH | Changes affect 3 other modules |
 | purchases | batch-production, blending, opening-balance | 🔴 HIGH | Changes affect 6 other modules |
 | sku_master | batch-production, masters-crud, material-writeoff | 🔴 HIGH | Changes affect 9 other modules |
 | subcategories_master | blending, masters-crud, purchase | 🔴 HIGH | Changes affect 4 other modules |

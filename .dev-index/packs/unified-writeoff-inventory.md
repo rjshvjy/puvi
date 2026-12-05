@@ -1,5 +1,5 @@
 # Feature Pack: UNIFIED-WRITEOFF-INVENTORY
-Generated: 2026-12-05T17:35:08.008Z
+Generated: 2026-12-05T23:41:58.574Z
 Routes: 1 | Tables: 13 | Files: 1
 
 ## Table of Contents

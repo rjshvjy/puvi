@@ -1,9 +1,9 @@
 {
   "version": "2.0",
-  "generatedAt": "2026-12-05T17:35:07.217Z",
-  "filesScanned": 72,
-  "jsFilesScanned": 44,
-  "pyFilesScanned": 28,
+  "generatedAt": "2026-12-05T23:41:57.688Z",
+  "filesScanned": 75,
+  "jsFilesScanned": 45,
+  "pyFilesScanned": 30,
   "routes": [
     {
       "method": "GETCOSTELEMENTSBYSTAGE",
@@ -1034,7 +1034,7 @@
       "method": "POST",
       "path": "/api/add_purchase",
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 286,
+      "line": 395,
       "blueprint": "purchase_bp",
       "function": "add_purchase",
       "source": "backend"
@@ -1043,7 +1043,7 @@
       "method": "GET",
       "path": "/api/purchase_history",
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 496,
+      "line": 437,
       "blueprint": "purchase_bp",
       "function": "get_purchase_history",
       "source": "backend"
@@ -1052,7 +1052,7 @@
       "method": "GET",
       "path": "/api/suppliers",
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 646,
+      "line": 587,
       "blueprint": "purchase_bp",
       "function": "get_suppliers",
       "source": "backend"
@@ -1061,9 +1061,27 @@
       "method": "GET",
       "path": "/api/tags",
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 695,
+      "line": 636,
       "blueprint": "purchase_bp",
       "function": "get_tags",
+      "source": "backend"
+    },
+    {
+      "method": "GET",
+      "path": "/api/purchases/<int:purchase_id>/entry",
+      "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
+      "line": 43,
+      "blueprint": "purchase_corrections_bp",
+      "function": "purchase_entry",
+      "source": "backend"
+    },
+    {
+      "method": "POST",
+      "path": "/api/purchases/<int:purchase_id>/correct",
+      "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
+      "line": 58,
+      "blueprint": "purchase_corrections_bp",
+      "function": "purchase_correct",
       "source": "backend"
     },
     {
@@ -1430,7 +1448,7 @@
       "method": "GET",
       "path": "/",
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 132,
+      "line": 134,
       "blueprint": "app",
       "function": "home",
       "source": "backend"
@@ -1439,7 +1457,7 @@
       "method": "GET",
       "path": "/api/health",
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 178,
+      "line": 180,
       "blueprint": "app",
       "function": "health_check",
       "source": "backend"
@@ -1448,7 +1466,7 @@
       "method": "GET",
       "path": "/api/test-cors",
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 209,
+      "line": 211,
       "blueprint": "app",
       "function": "test_cors",
       "source": "backend"
@@ -1457,7 +1475,7 @@
       "method": "GET",
       "path": "/api/sequence_status",
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 220,
+      "line": 222,
       "blueprint": "app",
       "function": "sequence_status",
       "source": "backend"
@@ -1466,7 +1484,7 @@
       "method": "POST",
       "path": "/api/sync_sequences",
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 236,
+      "line": 238,
       "blueprint": "app",
       "function": "manual_sync_sequences",
       "source": "backend"
@@ -1475,7 +1493,7 @@
       "method": "GET",
       "path": "/api/system_info",
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 266,
+      "line": 268,
       "blueprint": "app",
       "function": "system_info",
       "source": "backend"
@@ -1500,6 +1518,7 @@
         "puvi-frontend/puvi-frontend-main/src/modules/MaterialSales/index.js",
         "puvi-frontend/puvi-frontend-main/src/modules/MaterialWriteoff/index.js",
         "puvi-frontend/puvi-frontend-main/src/modules/OpeningBalanceModule/index.js",
+        "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
         "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
         "puvi-frontend/puvi-frontend-main/src/modules/SKUManagement/index.js",
         "puvi-frontend/puvi-frontend-main/src/modules/SKUOutbound/OutboundEntry.js",
@@ -1514,14 +1533,14 @@
         "puvi-frontend/puvi-frontend-main/src/modules/SKUManagement/components/ProductionHistory.js",
         "puvi-frontend/puvi-frontend-main/src/modules/SKUManagement/components/ProductionSummaryReport.js",
         "puvi-frontend/puvi-frontend-main/src/modules/SKUManagement/components/SKUMaster.js",
+        "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+        "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+        "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
         "puvi-frontend/puvi-frontend-main/src/components/Masters/MasterForm.jsx",
         "puvi-frontend/puvi-frontend-main/src/components/Masters/MastersList.jsx",
         "puvi-frontend/puvi-frontend-main/src/components/Masters/OilConfigurationDashboard.jsx",
         "puvi-frontend/puvi-frontend-main/src/components/Masters/SubcategoriesList.jsx",
-        "puvi-frontend/puvi-frontend-main/src/components/Masters/SubcategoryForm.jsx",
-        "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-        "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-        "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx"
+        "puvi-frontend/puvi-frontend-main/src/components/Masters/SubcategoryForm.jsx"
       ]
     },
     {
@@ -1783,6 +1802,18 @@
       ]
     },
     {
+      "from": "./PurchaseEntry.css",
+      "usedIn": [
+        "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js"
+      ]
+    },
+    {
+      "from": "./PurchaseEntry",
+      "usedIn": [
+        "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js"
+      ]
+    },
+    {
       "from": "./Purchase.css",
       "usedIn": [
         "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js"
@@ -1909,6 +1940,12 @@
       ]
     },
     {
+      "from": "./CostElementRow.css",
+      "usedIn": [
+        "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js"
+      ]
+    },
+    {
       "from": "./MasterForm.css",
       "usedIn": [
         "puvi-frontend/puvi-frontend-main/src/components/Masters/MasterForm.jsx"
@@ -1918,12 +1955,6 @@
       "from": "../../modules/MastersManagement/MastersManagement.css",
       "usedIn": [
         "puvi-frontend/puvi-frontend-main/src/components/Masters/OilConfigurationDashboard.jsx"
-      ]
-    },
-    {
-      "from": "./CostElementRow.css",
-      "usedIn": [
-        "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js"
       ]
     },
     {
@@ -2270,9 +2301,15 @@
       "type": "const"
     },
     {
+      "name": "PurchaseEntry",
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 64,
+      "type": "const"
+    },
+    {
       "name": "Purchase",
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 10,
+      "line": 11,
       "type": "const"
     },
     {
@@ -2384,6 +2421,24 @@
       "type": "const"
     },
     {
+      "name": "CostElementRow",
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 30,
+      "type": "const"
+    },
+    {
+      "name": "OpeningBalanceEntry",
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 34,
+      "type": "const"
+    },
+    {
+      "name": "SystemStatusDashboard",
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
+      "line": 34,
+      "type": "const"
+    },
+    {
       "name": "FormSection",
       "file": "puvi-frontend/puvi-frontend-main/src/components/Masters/MasterForm.jsx",
       "line": 53,
@@ -2471,24 +2526,6 @@
       "name": "SubcategoryForm",
       "file": "puvi-frontend/puvi-frontend-main/src/components/Masters/SubcategoryForm.jsx",
       "line": 42,
-      "type": "const"
-    },
-    {
-      "name": "CostElementRow",
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 30,
-      "type": "const"
-    },
-    {
-      "name": "OpeningBalanceEntry",
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 34,
-      "type": "const"
-    },
-    {
-      "name": "SystemStatusDashboard",
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
-      "line": 34,
       "type": "const"
     }
   ],
@@ -7947,7 +7984,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 311,
+      "line": 301,
       "type": "SELECT",
       "tables": [
         "materials",
@@ -7957,25 +7994,11 @@
         "suppliers",
         "categories_master"
       ],
-      "preview": "cur.execute(\"\"\""
+      "preview": "cur.execute(\"SELECT short_code FROM suppliers WHERE supplier_id = %s\", (data['supplier_id'],))"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 323,
-      "type": "OTHER",
-      "tables": [
-        "materials",
-        "material_tags",
-        "tags",
-        "subcategories_master",
-        "suppliers",
-        "categories_master"
-      ],
-      "preview": "cur.execute(\"BEGIN\")"
-    },
-    {
-      "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 350,
+      "line": 326,
       "type": "INSERT",
       "tables": [
         "materials",
@@ -7990,7 +8013,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 376,
+      "line": 341,
       "type": "SELECT",
       "tables": [
         "materials",
@@ -8001,11 +8024,11 @@
         "categories_master",
         "purchases"
       ],
-      "preview": "cur.execute(\"\"\""
+      "preview": "cur.execute(\"SELECT short_code FROM materials WHERE material_id = %s\", (item['material_id'],))"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 422,
+      "line": 364,
       "type": "INSERT",
       "tables": [
         "materials",
@@ -8021,7 +8044,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 453,
+      "line": 377,
       "type": "SELECT",
       "tables": [
         "materials",
@@ -8038,7 +8061,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 468,
+      "line": 388,
       "type": "UPDATE",
       "tables": [
         "materials",
@@ -8051,11 +8074,11 @@
         "purchase_items",
         "inventory"
       ],
-      "preview": "cur.execute(\"\"\""
+      "preview": "cur.execute(\"UPDATE purchases SET traceable_code = %s WHERE purchase_id = %s\","
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 539,
+      "line": 480,
       "type": "OTHER",
       "tables": [
         "materials",
@@ -8072,7 +8095,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 560,
+      "line": 501,
       "type": "SELECT",
       "tables": [
         "materials",
@@ -8089,7 +8112,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 614,
+      "line": 555,
       "type": "SELECT",
       "tables": [
         "materials",
@@ -8106,7 +8129,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 653,
+      "line": 594,
       "type": "SELECT",
       "tables": [
         "materials",
@@ -8123,7 +8146,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 702,
+      "line": 643,
       "type": "SELECT",
       "tables": [
         "materials",
@@ -10358,7 +10381,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 215,
+      "line": 221,
       "type": "SELECT",
       "tables": [
         "pg_attribute",
@@ -10369,7 +10392,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 235,
+      "line": 241,
       "type": "SELECT",
       "tables": [
         "pg_attribute",
@@ -10380,7 +10403,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 239,
+      "line": 245,
       "type": "SELECT",
       "tables": [
         "pg_attribute",
@@ -10391,7 +10414,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 278,
+      "line": 284,
       "type": "SELECT",
       "tables": [
         "pg_attribute",
@@ -10403,7 +10426,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 303,
+      "line": 309,
       "type": "SELECT",
       "tables": [
         "pg_attribute",
@@ -10415,7 +10438,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 311,
+      "line": 317,
       "type": "SELECT",
       "tables": [
         "pg_attribute",
@@ -10428,7 +10451,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 324,
+      "line": 330,
       "type": "INSERT",
       "tables": [
         "pg_attribute",
@@ -10572,6 +10595,306 @@
         "sku_inventory"
       ],
       "preview": "cursor.execute(\"\"\""
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 53,
+      "type": "SELECT",
+      "tables": [
+        "purchases",
+        "suppliers"
+      ],
+      "preview": "cur.execute(\"\"\""
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 64,
+      "type": "SELECT",
+      "tables": [
+        "purchases",
+        "suppliers",
+        "purchase_items",
+        "materials"
+      ],
+      "preview": "cur.execute(\"\"\""
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 73,
+      "type": "SELECT",
+      "tables": [
+        "purchases",
+        "suppliers",
+        "purchase_items",
+        "materials",
+        "inventory"
+      ],
+      "preview": "cur.execute(f\"\"\""
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 83,
+      "type": "SELECT",
+      "tables": [
+        "purchases",
+        "suppliers",
+        "purchase_items",
+        "materials",
+        "inventory",
+        "blend_batch_components",
+        "blend_batches",
+        "sku_oil_allocation",
+        "sku_production"
+      ],
+      "preview": "cur.execute(\"\"\""
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 102,
+      "type": "SELECT",
+      "tables": [
+        "purchases",
+        "suppliers",
+        "purchase_items",
+        "materials",
+        "inventory",
+        "blend_batch_components",
+        "blend_batches",
+        "sku_oil_allocation",
+        "sku_production",
+        "batch"
+      ],
+      "preview": "cur.execute(\"\"\""
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 143,
+      "type": "SELECT",
+      "tables": [
+        "purchases",
+        "suppliers",
+        "purchase_items",
+        "materials",
+        "inventory",
+        "blend_batch_components",
+        "blend_batches",
+        "sku_oil_allocation",
+        "sku_production",
+        "batch"
+      ],
+      "preview": "cur.execute(\"\"\""
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 161,
+      "type": "UPDATE",
+      "tables": [
+        "purchases",
+        "suppliers",
+        "purchase_items",
+        "materials",
+        "inventory",
+        "blend_batch_components",
+        "blend_batches",
+        "sku_oil_allocation",
+        "sku_production",
+        "batch"
+      ],
+      "preview": "cur.execute(\"\"\""
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 175,
+      "type": "UPDATE",
+      "tables": [
+        "purchases",
+        "suppliers",
+        "purchase_items",
+        "materials",
+        "inventory",
+        "blend_batch_components",
+        "blend_batches",
+        "sku_oil_allocation",
+        "sku_production",
+        "batch"
+      ],
+      "preview": "cur.execute(\"UPDATE inventory SET weighted_avg_cost = %s WHERE inventory_id = %s\","
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 185,
+      "type": "INSERT",
+      "tables": [
+        "purchases",
+        "suppliers",
+        "purchase_items",
+        "materials",
+        "inventory",
+        "blend_batch_components",
+        "blend_batches",
+        "sku_oil_allocation",
+        "sku_production",
+        "batch",
+        "cost_corrections"
+      ],
+      "preview": "cur.execute(\"\"\""
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 196,
+      "type": "SELECT",
+      "tables": [
+        "purchases",
+        "suppliers",
+        "purchase_items",
+        "materials",
+        "inventory",
+        "blend_batch_components",
+        "blend_batches",
+        "sku_oil_allocation",
+        "sku_production",
+        "batch",
+        "cost_corrections"
+      ],
+      "preview": "cur.execute(\"\"\""
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 203,
+      "type": "UPDATE",
+      "tables": [
+        "purchases",
+        "suppliers",
+        "purchase_items",
+        "materials",
+        "inventory",
+        "blend_batch_components",
+        "blend_batches",
+        "sku_oil_allocation",
+        "sku_production",
+        "batch",
+        "cost_corrections"
+      ],
+      "preview": "cur.execute(\"\"\""
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 209,
+      "type": "SELECT",
+      "tables": [
+        "purchases",
+        "suppliers",
+        "purchase_items",
+        "materials",
+        "inventory",
+        "blend_batch_components",
+        "blend_batches",
+        "sku_oil_allocation",
+        "sku_production",
+        "batch",
+        "cost_corrections"
+      ],
+      "preview": "cur.execute(\"\"\""
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 216,
+      "type": "UPDATE",
+      "tables": [
+        "purchases",
+        "suppliers",
+        "purchase_items",
+        "materials",
+        "inventory",
+        "blend_batch_components",
+        "blend_batches",
+        "sku_oil_allocation",
+        "sku_production",
+        "batch",
+        "cost_corrections"
+      ],
+      "preview": "cur.execute(\"UPDATE inventory SET weighted_avg_cost = %s WHERE inventory_id = %s\","
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 335,
+      "type": "UPDATE",
+      "tables": [
+        "purchases",
+        "suppliers",
+        "purchase_items",
+        "materials",
+        "inventory",
+        "blend_batch_components",
+        "blend_batches",
+        "sku_oil_allocation",
+        "sku_production",
+        "batch",
+        "cost_corrections"
+      ],
+      "preview": "cur.execute(\"UPDATE purchases SET replaces = %s WHERE purchase_id = %s\", (purchase_id, new_id))"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 362,
+      "type": "SELECT",
+      "tables": [
+        "purchases",
+        "suppliers",
+        "purchase_items",
+        "materials",
+        "inventory",
+        "blend_batch_components",
+        "blend_batches",
+        "sku_oil_allocation",
+        "sku_production",
+        "batch",
+        "cost_corrections",
+        "transaction_audit_log"
+      ],
+      "preview": "cur.execute(\"\"\""
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 368,
+      "type": "SELECT",
+      "tables": [
+        "purchases",
+        "suppliers",
+        "purchase_items",
+        "materials",
+        "inventory",
+        "blend_batch_components",
+        "blend_batches",
+        "sku_oil_allocation",
+        "sku_production",
+        "batch",
+        "cost_corrections",
+        "transaction_audit_log",
+        "correction_categories"
+      ],
+      "preview": "cur.execute(\"SELECT code, label, description FROM correction_categories \""
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 371,
+      "type": "SELECT",
+      "tables": [
+        "purchases",
+        "suppliers",
+        "purchase_items",
+        "materials",
+        "inventory",
+        "blend_batch_components",
+        "blend_batches",
+        "sku_oil_allocation",
+        "sku_production",
+        "batch",
+        "cost_corrections",
+        "transaction_audit_log",
+        "correction_categories"
+      ],
+      "preview": "cur.execute(\"SELECT * FROM cost_corrections WHERE source_table = 'purchases' AND source_id = %s \""
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/traceability.py",
@@ -10734,14 +11057,14 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 186,
+      "line": 188,
       "type": "SELECT",
       "tables": [],
       "preview": "cur.execute(\"SELECT 1\")"
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 274,
+      "line": 276,
       "type": "SELECT",
       "tables": [
         "system_configuration"
@@ -10750,7 +11073,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 283,
+      "line": 285,
       "type": "SELECT",
       "tables": [
         "system_configuration",
@@ -10866,6 +11189,7 @@
         "puvi-backend/puvi-backend-main/modules/opening_balance.py",
         "puvi-backend/puvi-backend-main/modules/purchase.py",
         "puvi-backend/puvi-backend-main/modules/sku_production.py",
+        "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
         "puvi-backend/puvi-backend-main/app.py"
       ]
     },
@@ -10873,7 +11197,8 @@
       "name": "purchase_items",
       "files": [
         "puvi-backend/puvi-backend-main/modules/batch_production.py",
-        "puvi-backend/puvi-backend-main/modules/purchase.py"
+        "puvi-backend/puvi-backend-main/modules/purchase.py",
+        "puvi-backend/puvi-backend-main/utils/purchase_corrections.py"
       ]
     },
     {
@@ -10894,6 +11219,7 @@
         "puvi-backend/puvi-backend-main/modules/sku_production.py",
         "puvi-backend/puvi-backend-main/modules/system_config.py",
         "puvi-backend/puvi-backend-main/modules/writeoff_analytics.py",
+        "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
         "puvi-backend/puvi-backend-main/utils/traceability.py",
         "puvi-backend/puvi-backend-main/app.py"
       ]
@@ -10910,6 +11236,7 @@
         "puvi-backend/puvi-backend-main/modules/opening_balance.py",
         "puvi-backend/puvi-backend-main/modules/sku_production.py",
         "puvi-backend/puvi-backend-main/modules/writeoff_analytics.py",
+        "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
         "puvi-backend/puvi-backend-main/utils/traceability.py",
         "puvi-backend/puvi-backend-main/app.py"
       ]
@@ -10967,6 +11294,7 @@
         "puvi-backend/puvi-backend-main/modules/opening_balance.py",
         "puvi-backend/puvi-backend-main/modules/purchase.py",
         "puvi-backend/puvi-backend-main/modules/sku_production.py",
+        "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
         "puvi-backend/puvi-backend-main/inventory_utils.py"
       ]
     },
@@ -11012,7 +11340,8 @@
       "name": "blend_batch_components",
       "files": [
         "puvi-backend/puvi-backend-main/modules/blending.py",
-        "puvi-backend/puvi-backend-main/modules/sku_production.py"
+        "puvi-backend/puvi-backend-main/modules/sku_production.py",
+        "puvi-backend/puvi-backend-main/utils/purchase_corrections.py"
       ]
     },
     {
@@ -11020,7 +11349,8 @@
       "files": [
         "puvi-backend/puvi-backend-main/modules/blending.py",
         "puvi-backend/puvi-backend-main/modules/masters_crud.py",
-        "puvi-backend/puvi-backend-main/modules/sku_production.py"
+        "puvi-backend/puvi-backend-main/modules/sku_production.py",
+        "puvi-backend/puvi-backend-main/utils/purchase_corrections.py"
       ]
     },
     {
@@ -11183,6 +11513,7 @@
         "puvi-backend/puvi-backend-main/modules/sku_management.py",
         "puvi-backend/puvi-backend-main/modules/sku_outbound.py",
         "puvi-backend/puvi-backend-main/modules/sku_production.py",
+        "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
         "puvi-backend/puvi-backend-main/app.py"
       ]
     },
@@ -11235,6 +11566,7 @@
         "puvi-backend/puvi-backend-main/modules/purchase.py",
         "puvi-backend/puvi-backend-main/modules/sku_production.py",
         "puvi-backend/puvi-backend-main/modules/system_config.py",
+        "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
         "puvi-backend/puvi-backend-main/utils/traceability.py",
         "puvi-backend/puvi-backend-main/app.py"
       ]
@@ -11324,7 +11656,8 @@
     {
       "name": "sku_oil_allocation",
       "files": [
-        "puvi-backend/puvi-backend-main/modules/sku_production.py"
+        "puvi-backend/puvi-backend-main/modules/sku_production.py",
+        "puvi-backend/puvi-backend-main/utils/purchase_corrections.py"
       ]
     },
     {
@@ -11378,19 +11711,27 @@
     {
       "name": "correction_categories",
       "files": [
-        "puvi-backend/puvi-backend-main/utils/corrections.py"
+        "puvi-backend/puvi-backend-main/utils/corrections.py",
+        "puvi-backend/puvi-backend-main/utils/purchase_corrections.py"
       ]
     },
     {
       "name": "transaction_audit_log",
       "files": [
-        "puvi-backend/puvi-backend-main/utils/corrections.py"
+        "puvi-backend/puvi-backend-main/utils/corrections.py",
+        "puvi-backend/puvi-backend-main/utils/purchase_corrections.py"
       ]
     },
     {
       "name": "this",
       "files": [
         "puvi-backend/puvi-backend-main/utils/expiry_utils.py"
+      ]
+    },
+    {
+      "name": "cost_corrections",
+      "files": [
+        "puvi-backend/puvi-backend-main/utils/purchase_corrections.py"
       ]
     },
     {
@@ -13014,8 +13355,72 @@
       "isAsync": false
     },
     {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
       "line": 10,
+      "name": "money",
+      "params": "v",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 11,
+      "name": "qty",
+      "params": "v",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 42,
+      "name": "draftFrom",
+      "params": "entry",
+      "type": "function",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 64,
+      "name": "PurchaseEntry",
+      "params": "{ purchaseId, onBack, onOpen, initialNotice }",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 91,
+      "name": "startAction",
+      "params": "name",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 101,
+      "name": "setItem",
+      "params": "index, field, value",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 108,
+      "name": "submit",
+      "params": "",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 145,
+      "name": "costs",
+      "params": "body.data.cost_corrections || []).map((c",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
+      "line": 11,
       "name": "Purchase",
       "params": "",
       "type": "arrow",
@@ -13023,7 +13428,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 72,
+      "line": 75,
       "name": "fetchUnits",
       "params": "",
       "type": "arrow",
@@ -13031,7 +13436,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 103,
+      "line": 106,
       "name": "fetchCategories",
       "params": "",
       "type": "arrow",
@@ -13039,7 +13444,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 133,
+      "line": 136,
       "name": "fetchSubcategories",
       "params": "categoryId",
       "type": "arrow",
@@ -13047,7 +13452,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 160,
+      "line": 163,
       "name": "fetchSuppliers",
       "params": "",
       "type": "arrow",
@@ -13055,7 +13460,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 193,
+      "line": 196,
       "name": "fetchMaterialsForSupplier",
       "params": "supplierId",
       "type": "arrow",
@@ -13063,7 +13468,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 223,
+      "line": 226,
       "name": "fetchPurchaseHistory",
       "params": "",
       "type": "arrow",
@@ -13071,7 +13476,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 243,
+      "line": 246,
       "name": "handleSupplierChange",
       "params": "e",
       "type": "arrow",
@@ -13079,7 +13484,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 270,
+      "line": 273,
       "name": "handleCategoryChange",
       "params": "categoryName",
       "type": "arrow",
@@ -13087,7 +13492,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 287,
+      "line": 290,
       "name": "handleCreateMaterial",
       "params": "e",
       "type": "arrow",
@@ -13095,7 +13500,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 345,
+      "line": 348,
       "name": "handleInvoiceChange",
       "params": "e",
       "type": "arrow",
@@ -13103,7 +13508,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 355,
+      "line": 358,
       "name": "handleItemChange",
       "params": "index, field, value",
       "type": "arrow",
@@ -13111,7 +13516,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 376,
+      "line": 379,
       "name": "addItem",
       "params": "",
       "type": "arrow",
@@ -13119,7 +13524,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 387,
+      "line": 390,
       "name": "removeItem",
       "params": "index",
       "type": "arrow",
@@ -13127,7 +13532,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 396,
+      "line": 399,
       "name": "getMaterialUnit",
       "params": "materialId",
       "type": "arrow",
@@ -13135,7 +13540,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 402,
+      "line": 405,
       "name": "getMaterialDisplay",
       "params": "material",
       "type": "arrow",
@@ -13143,7 +13548,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 415,
+      "line": 418,
       "name": "allocateCharges",
       "params": "",
       "type": "arrow",
@@ -13151,7 +13556,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 456,
+      "line": 459,
       "name": "handleGroupPercentageChange",
       "params": "group, value",
       "type": "arrow",
@@ -13159,7 +13564,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 471,
+      "line": 474,
       "name": "calculateTotals",
       "params": "",
       "type": "arrow",
@@ -13167,7 +13572,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 508,
+      "line": 511,
       "name": "handleSubmit",
       "params": "e",
       "type": "arrow",
@@ -13175,7 +13580,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 626,
+      "line": 629,
       "name": "formatDate",
       "params": "dateStr",
       "type": "arrow",
@@ -13183,7 +13588,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 633,
+      "line": 638,
       "name": "currentCategoryRequiresSubcategory",
       "params": "",
       "type": "arrow",
@@ -14662,6 +15067,214 @@
       "isAsync": false
     },
     {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 76,
+      "name": "handleRateChange",
+      "params": "e",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 83,
+      "name": "getCategoryClass",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 11,
+      "name": "apiCall",
+      "params": "url, options = {}",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 34,
+      "name": "OpeningBalanceEntry",
+      "params": "{ readOnly = false, onSave, onCancel }",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 82,
+      "name": "loadSystemStatus",
+      "params": "",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 99,
+      "name": "loadMaterials",
+      "params": "",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 130,
+      "name": "calculateFinancialYear",
+      "params": "dateStr",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 143,
+      "name": "calculateSummary",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 170,
+      "name": "handleBalanceChange",
+      "params": "materialId, field, value",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 185,
+      "name": "handleSelectMaterial",
+      "params": "materialId",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 198,
+      "name": "handleSelectAll",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 208,
+      "name": "applyBulkRate",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 233,
+      "name": "clearAllBalances",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 241,
+      "name": "resetToOriginal",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 277,
+      "name": "getCategories",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 283,
+      "name": "saveOpeningBalances",
+      "params": "",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 328,
+      "name": "downloadTemplate",
+      "params": "",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 353,
+      "name": "handleCSVImport",
+      "params": "event",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 396,
+      "name": "exportBalances",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 431,
+      "name": "quickFillFromCurrentCost",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
+      "line": 11,
+      "name": "apiCall",
+      "params": "url, options = {}",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
+      "line": 34,
+      "name": "SystemStatusDashboard",
+      "params": "{ onInitialize, onManageBalances }",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
+      "line": 57,
+      "name": "loadSystemStatus",
+      "params": "silent = false",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
+      "line": 79,
+      "name": "getDaysSinceCutoff",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
+      "line": 89,
+      "name": "getStatusColor",
+      "params": "status",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
+      "line": 96,
+      "name": "formatCurrency",
+      "params": "amount",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
       "file": "puvi-frontend/puvi-frontend-main/src/components/Masters/MasterForm.jsx",
       "line": 13,
       "name": "apiCall",
@@ -15284,214 +15897,6 @@
       "params": "e",
       "type": "arrow",
       "isAsync": true
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 76,
-      "name": "handleRateChange",
-      "params": "e",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 83,
-      "name": "getCategoryClass",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 11,
-      "name": "apiCall",
-      "params": "url, options = {}",
-      "type": "arrow",
-      "isAsync": true
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 34,
-      "name": "OpeningBalanceEntry",
-      "params": "{ readOnly = false, onSave, onCancel }",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 82,
-      "name": "loadSystemStatus",
-      "params": "",
-      "type": "arrow",
-      "isAsync": true
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 99,
-      "name": "loadMaterials",
-      "params": "",
-      "type": "arrow",
-      "isAsync": true
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 130,
-      "name": "calculateFinancialYear",
-      "params": "dateStr",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 143,
-      "name": "calculateSummary",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 170,
-      "name": "handleBalanceChange",
-      "params": "materialId, field, value",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 185,
-      "name": "handleSelectMaterial",
-      "params": "materialId",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 198,
-      "name": "handleSelectAll",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 208,
-      "name": "applyBulkRate",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 233,
-      "name": "clearAllBalances",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 241,
-      "name": "resetToOriginal",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 277,
-      "name": "getCategories",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 283,
-      "name": "saveOpeningBalances",
-      "params": "",
-      "type": "arrow",
-      "isAsync": true
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 328,
-      "name": "downloadTemplate",
-      "params": "",
-      "type": "arrow",
-      "isAsync": true
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 353,
-      "name": "handleCSVImport",
-      "params": "event",
-      "type": "arrow",
-      "isAsync": true
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 396,
-      "name": "exportBalances",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 431,
-      "name": "quickFillFromCurrentCost",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
-      "line": 11,
-      "name": "apiCall",
-      "params": "url, options = {}",
-      "type": "arrow",
-      "isAsync": true
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
-      "line": 34,
-      "name": "SystemStatusDashboard",
-      "params": "{ onInitialize, onManageBalances }",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
-      "line": 57,
-      "name": "loadSystemStatus",
-      "params": "silent = false",
-      "type": "arrow",
-      "isAsync": true
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
-      "line": 79,
-      "name": "getDaysSinceCutoff",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
-      "line": 89,
-      "name": "getStatusColor",
-      "params": "status",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
-      "line": 96,
-      "name": "formatCurrency",
-      "params": "amount",
-      "type": "arrow",
-      "isAsync": false
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/services/configService.js",
@@ -16727,7 +17132,15 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 287,
+      "line": 286,
+      "name": "create_purchase",
+      "params": "cur, data, keep_code=None",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
+      "line": 396,
       "name": "add_purchase",
       "params": "",
       "type": "python",
@@ -16735,7 +17148,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 497,
+      "line": 438,
       "name": "get_purchase_history",
       "params": "",
       "type": "python",
@@ -16743,7 +17156,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 647,
+      "line": 588,
       "name": "get_suppliers",
       "params": "",
       "type": "python",
@@ -16751,9 +17164,41 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 696,
+      "line": 637,
       "name": "get_tags",
       "params": "",
+      "type": "python",
+      "isRoute": true
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
+      "line": 24,
+      "name": "_plain",
+      "params": "value, key=None",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
+      "line": 39,
+      "name": "_is_admin",
+      "params": "value",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
+      "line": 44,
+      "name": "purchase_entry",
+      "params": "purchase_id",
+      "type": "python",
+      "isRoute": true
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
+      "line": 59,
+      "name": "purchase_correct",
+      "params": "purchase_id",
       "type": "python",
       "isRoute": true
     },
@@ -17249,7 +17694,7 @@
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
       "line": 145,
       "name": "reverse_row",
-      "params": "cur, table, row_id, negate",
+      "params": "cur, table, row_id, negate, overrides=None",
       "type": "python",
       "isRoute": false
     },
@@ -17263,7 +17708,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 214,
+      "line": 220,
       "name": "_config",
       "params": "cur, key",
       "type": "python",
@@ -17271,7 +17716,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 220,
+      "line": 226,
       "name": "edit_window_hours",
       "params": "cur",
       "type": "python",
@@ -17279,7 +17724,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 225,
+      "line": 231,
       "name": "hard_lock_day",
       "params": "cur",
       "type": "python",
@@ -17287,7 +17732,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 230,
+      "line": 236,
       "name": "_entry_facts",
       "params": "cur, table, row_id",
       "type": "python",
@@ -17295,7 +17740,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 247,
+      "line": 253,
       "name": "_period",
       "params": "day_number",
       "type": "python",
@@ -17303,7 +17748,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 252,
+      "line": 258,
       "name": "correction_policy",
       "params": "cur, table, row_id, is_admin=False, now=None",
       "type": "python",
@@ -17311,7 +17756,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 294,
+      "line": 300,
       "name": "_require",
       "params": "policy, action",
       "type": "python",
@@ -17319,7 +17764,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 301,
+      "line": 307,
       "name": "_snapshot",
       "params": "cur, table, row_id",
       "type": "python",
@@ -17327,7 +17772,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 307,
+      "line": 313,
       "name": "validate_reason",
       "params": "cur, category, reason",
       "type": "python",
@@ -17335,7 +17780,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 337,
+      "line": 343,
       "name": "_reverse_and_replace",
       "params": "cur, table, row_id, changes, negate",
       "type": "python",
@@ -17343,7 +17788,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 345,
+      "line": 351,
       "name": "edit_entry",
       "params": "cur, table, row_id, changes, negate, category, reason, user, is_admin=False, now=None",
       "type": "python",
@@ -17351,7 +17796,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 374,
+      "line": 380,
       "name": "cancel_entry",
       "params": "cur, table, row_id, category, reason, user, is_admin=False, now=None",
       "type": "python",
@@ -17518,6 +17963,118 @@
       "isRoute": false
     },
     {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 42,
+      "name": "D",
+      "params": "value",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 46,
+      "name": "today_day",
+      "params": "now=None",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 52,
+      "name": "purchase_header",
+      "params": "cur, purchase_id",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 63,
+      "name": "purchase_items",
+      "params": "cur, purchase_id",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 72,
+      "name": "_stock",
+      "params": "cur, material_id, lock=False",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 81,
+      "name": "batch_oil_used",
+      "params": "cur, batch_id",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 95,
+      "name": "dependants",
+      "params": "cur, header, items",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 120,
+      "name": "shortfalls",
+      "params": "cur, old_items, new_items",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 142,
+      "name": "_set_material_cost",
+      "params": "cur, material_id",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 150,
+      "name": "remove_from_stock",
+      "params": "cur, material_id, qty, landed, day",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 169,
+      "name": "adjust_stock_value",
+      "params": "cur, material_id, amount",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 194,
+      "name": "_recompute_batch",
+      "params": "cur, batch_id, amount",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 220,
+      "name": "apply_rate_rule",
+      "params": "cur, header, old_items, new_items, closing_before, replacement_id, user, now=None",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 350,
+      "name": "entry_view",
+      "params": "cur, purchase_id, is_admin=False, now=None",
+      "type": "python",
+      "isRoute": false
+    },
+    {
       "file": "puvi-backend/puvi-backend-main/utils/traceability.py",
       "line": 10,
       "name": "get_financial_year",
@@ -17663,7 +18220,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 63,
+      "line": 64,
       "name": "handle_preflight",
       "params": "",
       "type": "python",
@@ -17671,7 +18228,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 75,
+      "line": 76,
       "name": "ensure_cors_headers",
       "params": "response",
       "type": "python",
@@ -17679,7 +18236,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 133,
+      "line": 135,
       "name": "home",
       "params": "",
       "type": "python",
@@ -17687,7 +18244,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 179,
+      "line": 181,
       "name": "health_check",
       "params": "",
       "type": "python",
@@ -17695,7 +18252,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 210,
+      "line": 212,
       "name": "test_cors",
       "params": "",
       "type": "python",
@@ -17703,7 +18260,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 221,
+      "line": 223,
       "name": "sequence_status",
       "params": "",
       "type": "python",
@@ -17711,7 +18268,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 237,
+      "line": 239,
       "name": "manual_sync_sequences",
       "params": "",
       "type": "python",
@@ -17719,7 +18276,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 267,
+      "line": 269,
       "name": "system_info",
       "params": "",
       "type": "python",
@@ -17727,7 +18284,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 340,
+      "line": 342,
       "name": "not_found",
       "params": "error",
       "type": "python",
@@ -17735,7 +18292,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 348,
+      "line": 350,
       "name": "internal_error",
       "params": "error",
       "type": "python",
@@ -17743,7 +18300,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 355,
+      "line": 357,
       "name": "startup_sequence_sync",
       "params": "",
       "type": "python",
@@ -19837,8 +20394,174 @@
       "hook": "useEffect"
     },
     {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 65,
+      "type": "useState",
+      "name": "entry",
+      "setter": "setEntry",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 65,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 66,
+      "type": "useState",
+      "name": "error",
+      "setter": "setError",
+      "initial": ""
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 66,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 67,
+      "type": "useState",
+      "name": "notice",
+      "setter": "setNotice",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 67,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 68,
+      "type": "useState",
+      "name": "action",
+      "setter": "setAction",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 68,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 69,
+      "type": "useState",
+      "name": "draft",
+      "setter": "setDraft",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 69,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 70,
+      "type": "useState",
+      "name": "category",
+      "setter": "setCategory",
+      "initial": ""
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 70,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 71,
+      "type": "useState",
+      "name": "reason",
+      "setter": "setReason",
+      "initial": ""
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 71,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 72,
+      "type": "useState",
+      "name": "user",
+      "setter": "setUser",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 72,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 73,
+      "type": "useState",
+      "name": "asAdmin",
+      "setter": "setAsAdmin",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 73,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 74,
+      "type": "useState",
+      "name": "busy",
+      "setter": "setBusy",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 74,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 75,
+      "type": "useState",
+      "name": "blockers",
+      "setter": "setBlockers",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 75,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 77,
+      "type": "useCallback",
+      "hook": "useCallback"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 89,
+      "type": "useEffect",
+      "hook": "useEffect"
+    },
+    {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 11,
+      "line": 12,
       "type": "useState",
       "name": "suppliers",
       "setter": "setSuppliers",
@@ -19846,13 +20569,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 11,
+      "line": 12,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 12,
+      "line": 13,
       "type": "useState",
       "name": "materials",
       "setter": "setMaterials",
@@ -19860,13 +20583,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 12,
+      "line": 13,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 13,
+      "line": 14,
       "type": "useState",
       "name": "categories",
       "setter": "setCategories",
@@ -19874,13 +20597,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 13,
+      "line": 14,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 14,
+      "line": 15,
       "type": "useState",
       "name": "subcategories",
       "setter": "setSubcategories",
@@ -19888,13 +20611,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 14,
+      "line": 15,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 15,
+      "line": 16,
       "type": "useState",
       "name": "selectedSupplier",
       "setter": "setSelectedSupplier",
@@ -19902,13 +20625,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 15,
+      "line": 16,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 16,
+      "line": 17,
       "type": "useState",
       "name": "showHistory",
       "setter": "setShowHistory",
@@ -19916,13 +20639,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 16,
+      "line": 17,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 17,
+      "line": 18,
       "type": "useState",
       "name": "showMaterialForm",
       "setter": "setShowMaterialForm",
@@ -19930,13 +20653,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 17,
+      "line": 18,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 18,
+      "line": 19,
       "type": "useState",
       "name": "purchaseHistory",
       "setter": "setPurchaseHistory",
@@ -19944,13 +20667,41 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 18,
+      "line": 19,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
+      "line": 20,
+      "type": "useState",
+      "name": "openPurchaseId",
+      "setter": "setOpenPurchaseId",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
+      "line": 20,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
       "line": 21,
+      "type": "useState",
+      "name": "entryNotice",
+      "setter": "setEntryNotice",
+      "initial": ""
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
+      "line": 21,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
+      "line": 24,
       "type": "useState",
       "name": "units",
       "setter": "setUnits",
@@ -19958,13 +20709,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 21,
+      "line": 24,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 22,
+      "line": 25,
       "type": "useState",
       "name": "unitsLoading",
       "setter": "setUnitsLoading",
@@ -19972,13 +20723,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 22,
+      "line": 25,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 23,
+      "line": 26,
       "type": "useState",
       "name": "unitsError",
       "setter": "setUnitsError",
@@ -19986,13 +20737,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 23,
+      "line": 26,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 26,
+      "line": 29,
       "type": "useState",
       "name": "newMaterial",
       "setter": "setNewMaterial",
@@ -20000,13 +20751,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 26,
+      "line": 29,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 38,
+      "line": 41,
       "type": "useState",
       "name": "invoiceData",
       "setter": "setInvoiceData",
@@ -20014,13 +20765,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 38,
+      "line": 41,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 46,
+      "line": 49,
       "type": "useState",
       "name": "items",
       "setter": "setItems",
@@ -20028,13 +20779,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 46,
+      "line": 49,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 56,
+      "line": 59,
       "type": "useState",
       "name": "uomGroups",
       "setter": "setUomGroups",
@@ -20042,13 +20793,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 56,
+      "line": 59,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 62,
+      "line": 65,
       "type": "useState",
       "name": "message",
       "setter": "setMessage",
@@ -20056,13 +20807,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 62,
+      "line": 65,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 63,
+      "line": 66,
       "type": "useState",
       "name": "loading",
       "setter": "setLoading",
@@ -20070,13 +20821,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 63,
+      "line": 66,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 65,
+      "line": 68,
       "type": "useEffect",
       "hook": "useEffect"
     },
@@ -22436,6 +23187,406 @@
       "hook": "useEffect"
     },
     {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 46,
+      "type": "useState",
+      "name": "localOverrideRate",
+      "setter": "setLocalOverrideRate",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 46,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 47,
+      "type": "useState",
+      "name": "showOverrideWarning",
+      "setter": "setShowOverrideWarning",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 47,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 61,
+      "type": "useEffect",
+      "hook": "useEffect"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 71,
+      "type": "useEffect",
+      "hook": "useEffect"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 36,
+      "type": "useState",
+      "name": "loading",
+      "setter": "setLoading",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 36,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 37,
+      "type": "useState",
+      "name": "saving",
+      "setter": "setSaving",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 37,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 38,
+      "type": "useState",
+      "name": "materials",
+      "setter": "setMaterials",
+      "initial": "[]"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 38,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 39,
+      "type": "useState",
+      "name": "openingBalances",
+      "setter": "setOpeningBalances",
+      "initial": "{}"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 39,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 40,
+      "type": "useState",
+      "name": "originalBalances",
+      "setter": "setOriginalBalances",
+      "initial": "{}"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 40,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 41,
+      "type": "useState",
+      "name": "systemStatus",
+      "setter": "setSystemStatus",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 41,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 44,
+      "type": "useState",
+      "name": "selectedCategory",
+      "setter": "setSelectedCategory",
+      "initial": "all"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 44,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 45,
+      "type": "useState",
+      "name": "searchTerm",
+      "setter": "setSearchTerm",
+      "initial": ""
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 45,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 46,
+      "type": "useState",
+      "name": "showOnlyWithBalance",
+      "setter": "setShowOnlyWithBalance",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 46,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 47,
+      "type": "useState",
+      "name": "editMode",
+      "setter": "setEditMode",
+      "initial": "single"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 47,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 50,
+      "type": "useState",
+      "name": "bulkRate",
+      "setter": "setBulkRate",
+      "initial": ""
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 50,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 51,
+      "type": "useState",
+      "name": "selectedMaterials",
+      "setter": "setSelectedMaterials",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 51,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 54,
+      "type": "useState",
+      "name": "cutoffDate",
+      "setter": "setCutoffDate",
+      "initial": ""
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 54,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 55,
+      "type": "useState",
+      "name": "financialYear",
+      "setter": "setFinancialYear",
+      "initial": ""
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 55,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 58,
+      "type": "useState",
+      "name": "summary",
+      "setter": "setSummary",
+      "initial": "{}"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 58,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 66,
+      "type": "useState",
+      "name": "error",
+      "setter": "setError",
+      "initial": ""
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 66,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 67,
+      "type": "useState",
+      "name": "successMessage",
+      "setter": "setSuccessMessage",
+      "initial": ""
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 67,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 68,
+      "type": "useState",
+      "name": "importProgress",
+      "setter": "setImportProgress",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 68,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 71,
+      "type": "useEffect",
+      "hook": "useEffect"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 77,
+      "type": "useEffect",
+      "hook": "useEffect"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 249,
+      "type": "useCallback",
+      "hook": "useCallback"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
+      "line": 36,
+      "type": "useState",
+      "name": "loading",
+      "setter": "setLoading",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
+      "line": 36,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
+      "line": 37,
+      "type": "useState",
+      "name": "systemStatus",
+      "setter": "setSystemStatus",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
+      "line": 37,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
+      "line": 38,
+      "type": "useState",
+      "name": "statistics",
+      "setter": "setStatistics",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
+      "line": 38,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
+      "line": 39,
+      "type": "useState",
+      "name": "config",
+      "setter": "setConfig",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
+      "line": 39,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
+      "line": 40,
+      "type": "useState",
+      "name": "error",
+      "setter": "setError",
+      "initial": ""
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
+      "line": 40,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
+      "line": 41,
+      "type": "useState",
+      "name": "refreshing",
+      "setter": "setRefreshing",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
+      "line": 41,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
+      "line": 44,
+      "type": "useEffect",
+      "hook": "useEffect"
+    },
+    {
       "file": "puvi-frontend/puvi-frontend-main/src/components/Masters/MasterForm.jsx",
       "line": 304,
       "type": "useState",
@@ -23138,406 +24289,6 @@
     {
       "file": "puvi-frontend/puvi-frontend-main/src/components/Masters/SubcategoryForm.jsx",
       "line": 67,
-      "type": "useEffect",
-      "hook": "useEffect"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 46,
-      "type": "useState",
-      "name": "localOverrideRate",
-      "setter": "setLocalOverrideRate",
-      "initial": null
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 46,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 47,
-      "type": "useState",
-      "name": "showOverrideWarning",
-      "setter": "setShowOverrideWarning",
-      "initial": null
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 47,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 61,
-      "type": "useEffect",
-      "hook": "useEffect"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 71,
-      "type": "useEffect",
-      "hook": "useEffect"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 36,
-      "type": "useState",
-      "name": "loading",
-      "setter": "setLoading",
-      "initial": null
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 36,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 37,
-      "type": "useState",
-      "name": "saving",
-      "setter": "setSaving",
-      "initial": null
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 37,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 38,
-      "type": "useState",
-      "name": "materials",
-      "setter": "setMaterials",
-      "initial": "[]"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 38,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 39,
-      "type": "useState",
-      "name": "openingBalances",
-      "setter": "setOpeningBalances",
-      "initial": "{}"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 39,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 40,
-      "type": "useState",
-      "name": "originalBalances",
-      "setter": "setOriginalBalances",
-      "initial": "{}"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 40,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 41,
-      "type": "useState",
-      "name": "systemStatus",
-      "setter": "setSystemStatus",
-      "initial": null
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 41,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 44,
-      "type": "useState",
-      "name": "selectedCategory",
-      "setter": "setSelectedCategory",
-      "initial": "all"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 44,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 45,
-      "type": "useState",
-      "name": "searchTerm",
-      "setter": "setSearchTerm",
-      "initial": ""
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 45,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 46,
-      "type": "useState",
-      "name": "showOnlyWithBalance",
-      "setter": "setShowOnlyWithBalance",
-      "initial": null
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 46,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 47,
-      "type": "useState",
-      "name": "editMode",
-      "setter": "setEditMode",
-      "initial": "single"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 47,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 50,
-      "type": "useState",
-      "name": "bulkRate",
-      "setter": "setBulkRate",
-      "initial": ""
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 50,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 51,
-      "type": "useState",
-      "name": "selectedMaterials",
-      "setter": "setSelectedMaterials",
-      "initial": null
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 51,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 54,
-      "type": "useState",
-      "name": "cutoffDate",
-      "setter": "setCutoffDate",
-      "initial": ""
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 54,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 55,
-      "type": "useState",
-      "name": "financialYear",
-      "setter": "setFinancialYear",
-      "initial": ""
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 55,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 58,
-      "type": "useState",
-      "name": "summary",
-      "setter": "setSummary",
-      "initial": "{}"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 58,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 66,
-      "type": "useState",
-      "name": "error",
-      "setter": "setError",
-      "initial": ""
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 66,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 67,
-      "type": "useState",
-      "name": "successMessage",
-      "setter": "setSuccessMessage",
-      "initial": ""
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 67,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 68,
-      "type": "useState",
-      "name": "importProgress",
-      "setter": "setImportProgress",
-      "initial": null
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 68,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 71,
-      "type": "useEffect",
-      "hook": "useEffect"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 77,
-      "type": "useEffect",
-      "hook": "useEffect"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 249,
-      "type": "useCallback",
-      "hook": "useCallback"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
-      "line": 36,
-      "type": "useState",
-      "name": "loading",
-      "setter": "setLoading",
-      "initial": null
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
-      "line": 36,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
-      "line": 37,
-      "type": "useState",
-      "name": "systemStatus",
-      "setter": "setSystemStatus",
-      "initial": null
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
-      "line": 37,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
-      "line": 38,
-      "type": "useState",
-      "name": "statistics",
-      "setter": "setStatistics",
-      "initial": null
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
-      "line": 38,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
-      "line": 39,
-      "type": "useState",
-      "name": "config",
-      "setter": "setConfig",
-      "initial": null
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
-      "line": 39,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
-      "line": 40,
-      "type": "useState",
-      "name": "error",
-      "setter": "setError",
-      "initial": ""
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
-      "line": 40,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
-      "line": 41,
-      "type": "useState",
-      "name": "refreshing",
-      "setter": "setRefreshing",
-      "initial": null
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
-      "line": 41,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
-      "line": 44,
       "type": "useEffect",
       "hook": "useEffect"
     }
@@ -24376,29 +25127,45 @@
         "method": "POST",
         "path": "/api/add_purchase",
         "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-        "line": 286,
+        "line": 395,
         "function": "add_purchase"
       },
       {
         "method": "GET",
         "path": "/api/purchase_history",
         "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-        "line": 496,
+        "line": 437,
         "function": "get_purchase_history"
       },
       {
         "method": "GET",
         "path": "/api/suppliers",
         "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-        "line": 646,
+        "line": 587,
         "function": "get_suppliers"
       },
       {
         "method": "GET",
         "path": "/api/tags",
         "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-        "line": 695,
+        "line": 636,
         "function": "get_tags"
+      }
+    ],
+    "purchase_corrections_bp": [
+      {
+        "method": "GET",
+        "path": "/api/purchases/<int:purchase_id>/entry",
+        "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
+        "line": 43,
+        "function": "purchase_entry"
+      },
+      {
+        "method": "POST",
+        "path": "/api/purchases/<int:purchase_id>/correct",
+        "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
+        "line": 58,
+        "function": "purchase_correct"
       }
     ],
     "sku_management_bp": [
@@ -24696,42 +25463,42 @@
         "method": "GET",
         "path": "/",
         "file": "puvi-backend/puvi-backend-main/app.py",
-        "line": 132,
+        "line": 134,
         "function": "home"
       },
       {
         "method": "GET",
         "path": "/api/health",
         "file": "puvi-backend/puvi-backend-main/app.py",
-        "line": 178,
+        "line": 180,
         "function": "health_check"
       },
       {
         "method": "GET",
         "path": "/api/test-cors",
         "file": "puvi-backend/puvi-backend-main/app.py",
-        "line": 209,
+        "line": 211,
         "function": "test_cors"
       },
       {
         "method": "GET",
         "path": "/api/sequence_status",
         "file": "puvi-backend/puvi-backend-main/app.py",
-        "line": 220,
+        "line": 222,
         "function": "sequence_status"
       },
       {
         "method": "POST",
         "path": "/api/sync_sequences",
         "file": "puvi-backend/puvi-backend-main/app.py",
-        "line": 236,
+        "line": 238,
         "function": "manual_sync_sequences"
       },
       {
         "method": "GET",
         "path": "/api/system_info",
         "file": "puvi-backend/puvi-backend-main/app.py",
-        "line": 266,
+        "line": 268,
         "function": "system_info"
       }
     ]
@@ -25435,98 +26202,122 @@
       "code": "} catch (error) {"
     },
     {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 79,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 84,
+      "type": "catch",
+      "code": "} catch (e) {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 133,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 156,
+      "type": "catch",
+      "code": "} catch (e) {"
+    },
+    {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 75,
+      "line": 78,
       "type": "try-catch",
       "code": "try {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 93,
+      "line": 96,
       "type": "catch",
       "code": "} catch (error) {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 104,
+      "line": 107,
       "type": "try-catch",
       "code": "try {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 127,
+      "line": 130,
       "type": "catch",
       "code": "} catch (error) {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 134,
+      "line": 137,
       "type": "try-catch",
       "code": "try {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 155,
+      "line": 158,
       "type": "catch",
       "code": "} catch (error) {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 161,
+      "line": 164,
       "type": "try-catch",
       "code": "try {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 187,
+      "line": 190,
       "type": "catch",
       "code": "} catch (error) {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 194,
+      "line": 197,
       "type": "try-catch",
       "code": "try {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 217,
+      "line": 220,
       "type": "catch",
       "code": "} catch (error) {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 224,
+      "line": 227,
       "type": "try-catch",
       "code": "try {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 238,
+      "line": 241,
       "type": "catch",
       "code": "} catch (error) {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 300,
+      "line": 303,
       "type": "try-catch",
       "code": "try {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 338,
+      "line": 341,
       "type": "catch",
       "code": "} catch (error) {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 553,
+      "line": 556,
       "type": "try-catch",
       "code": "try {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js",
-      "line": 615,
+      "line": 618,
       "type": "catch",
       "code": "} catch (error) {"
     },
@@ -26227,6 +27018,102 @@
       "code": "} catch (error) {"
     },
     {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 12,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 28,
+      "type": "catch",
+      "code": "} catch (error) {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 83,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 93,
+      "type": "catch",
+      "code": "} catch (err) {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 101,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 122,
+      "type": "catch",
+      "code": "} catch (err) {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 287,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 320,
+      "type": "catch",
+      "code": "} catch (err) {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 329,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 347,
+      "type": "catch",
+      "code": "} catch (err) {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 364,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
+      "line": 388,
+      "type": "catch",
+      "code": "} catch (err) {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
+      "line": 12,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
+      "line": 28,
+      "type": "catch",
+      "code": "} catch (error) {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
+      "line": 61,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
+      "line": 70,
+      "type": "catch",
+      "code": "} catch (err) {"
+    },
+    {
       "file": "puvi-frontend/puvi-frontend-main/src/components/Masters/MasterForm.jsx",
       "line": 14,
       "type": "try-catch",
@@ -26597,102 +27484,6 @@
       "line": 390,
       "type": "catch",
       "code": "} catch (error) {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 12,
-      "type": "try-catch",
-      "code": "try {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 28,
-      "type": "catch",
-      "code": "} catch (error) {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 83,
-      "type": "try-catch",
-      "code": "try {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 93,
-      "type": "catch",
-      "code": "} catch (err) {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 101,
-      "type": "try-catch",
-      "code": "try {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 122,
-      "type": "catch",
-      "code": "} catch (err) {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 287,
-      "type": "try-catch",
-      "code": "try {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 320,
-      "type": "catch",
-      "code": "} catch (err) {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 329,
-      "type": "try-catch",
-      "code": "try {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 347,
-      "type": "catch",
-      "code": "} catch (err) {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 364,
-      "type": "try-catch",
-      "code": "try {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
-      "line": 388,
-      "type": "catch",
-      "code": "} catch (err) {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
-      "line": 12,
-      "type": "try-catch",
-      "code": "try {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
-      "line": 28,
-      "type": "catch",
-      "code": "} catch (error) {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
-      "line": 61,
-      "type": "try-catch",
-      "code": "try {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx",
-      "line": 70,
-      "type": "catch",
-      "code": "} catch (err) {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/services/configService.js",
@@ -28373,65 +29164,112 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 293,
+      "line": 402,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 406,
+      "line": 411,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 414,
+      "line": 413,
+      "type": "except",
+      "exception": "ValueError",
+      "code": "except ValueError as e:"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
+      "line": 428,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 487,
+      "line": 443,
+      "type": "try-catch",
+      "code": "try:"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
+      "line": 581,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 502,
+      "line": 593,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 640,
+      "line": 630,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 652,
+      "line": 642,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 689,
+      "line": 672,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
-      "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 701,
+      "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
+      "line": 47,
       "type": "try-catch",
       "code": "try:"
     },
     {
-      "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 731,
+      "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
+      "line": 50,
+      "type": "except",
+      "exception": "CorrectionError",
+      "code": "except CorrectionError as e:"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
+      "line": 52,
+      "type": "except",
+      "exception": "Exception",
+      "code": "except Exception as e:"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
+      "line": 63,
+      "type": "try-catch",
+      "code": "try:"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
+      "line": 78,
+      "type": "except",
+      "exception": "StockShortfall",
+      "code": "except StockShortfall as e:"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
+      "line": 82,
+      "type": "except",
+      "exception": "CorrectionError",
+      "code": "except CorrectionError as e:"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
+      "line": 85,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
@@ -29255,6 +30093,19 @@
       "code": "except Exception as e:"
     },
     {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 330,
+      "type": "try-catch",
+      "code": "try:"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+      "line": 332,
+      "type": "except",
+      "exception": "ValueError",
+      "code": "except ValueError as e:"
+    },
+    {
       "file": "puvi-backend/puvi-backend-main/utils/traceability.py",
       "line": 114,
       "type": "try-catch",
@@ -29316,65 +30167,65 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 136,
+      "line": 138,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 139,
+      "line": 141,
       "type": "except",
       "exception": "generic",
       "code": "except:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 182,
+      "line": 184,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 189,
+      "line": 191,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 239,
+      "line": 241,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 258,
+      "line": 260,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 272,
+      "line": 274,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 330,
+      "line": 332,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 362,
+      "line": 364,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 392,
+      "line": 394,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
@@ -29447,19 +30298,19 @@
   ],
   "lineNumbers": {},
   "summary": {
-    "totalFiles": 72,
-    "jsFiles": 44,
-    "pyFiles": 28,
-    "components": 54,
-    "routes": 164,
+    "totalFiles": 75,
+    "jsFiles": 45,
+    "pyFiles": 30,
+    "components": 55,
+    "routes": 166,
     "exports": 45,
-    "imports": 67,
+    "imports": 69,
     "hardcodedValues": 26,
-    "databaseQueries": 554,
-    "databaseTables": 74,
-    "functions": 800,
-    "stateHooks": 828,
+    "databaseQueries": 570,
+    "databaseTables": 75,
+    "functions": 827,
+    "stateHooks": 856,
     "missingEndpoints": 1,
-    "errorHandlers": 751
+    "errorHandlers": 764
   }
 }

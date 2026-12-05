@@ -1,12 +1,12 @@
 # PUVI System - Dependency Analysis Report
 
-**Generated:** 2026-12-05T17:35:07.948Z
+**Generated:** 2026-12-05T23:41:58.518Z
 **Version:** 1.0
 
 ## Executive Summary
 
-- **Total Tables:** 74
-- **Shared Tables:** 38 (cross-module dependencies)
+- **Total Tables:** 75
+- **Shared Tables:** 39 (cross-module dependencies)
 - **Hardcoded Categories:** 0
 - **Migration Opportunities:** 0
 
@@ -19,19 +19,19 @@ Tables used by multiple modules (changes have cascading effects):
 ### purchases
 - **Risk Level:** HIGH
 - **Shared By:** batch-production, blending, opening-balance, purchase, sku-production, unknown
-- **File Count:** 6
+- **File Count:** 7
 - **Recommendation:** ⚠️ CRITICAL: Changes require coordination across 6 modules
 
 ### materials
 - **Risk Level:** HIGH
 - **Shared By:** batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, system-config, writeoff-analytics, unknown
-- **File Count:** 11
+- **File Count:** 12
 - **Recommendation:** ⚠️ CRITICAL: Changes require coordination across 10 modules
 
 ### batch
 - **Risk Level:** HIGH
 - **Shared By:** batch-production, blending, cost-management, masters-crud, material-sales, material-writeoff, opening-balance, sku-production, writeoff-analytics, unknown
-- **File Count:** 11
+- **File Count:** 12
 - **Recommendation:** ⚠️ CRITICAL: Changes require coordination across 10 modules
 
 ### sku_master
@@ -43,7 +43,7 @@ Tables used by multiple modules (changes have cascading effects):
 ### inventory
 - **Risk Level:** HIGH
 - **Shared By:** batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, unknown
-- **File Count:** 8
+- **File Count:** 9
 - **Recommendation:** ⚠️ CRITICAL: Changes require coordination across 8 modules
 
 ### cost_elements_master
@@ -63,6 +63,12 @@ Tables used by multiple modules (changes have cascading effects):
 - **Shared By:** blending, masters-crud, material-writeoff, purchase, sku-outbound
 - **File Count:** 5
 - **Recommendation:** ⚠️ CRITICAL: Changes require coordination across 5 modules
+
+### blend_batches
+- **Risk Level:** HIGH
+- **Shared By:** blending, masters-crud, sku-production, unknown
+- **File Count:** 4
+- **Recommendation:** ⚠️ CRITICAL: Changes require coordination across 4 modules
 
 ### customers
 - **Risk Level:** HIGH
@@ -91,14 +97,20 @@ Tables used by multiple modules (changes have cascading effects):
 ### sku_production
 - **Risk Level:** HIGH
 - **Shared By:** material-writeoff, sku-management, sku-outbound, sku-production, unknown
-- **File Count:** 5
+- **File Count:** 6
 - **Recommendation:** ⚠️ CRITICAL: Changes require coordination across 5 modules
 
 ### suppliers
 - **Risk Level:** HIGH
 - **Shared By:** opening-balance, purchase, sku-production, system-config, unknown
-- **File Count:** 6
+- **File Count:** 7
 - **Recommendation:** ⚠️ CRITICAL: Changes require coordination across 5 modules
+
+### purchase_items
+- **Risk Level:** MEDIUM
+- **Shared By:** batch-production, purchase, unknown
+- **File Count:** 3
+- **Recommendation:** Changes will affect batch-production, purchase, unknown
 
 ### oil_cake_inventory
 - **Risk Level:** MEDIUM
@@ -112,11 +124,11 @@ Tables used by multiple modules (changes have cascading effects):
 - **File Count:** 3
 - **Recommendation:** Changes will affect batch-production, cost-management, masters-crud
 
-### blend_batches
+### blend_batch_components
 - **Risk Level:** MEDIUM
-- **Shared By:** blending, masters-crud, sku-production
+- **Shared By:** blending, sku-production, unknown
 - **File Count:** 3
-- **Recommendation:** Changes will affect blending, masters-crud, sku-production
+- **Recommendation:** Changes will affect blending, sku-production, unknown
 
 ### sku_expiry_tracking
 - **Risk Level:** MEDIUM
@@ -154,13 +166,13 @@ Hardcoded values that should be moved to database:
 
 ## Appendix: Detailed Table Usage
 
-- **materials**: Used by batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, system-config, writeoff-analytics, unknown (11 files)
-- **batch**: Used by batch-production, blending, cost-management, masters-crud, material-sales, material-writeoff, opening-balance, sku-production, writeoff-analytics, unknown (11 files)
+- **materials**: Used by batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, system-config, writeoff-analytics, unknown (12 files)
+- **batch**: Used by batch-production, blending, cost-management, masters-crud, material-sales, material-writeoff, opening-balance, sku-production, writeoff-analytics, unknown (12 files)
 - **sku_master**: Used by batch-production, masters-crud, material-writeoff, package-sizes, sku-management, sku-outbound, sku-production, system-config, unknown (9 files)
-- **inventory**: Used by batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, unknown (8 files)
-- **purchases**: Used by batch-production, blending, opening-balance, purchase, sku-production, unknown (6 files)
+- **inventory**: Used by batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, unknown (9 files)
+- **purchases**: Used by batch-production, blending, opening-balance, purchase, sku-production, unknown (7 files)
 - **cost_elements_master**: Used by batch-production, cost-management, masters-crud, package-sizes, sku-production, system-config (6 files)
 - **categories_master**: Used by blending, masters-crud, material-writeoff, purchase, sku-outbound (5 files)
 - **sku_inventory**: Used by locations, material-writeoff, sku-outbound, sku-production, unknown (5 files)
-- **sku_production**: Used by material-writeoff, sku-management, sku-outbound, sku-production, unknown (5 files)
-- **suppliers**: Used by opening-balance, purchase, sku-production, system-config, unknown (6 files)
+- **sku_production**: Used by material-writeoff, sku-management, sku-outbound, sku-production, unknown (6 files)
+- **suppliers**: Used by opening-balance, purchase, sku-production, system-config, unknown (7 files)

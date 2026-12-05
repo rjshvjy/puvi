@@ -1,5 +1,5 @@
 # Feature Pack: SUBCATEGORIES
-Generated: 2026-12-05T17:35:08.006Z
+Generated: 2026-12-05T23:41:58.572Z
 Routes: 2 | Tables: 15 | Files: 1
 
 ## Table of Contents
@@ -23,7 +23,7 @@ GET    /api/subcategories/<int:subcategory_id>
 |-------|-------------|------|--------|
 | batch | batch-production, blending, cost-management | 🔴 HIGH | Changes affect 10 other modules |
 | batch_extended_costs | batch-production, cost-management, masters-crud | 🔴 HIGH | Changes affect 3 other modules |
-| blend_batches | blending, masters-crud, sku-production | 🔴 HIGH | Changes affect 3 other modules |
+| blend_batches | blending, masters-crud, sku-production | 🔴 HIGH | Changes affect 4 other modules |
 | categories_master | blending, masters-crud, material-writeoff | 🔴 HIGH | Changes affect 5 other modules |
 | cost_element_activities | masters-crud | 🟡 MEDIUM | Changes affect 1 other modules |
 | cost_element_categories | masters-crud | 🟡 MEDIUM | Changes affect 1 other modules |

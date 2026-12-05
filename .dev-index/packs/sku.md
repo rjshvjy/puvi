@@ -1,5 +1,5 @@
 # Feature Pack: SKU
-Generated: 2026-12-05T17:35:08.011Z
+Generated: 2026-12-05T23:41:58.577Z
 Routes: 25 | Tables: 31 | Files: 11
 
 ## Table of Contents
@@ -70,8 +70,8 @@ POST   /api/sku/production/allocate-oil
 | CURRENT_DATE | sku-production | 🟡 MEDIUM | Changes affect 1 other modules |
 | DESC | sku-production | 🟡 MEDIUM | Changes affect 1 other modules |
 | batch | batch-production, blending, cost-management | 🔴 HIGH | Changes affect 10 other modules |
-| blend_batch_components | blending, sku-production | 🟡 MEDIUM | Changes affect 2 other modules |
-| blend_batches | blending, masters-crud, sku-production | 🔴 HIGH | Changes affect 3 other modules |
+| blend_batch_components | blending, sku-production, unknown | 🔴 HIGH | Changes affect 3 other modules |
+| blend_batches | blending, masters-crud, sku-production | 🔴 HIGH | Changes affect 4 other modules |
 | categories_master | blending, masters-crud, material-writeoff | 🔴 HIGH | Changes affect 5 other modules |
 | cost_elements_master | batch-production, cost-management, masters-crud | 🔴 HIGH | Changes affect 6 other modules |
 | created_at | sku-production | 🟡 MEDIUM | Changes affect 1 other modules |
@@ -92,7 +92,7 @@ POST   /api/sku/production/allocate-oil
 | sku_master | batch-production, masters-crud, material-writeoff | 🔴 HIGH | Changes affect 9 other modules |
 | sku_material_consumption | sku-production | 🟡 MEDIUM | Changes affect 1 other modules |
 | sku_mrp_history | sku-management, sku-production | 🟡 MEDIUM | Changes affect 2 other modules |
-| sku_oil_allocation | sku-production | 🟡 MEDIUM | Changes affect 1 other modules |
+| sku_oil_allocation | sku-production, unknown | 🟡 MEDIUM | Changes affect 2 other modules |
 | sku_outbound | customers, locations, sku-outbound | 🔴 HIGH | Changes affect 4 other modules |
 | sku_outbound_items | sku-outbound | 🟡 MEDIUM | Changes affect 1 other modules |
 | sku_production | material-writeoff, sku-management, sku-outbound | 🔴 HIGH | Changes affect 5 other modules |

@@ -1,5 +1,5 @@
 # Feature Pack: BATCHES-FOR-OIL-TYPE
-Generated: 2026-12-05T17:35:08.004Z
+Generated: 2026-12-05T23:41:58.569Z
 Routes: 1 | Tables: 8 | Files: 1
 
 ## Table of Contents
@@ -20,8 +20,8 @@ GET    /api/batches_for_oil_type
 | Table | Shared With | Risk | Impact |
 |-------|-------------|------|--------|
 | batch | batch-production, blending, cost-management | 🔴 HIGH | Changes affect 10 other modules |
-| blend_batch_components | blending, sku-production | 🟡 MEDIUM | Changes affect 2 other modules |
-| blend_batches | blending, masters-crud, sku-production | 🔴 HIGH | Changes affect 3 other modules |
+| blend_batch_components | blending, sku-production, unknown | 🔴 HIGH | Changes affect 3 other modules |
+| blend_batches | blending, masters-crud, sku-production | 🔴 HIGH | Changes affect 4 other modules |
 | categories_master | blending, masters-crud, material-writeoff | 🔴 HIGH | Changes affect 5 other modules |
 | inventory | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 8 other modules |
 | materials | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 10 other modules |

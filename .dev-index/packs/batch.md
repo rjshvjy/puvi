@@ -1,5 +1,5 @@
 # Feature Pack: BATCH
-Generated: 2026-12-05T17:35:08.003Z
+Generated: 2026-12-05T23:41:58.569Z
 Routes: 1 | Tables: 13 | Files: 1
 
 ## Table of Contents
@@ -29,7 +29,7 @@ GET    /api/batch/<int:batch_id>
 | oil_cake_inventory | batch-production, material-sales, material-writeoff | 🔴 HIGH | Changes affect 3 other modules |
 | oil_cake_rate_master | batch-production | 🟡 MEDIUM | Changes affect 1 other modules |
 | oil_cake_sales | batch-production, material-sales | 🟡 MEDIUM | Changes affect 2 other modules |
-| purchase_items | batch-production, purchase | 🟡 MEDIUM | Changes affect 2 other modules |
+| purchase_items | batch-production, purchase, unknown | 🔴 HIGH | Changes affect 3 other modules |
 | purchases | batch-production, blending, opening-balance | 🔴 HIGH | Changes affect 6 other modules |
 | sku_master | batch-production, masters-crud, material-writeoff | 🔴 HIGH | Changes affect 9 other modules |
 
