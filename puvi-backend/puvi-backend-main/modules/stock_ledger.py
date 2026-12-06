@@ -5,6 +5,10 @@ GET /api/stock/lots       what is left of every lot, with who used it
 GET /api/stock/reconcile  the stock record against the stock figures the
                           modules keep today (inventory table), item by item,
                           plus any lot used more than it held
+POST /api/stock/sync      set the inventory table's stock figures from the
+                          stock record (materials and bulk oil); modules do
+                          this themselves on every entry, this is for catching
+                          up figures that drifted before they did
 """
 from decimal import Decimal
 
@@ -12,6 +16,7 @@ from flask import Blueprint, jsonify, request
 
 from db_utils import close_connection, get_db_connection
 from utils.date_utils import integer_to_date
+from utils.stock_moves import sync_bulk_oil, sync_material
 
 stock_ledger_bp = Blueprint('stock_ledger', __name__)
 
@@ -120,6 +125,27 @@ def stock_reconcile():
             'materials': materials, 'oils': oils, 'overdrawn_lots': overdrawn,
             'mismatches': mismatches}})
     except Exception as e:
+        return jsonify({'success': False, 'error': str(e)}), 500
+    finally:
+        close_connection(conn, cur)
+
+
+@stock_ledger_bp.route('/api/stock/sync', methods=['POST'])
+def stock_sync():
+    conn = get_db_connection()
+    cur = conn.cursor()
+    try:
+        cur.execute("""SELECT DISTINCT material_id FROM inventory
+                       WHERE material_id IS NOT NULL AND COALESCE(source_type, '') <> 'purchase'""")
+        materials = [r[0] for r in cur.fetchall()]
+        for material_id in materials:
+            sync_material(cur, material_id)
+        sync_bulk_oil(cur)
+        conn.commit()
+        return jsonify({'success': True, 'data': {'materials_synced': len(materials)},
+                        'message': 'Stock figures set from the stock record'})
+    except Exception as e:
+        conn.rollback()
         return jsonify({'success': False, 'error': str(e)}), 500
     finally:
         close_connection(conn, cur)

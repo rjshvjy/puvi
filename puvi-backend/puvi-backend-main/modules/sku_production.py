@@ -11,6 +11,8 @@ import json
 from db_utils import get_db_connection, close_connection
 from utils.date_utils import get_current_day_number, integer_to_date, parse_date, format_date_indian
 from utils.validation import safe_decimal, validate_required_fields
+from utils.stock_moves import (StockShort, check_oil, check_materials, require,
+                               oil_sources, sync_material, sync_bulk_oil)
 from utils.expiry_utils import (
     calculate_expiry_date, 
     get_days_to_expiry, 
@@ -349,6 +351,18 @@ def create_sku_production():
                 'total_cost': cost
             })
         
+        # Check the oil and the packing materials are there before saving
+        # (read from the stock record; refuse with the shortages if not)
+        for a in oil_allocations:
+            if a.get('source_type') not in ('batch', 'blend'):
+                raise ValueError(f"Unknown oil source '{a.get('source_type')}'")
+            if safe_decimal(a.get('quantity_allocated')) <= 0:
+                raise ValueError('Each oil allocation needs a quantity above 0')
+        require(check_oil(cur, [(a['source_type'], a['source_id'], a['quantity_allocated'])
+                                for a in oil_allocations])
+                + check_materials(cur, [(c['material_id'], c['actual_quantity'])
+                                        for c in material_consumptions]))
+
         # ACTIVITY-BASED PACKING COST CALCULATION
         labor_cost_total = 0
         packing_costs_applied = []
@@ -511,6 +525,12 @@ def create_sku_production():
                 location_id,
                 created_at
             ) VALUES (%s, %s, %s, %s, 'active', %s, %s, CURRENT_TIMESTAMP)
+            ON CONFLICT (sku_id, location_id) DO UPDATE SET
+                -- one row per SKU per location (as outbound transfers keep it):
+                -- a later packing run adds its bottles to that row
+                quantity_available = sku_inventory.quantity_available + EXCLUDED.quantity_available,
+                expiry_date = LEAST(sku_inventory.expiry_date, EXCLUDED.expiry_date),
+                last_updated = CURRENT_TIMESTAMP
             RETURNING inventory_id
         """, (
             sku_id,
@@ -559,6 +579,13 @@ def create_sku_production():
                 consumption['total_cost']
             ))
         
+        # Take the stock: set inventory from the stock record, which now
+        # includes this run's oil and packing materials
+        for consumption in material_consumptions:
+            sync_material(cur, consumption['material_id'],
+                          used=consumption['actual_quantity'], day=production_date)
+        sync_bulk_oil(cur, day=production_date)
+        
         conn.commit()
         
         # Calculate days to expiry if applicable
@@ -599,6 +626,12 @@ def create_sku_production():
             'message': 'Production recorded successfully with MRP, expiry tracking, and inventory at production location'
         }), 201
         
+    except StockShort as e:
+        conn.rollback()
+        return jsonify(e.payload()), 409
+    except ValueError as e:
+        conn.rollback()
+        return jsonify({'success': False, 'error': str(e)}), 400
     except Exception as e:
         conn.rollback()
         import traceback
@@ -1245,62 +1278,20 @@ def create_production_plan():
         # Check oil availability
         oil_type = sku_data[2]
         
-        cur.execute("""
-            SELECT 
-                'batch' as source_type,
-                b.batch_id as source_id,
-                b.batch_code,
-                b.traceable_code,
-                (b.oil_yield - COALESCE(SUM(oa.quantity_allocated), 0)) as available_qty,
-                b.oil_cost_per_kg,
-                b.production_date
-            FROM batch b
-            LEFT JOIN sku_oil_allocation oa ON b.batch_id = oa.source_id 
-                AND oa.source_type = 'batch'
-            WHERE b.oil_type = %s
-            GROUP BY b.batch_id, b.batch_code, b.traceable_code, 
-                     b.oil_yield, b.oil_cost_per_kg, b.production_date
-            HAVING (b.oil_yield - COALESCE(SUM(oa.quantity_allocated), 0)) > 0
-            
-            UNION ALL
-            
-            SELECT 
-                'blend' as source_type,
-                bl.blend_id as source_id,
-                bl.blend_code,
-                bl.traceable_code,
-                (bl.total_quantity - COALESCE(SUM(oa.quantity_allocated), 0)) as available_qty,
-                bl.weighted_avg_cost as oil_cost_per_kg,
-                bl.blend_date as production_date
-            FROM blend_batches bl
-            LEFT JOIN sku_oil_allocation oa ON bl.blend_id = oa.source_id 
-                AND oa.source_type = 'blend'
-            WHERE EXISTS (
-                SELECT 1 FROM blend_batch_components bbc 
-                WHERE bbc.blend_id = bl.blend_id 
-                AND bbc.oil_type = %s
-            )
-            GROUP BY bl.blend_id, bl.blend_code, bl.traceable_code, 
-                     bl.total_quantity, bl.weighted_avg_cost, bl.blend_date
-            HAVING (bl.total_quantity - COALESCE(SUM(oa.quantity_allocated), 0)) > 0
-            
-            ORDER BY production_date
-        """, (oil_type, oil_type))
-        
+        # What each oil lot has left, from the stock record (oldest first)
         available_sources = []
         total_available = 0
-        
-        for row in cur.fetchall():
+        for src in oil_sources(cur, oil_type):
             available_sources.append({
-                'source_type': row[0],
-                'source_id': row[1],
-                'source_code': row[2],
-                'traceable_code': row[3],
-                'available_qty': float(row[4]),
-                'oil_cost_per_kg': float(row[5]),
-                'production_date': integer_to_date(row[6])
+                'source_type': src['source_type'],
+                'source_id': src['source_id'],
+                'source_code': src['source_code'],
+                'traceable_code': src['traceable_code'],
+                'available_qty': float(src['available_qty']),
+                'oil_cost_per_kg': float(src['oil_cost_per_kg']),
+                'production_date': integer_to_date(src['production_date'])
             })
-            total_available += float(row[4])
+            total_available += float(src['available_qty'])
         
         # Check material availability
         cur.execute("""
@@ -1308,11 +1299,12 @@ def create_production_plan():
                 m.material_name,
                 bd.quantity_per_unit,
                 bd.quantity_per_unit * %s as required_qty,
-                COALESCE(i.closing_stock, 0) as available_stock,
+                COALESCE((SELECT SUM(sm.quantity) FROM stock_movements sm
+                          WHERE sm.item_kind = 'material'
+                            AND sm.material_id = m.material_id), 0) as available_stock,
                 m.unit
             FROM sku_bom_details bd
             JOIN materials m ON bd.material_id = m.material_id
-            LEFT JOIN inventory i ON m.material_id = i.material_id
             WHERE bd.bom_id = %s
         """, (bottles_planned, sku_data[7]))
         
@@ -1394,71 +1386,23 @@ def allocate_oil_for_production():
         cur.execute("SELECT oil_type FROM sku_master WHERE sku_id = %s", (sku_id,))
         oil_type = cur.fetchone()[0]
         
-        # Get available sources (FIFO order)
-        cur.execute("""
-            WITH available_oil AS (
-                SELECT 
-                    'batch' as source_type,
-                    b.batch_id as source_id,
-                    b.traceable_code,
-                    b.production_date,
-                    (b.oil_yield - COALESCE(SUM(oa.quantity_allocated), 0)) as available_qty,
-                    b.oil_cost_per_kg
-                FROM batch b
-                LEFT JOIN sku_oil_allocation oa ON b.batch_id = oa.source_id 
-                    AND oa.source_type = 'batch'
-                WHERE b.oil_type = %s
-                GROUP BY b.batch_id, b.traceable_code, b.oil_yield, 
-                         b.oil_cost_per_kg, b.production_date
-                HAVING (b.oil_yield - COALESCE(SUM(oa.quantity_allocated), 0)) > 0
-                
-                UNION ALL
-                
-                SELECT 
-                    'blend' as source_type,
-                    bl.blend_id as source_id,
-                    bl.traceable_code,
-                    bl.blend_date as production_date,
-                    (bl.total_quantity - COALESCE(SUM(oa.quantity_allocated), 0)) as available_qty,
-                    bl.weighted_avg_cost as oil_cost_per_kg
-                FROM blend_batches bl
-                LEFT JOIN sku_oil_allocation oa ON bl.blend_id = oa.source_id 
-                    AND oa.source_type = 'blend'
-                WHERE EXISTS (
-                    SELECT 1 FROM blend_batch_components bbc 
-                    WHERE bbc.blend_id = bl.blend_id 
-                    AND bbc.oil_type = %s
-                )
-                GROUP BY bl.blend_id, bl.traceable_code, bl.total_quantity, 
-                         bl.weighted_avg_cost, bl.blend_date
-                HAVING (bl.total_quantity - COALESCE(SUM(oa.quantity_allocated), 0)) > 0
-            )
-            SELECT * FROM available_oil
-            ORDER BY production_date  -- FIFO
-        """, (oil_type, oil_type))
-        
+        # Oil lots with oil left, from the stock record (FIFO)
         allocations = []
         remaining_qty = quantity_required
         total_cost = Decimal('0')
         
-        for row in cur.fetchall():
+        for src in oil_sources(cur, oil_type):
             if remaining_qty <= 0:
                 break
-            
-            source_type = row[0]
-            source_id = row[1]
-            traceable_code = row[2]
-            available = Decimal(str(row[4]))
-            cost_per_kg = Decimal(str(row[5]))
-            
-            # Calculate allocation
+            available = src['available_qty']
+            cost_per_kg = src['oil_cost_per_kg']
             allocation_qty = min(remaining_qty, available)
             allocation_cost = allocation_qty * cost_per_kg
             
             allocations.append({
-                'source_type': source_type,
-                'source_id': source_id,
-                'traceable_code': traceable_code,
+                'source_type': src['source_type'],
+                'source_id': src['source_id'],
+                'traceable_code': src['traceable_code'],
                 'quantity_allocated': float(allocation_qty),
                 'oil_cost_per_kg': float(cost_per_kg),
                 'allocation_cost': float(allocation_cost)
