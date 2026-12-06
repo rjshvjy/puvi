@@ -9,8 +9,10 @@ Rules (see the rectification doc, "Reversals across the production chain"):
     them are listed.
   * Stock leaves at the item's own landed cost (moving average rolled back).
   * A rate change on stock already used (owner's decision, 05-12-2026):
-      - same month as the purchase, and the batches made from it still hold
-        all their oil: the batches' costs are recomputed;
+      - same month as the purchase: the batches made from it are re-costed,
+        and the change is carried into their blends and packing runs
+        (utils.cost_flow); a packing run that has sold bottles keeps its cost
+        and its share goes to the month's cost-corrections line;
       - otherwise the difference goes to a cost-corrections line in the
         month of the correction.
     The share still in stock is revalued in inventory either way.
@@ -23,6 +25,7 @@ from decimal import Decimal
 from utils.corrections import (CANCEL_CATEGORIES, CorrectionError, _period, _require,
                                _snapshot, cancel_row, correction_policy, log_correction,
                                reverse_row, validate_reason, EPOCH)
+from utils.cost_flow import propagate_batch_cost, record
 
 HEADER_NEGATE = ['subtotal', 'total_gst_amount', 'total_cost', 'transport_cost', 'loading_charges']
 ITEM_NEGATE = ['quantity', 'amount', 'gst_amount', 'transport_charges', 'handling_charges', 'total_amount']
@@ -117,8 +120,32 @@ def dependants(cur, header, items):
     return out
 
 
+def lot_used(cur, item_id):
+    """How much of one purchase line the stock record shows as used (by batches naming it)."""
+    cur.execute("""SELECT COALESCE(quantity_out, 0) FROM stock_lot_balances
+                   WHERE item_kind = 'material' AND lot_table = 'purchase_items' AND lot_id = %s""",
+                (item_id,))
+    row = cur.fetchone()
+    return D(row[0]) if row else Decimal('0')
+
+
 def shortfalls(cur, old_items, new_items):
-    """Materials whose stock would go below zero after the correction."""
+    """
+    Materials whose stock would go below zero after the correction, or whose
+    purchase line is named by batches for more than the corrected quantity.
+    """
+    out = []
+    new_qty = {}
+    for i in new_items:
+        new_qty[i['material_id']] = new_qty.get(i['material_id'], Decimal('0')) + D(i['quantity'])
+    for i in old_items:
+        used = lot_used(cur, i['item_id'])
+        if used > new_qty.get(i['material_id'], Decimal('0')):
+            out.append({'material_id': i['material_id'], 'material_name': i.get('material_name'),
+                        'on_hand': float(D(i['quantity']) - used), 'to_remove': float(D(i['quantity'])),
+                        'short_by': float(used - new_qty.get(i['material_id'], Decimal('0')))})
+    if out:
+        return out
     net = {}
     for i in old_items:
         net[i['material_id']] = net.get(i['material_id'], Decimal('0')) - D(i['quantity'])
@@ -180,50 +207,15 @@ def adjust_stock_value(cur, material_id, amount):
 
 # ---------------------------------------------------------------- rate rule
 
-def _record_cost_correction(cur, day, source_id, replacement_id, material_id, batch_id,
-                            qty, amount, treatment, note, user):
-    cur.execute("""
-        INSERT INTO cost_corrections
-            (correction_day, period, source_table, source_id, replacement_id, material_id,
-             batch_id, quantity, amount, treatment, note, created_by)
-        VALUES (%s, %s, 'purchases', %s, %s, %s, %s, %s, %s, %s, %s, %s)""",
-                (day, _period(day), source_id, replacement_id, material_id, batch_id,
-                 float(qty), float(amount.quantize(CENT)), treatment, note, user))
-
-
-def _recompute_batch(cur, batch_id, amount):
-    """Push a seed cost difference into one batch and into the bulk oil it made."""
-    cur.execute("""
-        SELECT oil_type, oil_yield, total_production_cost, net_oil_cost
-        FROM batch WHERE batch_id = %s FOR UPDATE""", (batch_id,))
-    oil_type, oil_yield, total, net = cur.fetchone()
-    new_total = D(total) + amount
-    new_net = D(net) + amount
-    per_kg = (new_net / D(oil_yield)) if D(oil_yield) > 0 else Decimal('0')
-    cur.execute("""
-        UPDATE batch SET total_production_cost = %s, net_oil_cost = %s, oil_cost_per_kg = %s
-        WHERE batch_id = %s""",
-                (float(new_total.quantize(CENT)), float(new_net.quantize(CENT)),
-                 float(per_kg.quantize(CENT)), batch_id))
-    # The batch's oil is still all in the bulk pool: revalue that pool.
-    cur.execute("""
-        SELECT inventory_id, closing_stock, weighted_avg_cost FROM inventory
-        WHERE material_id IS NULL AND is_bulk_oil = true AND source_type = 'extraction'
-          AND oil_type = %s ORDER BY inventory_id DESC LIMIT 1 FOR UPDATE""", (oil_type,))
-    pool = cur.fetchone()
-    if pool and D(pool[1]) > 0:
-        new_avg = max(Decimal('0'), (D(pool[1]) * D(pool[2]) + amount) / D(pool[1]))
-        cur.execute("UPDATE inventory SET weighted_avg_cost = %s WHERE inventory_id = %s",
-                    (float(new_avg.quantize(CENT)), pool[0]))
-
-
-def apply_rate_rule(cur, header, old_items, new_items, closing_before, replacement_id, user, now=None):
+def apply_rate_rule(cur, header, old_items, new_items, closing_before, replacement_id, user, now=None,
+                    used_before=None):
     """
     For each material whose landed cost changed, move the difference on the
     quantity already used out of stock value and into either the batches
     (recompute) or a cost-corrections line. Returns what was done.
     """
     day = today_day(now)
+    used_before = used_before or {}
     same_month = header['purchase_date'] is not None and \
         _period(header['purchase_date']) == _period(day)
     old_by_mat = {i['material_id']: i for i in old_items}
@@ -233,7 +225,10 @@ def apply_rate_rule(cur, header, old_items, new_items, closing_before, replaceme
         if old is None:
             continue
         diff_per_unit = D(new['landed_cost_per_unit']) - D(old['landed_cost_per_unit'])
-        used = max(Decimal('0'), D(old['quantity']) - closing_before.get(new['material_id'], Decimal('0')))
+        # Used = what the stock record shows batches took from this line, or,
+        # when pooled stock is lower than the line, what must have gone.
+        pooled = max(Decimal('0'), D(old['quantity']) - closing_before.get(new['material_id'], Decimal('0')))
+        used = max(pooled, used_before.get(old['item_id'], Decimal('0')))
         used = min(used, D(new['quantity']))
         if diff_per_unit == 0 or used <= 0:
             continue
@@ -242,27 +237,26 @@ def apply_rate_rule(cur, header, old_items, new_items, closing_before, replaceme
         # the used share does not belong there.
         adjust_stock_value(cur, new['material_id'], -diff)
 
+        ctx = {'day': day, 'source_table': 'purchases', 'source_id': header['purchase_id'],
+               'replacement_id': replacement_id, 'user': user}
         left_qty, left = used, diff
         if same_month:
+            # Batches made from this purchase take their share, and carry it on
+            # into the blends and packing runs made from their oil.
             for b in dependants(cur, header, [old]):
                 if left_qty <= 0:
                     break
-                if not b['direct'] or b['oil_used']:
+                if not b['direct']:
                     continue
                 qty = min(left_qty, D(b['seed_quantity']))
                 share = (diff * qty / used)
-                _recompute_batch(cur, b['batch_id'], share)
-                _record_cost_correction(cur, day, header['purchase_id'], replacement_id,
-                                        new['material_id'], b['batch_id'], qty, share, 'recomputed',
-                                        f"Batch {b['batch_code']} cost recomputed", user)
-                done.append({'treatment': 'recomputed', 'batch_code': b['batch_code'],
-                             'amount': float(share.quantize(CENT))})
+                done += propagate_batch_cost(cur, b['batch_id'], share, ctx,
+                                             material_id=new['material_id'], quantity=qty)
                 left_qty -= qty
                 left -= share
         if left_qty > 0 and left != 0:
-            _record_cost_correction(cur, day, header['purchase_id'], replacement_id,
-                                    new['material_id'], None, left_qty, left, 'period_line',
-                                    'Rate corrected after the stock was used', user)
+            record(cur, ctx, 'period_line', left, left_qty, 'Rate corrected after the stock was used',
+                   material_id=new['material_id'], affected=('materials', new['material_id']))
             done.append({'treatment': 'period_line', 'period': _period(day),
                          'amount': float(left.quantize(CENT))})
     return done
@@ -308,6 +302,7 @@ def correct_purchase(cur, purchase_id, action, category, reason, user,
             short, dependants(cur, header, old_items))
 
     closing_before = {i['material_id']: _stock(cur, i['material_id'])[1] for i in old_items}
+    used_before = {i['item_id']: lot_used(cur, i['item_id']) for i in old_items}
     before = _snapshot(cur, 'purchases', purchase_id)
     day = today_day(now)
 
@@ -338,7 +333,8 @@ def correct_purchase(cur, purchase_id, action, category, reason, user,
     for i in old_items:
         remove_from_stock(cur, i['material_id'], i['quantity'], i['landed_cost_per_unit'], day)
 
-    cost = apply_rate_rule(cur, header, old_items, new_items, closing_before, new_id, user, now) \
+    cost = apply_rate_rule(cur, header, old_items, new_items, closing_before, new_id, user, now,
+                           used_before) \
         if new_items else []
 
     log_correction(cur, 'purchases', purchase_id, ACTIONS[action], category, reason, user,

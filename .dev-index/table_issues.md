@@ -1,6 +1,6 @@
 # Table Usage Issues
 
-Generated: 2026-12-05 23:42:06.037975
+Generated: 2026-12-05 23:59:17.877472
 
 ## ⚠️ Orphaned Tables
 These tables exist in database but are not used in any code:
@@ -40,7 +40,7 @@ These tables are referenced in code but don't exist in database:
 - allocation_id
   Files: puvi-backend/puvi-backend-main/transaction_management/tm_configs.py
 - allocations
-  Files: puvi-backend/puvi-backend-main/utils/expiry_utils.py, puvi-backend/puvi-backend-main/modules/sku_outbound.py, puvi-backend/puvi-backend-main/modules/sku_production.py and 3 more
+  Files: puvi-backend/puvi-backend-main/utils/expiry_utils.py, puvi-backend/puvi-backend-main/tests/test_stock_ledger_and_cost_flow.py, puvi-backend/puvi-backend-main/modules/sku_outbound.py and 4 more
 - allow_backdated_entries
   Files: puvi-backend/puvi-backend-main/modules/opening_balance.py
 - allow_headers
@@ -90,7 +90,7 @@ These tables are referenced in code but don't exist in database:
 - blend_ids
   Files: puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
 - blends
-  Files: puvi-backend/puvi-backend-main/modules/blending.py, puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py, puvi-backend/puvi-backend-main/transaction_management/tm_main.py
+  Files: puvi-backend/puvi-backend-main/tests/test_stock_ledger_and_cost_flow.py, puvi-backend/puvi-backend-main/modules/blending.py, puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py and 1 more
 - bom_categories
   Files: puvi-backend/puvi-backend-main/modules/system_config.py
 - bottle_types
@@ -192,15 +192,15 @@ These tables are referenced in code but don't exist in database:
 - date
   Files: puvi-backend/puvi-backend-main/utils/traceability.py
 - datetime
-  Files: puvi-backend/puvi-backend-main/app.py, puvi-backend/puvi-backend-main/inventory_utils.py, puvi-backend/puvi-backend-main/utils/purchase_corrections.py and 22 more
+  Files: puvi-backend/puvi-backend-main/app.py, puvi-backend/puvi-backend-main/inventory_utils.py, puvi-backend/puvi-backend-main/utils/purchase_corrections.py and 23 more
 - dateutil
   Files: puvi-backend/puvi-backend-main/utils/expiry_utils.py
 - days
   Files: puvi-backend/puvi-backend-main/modules/masters_crud.py, puvi-backend/puvi-backend-main/modules/cost_management.py, puvi-backend/puvi-backend-main/modules/sku_production.py
 - db_utils
-  Files: puvi-backend/puvi-backend-main/app.py, puvi-backend/puvi-backend-main/modules/masters_crud.py, puvi-backend/puvi-backend-main/modules/locations.py and 20 more
+  Files: puvi-backend/puvi-backend-main/app.py, puvi-backend/puvi-backend-main/modules/masters_crud.py, puvi-backend/puvi-backend-main/modules/locations.py and 21 more
 - decimal
-  Files: puvi-backend/puvi-backend-main/inventory_utils.py, puvi-backend/puvi-backend-main/utils/purchase_corrections.py, puvi-backend/puvi-backend-main/utils/validation.py and 22 more
+  Files: puvi-backend/puvi-backend-main/inventory_utils.py, puvi-backend/puvi-backend-main/utils/purchase_corrections.py, puvi-backend/puvi-backend-main/utils/cost_flow.py and 25 more
 - decimal_places
   Files: puvi-backend/puvi-backend-main/modules/masters_crud.py, puvi-backend/puvi-backend-main/modules/masters_common.py
 - dedicated
@@ -237,6 +237,8 @@ These tables are referenced in code but don't exist in database:
   Files: puvi-backend/puvi-backend-main/modules/opening_balance.py
 - errors
   Files: puvi-backend/puvi-backend-main/app.py, puvi-backend/puvi-backend-main/db_utils.py, puvi-backend/puvi-backend-main/modules/masters_crud.py and 5 more
+- every
+  Files: puvi-backend/puvi-backend-main/utils/cost_flow.py
 - existing
   Files: puvi-backend/puvi-backend-main/inventory_utils.py, puvi-backend/puvi-backend-main/utils/traceability.py, puvi-backend/puvi-backend-main/utils/expiry_utils.py and 5 more
 - expiry
@@ -266,7 +268,7 @@ These tables are referenced in code but don't exist in database:
 - fixed_sequences
   Files: puvi-backend/puvi-backend-main/db_utils.py
 - flask
-  Files: puvi-backend/puvi-backend-main/app.py, puvi-backend/puvi-backend-main/modules/masters_crud.py, puvi-backend/puvi-backend-main/modules/locations.py and 19 more
+  Files: puvi-backend/puvi-backend-main/app.py, puvi-backend/puvi-backend-main/modules/masters_crud.py, puvi-backend/puvi-backend-main/modules/locations.py and 20 more
 - flask_cors
   Files: puvi-backend/puvi-backend-main/app.py
 - for
@@ -324,7 +326,7 @@ These tables are referenced in code but don't exist in database:
 - inclusive
   Files: puvi-backend/puvi-backend-main/modules/sku_outbound.py
 - invariants
-  Files: puvi-backend/puvi-backend-main/tests/test_invariants.py, puvi-backend/puvi-backend-main/tests/test_purchase_corrections.py
+  Files: puvi-backend/puvi-backend-main/tests/test_invariants.py, puvi-backend/puvi-backend-main/tests/test_purchase_corrections.py, puvi-backend/puvi-backend-main/tests/test_stock_ledger_and_cost_flow.py
 - inventory_items
   Files: puvi-backend/puvi-backend-main/modules/material_sales.py, puvi-backend/puvi-backend-main/modules/material_writeoff.py
 - inventory_utils
@@ -342,15 +344,17 @@ These tables are referenced in code but don't exist in database:
 - item_validations
   Files: puvi-backend/puvi-backend-main/transaction_management/tm_input_operations.py
 - items
-  Files: puvi-backend/puvi-backend-main/utils/purchase_corrections.py, puvi-backend/puvi-backend-main/tests/test_invariants.py, puvi-backend/puvi-backend-main/tests/test_purchase_corrections.py and 8 more
+  Files: puvi-backend/puvi-backend-main/utils/purchase_corrections.py, puvi-backend/puvi-backend-main/tests/test_invariants.py, puvi-backend/puvi-backend-main/tests/test_purchase_corrections.py and 9 more
 - its
-  Files: puvi-backend/puvi-backend-main/utils/corrections.py
+  Files: puvi-backend/puvi-backend-main/utils/cost_flow.py, puvi-backend/puvi-backend-main/utils/corrections.py
 - javascript
   Files: puvi-backend/puvi-backend-main/utils/validation.py
 - json_populate_recordset
   Files: puvi-backend/puvi-backend-main/tests/conftest.py
 - json_sort_keys
   Files: puvi-backend/puvi-backend-main/app.py
+- kept
+  Files: puvi-backend/puvi-backend-main/modules/stock_ledger.py
 - keywords
   Files: puvi-backend/puvi-backend-main/modules/masters_common.py, puvi-backend/puvi-backend-main/modules/system_config.py
 - labels
@@ -361,6 +365,8 @@ These tables are referenced in code but don't exist in database:
   Files: puvi-backend/puvi-backend-main/modules/batch_production.py
 - last_updated
   Files: puvi-backend/puvi-backend-main/modules/masters_crud.py
+- ledger
+  Files: puvi-backend/puvi-backend-main/modules/stock_ledger.py
 - list_batches_with_status
   Files: puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py
 - list_blends_with_status
@@ -413,6 +419,8 @@ These tables are referenced in code but don't exist in database:
   Files: puvi-backend/puvi-backend-main/app.py
 - migrations
   Files: puvi-backend/puvi-backend-main/tests/conftest.py
+- mismatches
+  Files: puvi-backend/puvi-backend-main/tests/test_stock_ledger_and_cost_flow.py, puvi-backend/puvi-backend-main/modules/stock_ledger.py
 - missing_activities
   Files: puvi-backend/puvi-backend-main/modules/masters_crud.py
 - missing_costs
@@ -420,7 +428,7 @@ These tables are referenced in code but don't exist in database:
 - mixed_oil_types
   Files: puvi-backend/puvi-backend-main/modules/blending.py
 - modules
-  Files: puvi-backend/puvi-backend-main/app.py, puvi-backend/puvi-backend-main/tests/test_purchase_corrections.py, puvi-backend/puvi-backend-main/modules/masters_crud.py and 2 more
+  Files: puvi-backend/puvi-backend-main/app.py, puvi-backend/puvi-backend-main/tests/test_purchase_corrections.py, puvi-backend/puvi-backend-main/tests/test_stock_ledger_and_cost_flow.py and 3 more
 - month_writeoffs
   Files: puvi-backend/puvi-backend-main/modules/writeoff_analytics.py
 - monthly
@@ -469,12 +477,12 @@ These tables are referenced in code but don't exist in database:
   Files: puvi-backend/puvi-backend-main/transaction_management/tm_configs.py
 - oil_yield
   Files: puvi-backend/puvi-backend-main/modules/blending.py
+- oils
+  Files: puvi-backend/puvi-backend-main/tests/test_stock_ledger_and_cost_flow.py, puvi-backend/puvi-backend-main/modules/stock_ledger.py
 - old_values
   Files: puvi-backend/puvi-backend-main/transaction_management/tm_main.py
 - oldest_stock_days
   Files: puvi-backend/puvi-backend-main/modules/material_sales.py, puvi-backend/puvi-backend-main/modules/material_writeoff.py
-- one
-  Files: puvi-backend/puvi-backend-main/utils/purchase_corrections.py
 - opening
   Files: puvi-backend/puvi-backend-main/modules/opening_balance.py
 - operation
@@ -499,6 +507,8 @@ These tables are referenced in code but don't exist in database:
   Files: puvi-backend/puvi-backend-main/app.py, puvi-backend/puvi-backend-main/modules/sku_outbound.py, puvi-backend/puvi-backend-main/transaction_management/tm_main.py and 1 more
 - outsourced
   Files: puvi-backend/puvi-backend-main/modules/blending.py
+- overdrawn_lots
+  Files: puvi-backend/puvi-backend-main/tests/test_stock_ledger_and_cost_flow.py, puvi-backend/puvi-backend-main/modules/stock_ledger.py
 - ownership
   Files: puvi-backend/puvi-backend-main/modules/locations.py
 - package
@@ -616,7 +626,7 @@ These tables are referenced in code but don't exist in database:
 - safe_fields
   Files: puvi-backend/puvi-backend-main/transaction_management/tm_configs.py, puvi-backend/puvi-backend-main/transaction_management/tm_production_operations.py, puvi-backend/puvi-backend-main/transaction_management/tm_main.py
 - sales
-  Files: puvi-backend/puvi-backend-main/app.py, puvi-backend/puvi-backend-main/modules/masters_crud.py, puvi-backend/puvi-backend-main/modules/sku_outbound.py and 3 more
+  Files: puvi-backend/puvi-backend-main/app.py, puvi-backend/puvi-backend-main/tests/test_stock_ledger_and_cost_flow.py, puvi-backend/puvi-backend-main/modules/masters_crud.py and 4 more
 - same
   Files: puvi-backend/puvi-backend-main/utils/traceability.py, puvi-backend/puvi-backend-main/modules/sku_production.py
 - saved_costs
@@ -675,6 +685,10 @@ These tables are referenced in code but don't exist in database:
   Files: puvi-backend/puvi-backend-main/modules/sku_outbound.py
 - status
   Files: puvi-backend/puvi-backend-main/app.py, puvi-backend/puvi-backend-main/modules/masters_crud.py, puvi-backend/puvi-backend-main/modules/sku_outbound.py and 7 more
+- stock_lot_balances
+  Files: puvi-backend/puvi-backend-main/utils/purchase_corrections.py, puvi-backend/puvi-backend-main/utils/cost_flow.py, puvi-backend/puvi-backend-main/tests/test_stock_ledger_and_cost_flow.py and 1 more
+- stock_movements
+  Files: puvi-backend/puvi-backend-main/utils/cost_flow.py, puvi-backend/puvi-backend-main/modules/stock_ledger.py
 - subcategories
   Files: puvi-backend/puvi-backend-main/modules/masters_crud.py, puvi-backend/puvi-backend-main/modules/batch_production.py, puvi-backend/puvi-backend-main/modules/masters_common.py and 5 more
 - subcategory
@@ -684,7 +698,7 @@ These tables are referenced in code but don't exist in database:
 - subcategory_name
   Files: puvi-backend/puvi-backend-main/modules/blending.py
 - success
-  Files: puvi-backend/puvi-backend-main/app.py, puvi-backend/puvi-backend-main/utils/expiry_utils.py, puvi-backend/puvi-backend-main/tests/test_invariants.py and 23 more
+  Files: puvi-backend/puvi-backend-main/app.py, puvi-backend/puvi-backend-main/utils/expiry_utils.py, puvi-backend/puvi-backend-main/tests/test_invariants.py and 25 more
 - suggestions
   Files: puvi-backend/puvi-backend-main/modules/masters_crud.py, puvi-backend/puvi-backend-main/transaction_management/tm_main.py
 - supplier
@@ -702,9 +716,11 @@ These tables are referenced in code but don't exist in database:
 - tests
   Files: puvi-backend/puvi-backend-main/tests/conftest.py
 - the
-  Files: puvi-backend/puvi-backend-main/db_utils.py, puvi-backend/puvi-backend-main/utils/purchase_corrections.py, puvi-backend/puvi-backend-main/utils/traceability.py and 10 more
+  Files: puvi-backend/puvi-backend-main/db_utils.py, puvi-backend/puvi-backend-main/utils/purchase_corrections.py, puvi-backend/puvi-backend-main/utils/traceability.py and 11 more
+- their
+  Files: puvi-backend/puvi-backend-main/utils/purchase_corrections.py
 - this
-  Files: puvi-backend/puvi-backend-main/utils/traceability.py, puvi-backend/puvi-backend-main/utils/expiry_utils.py
+  Files: puvi-backend/puvi-backend-main/utils/purchase_corrections.py, puvi-backend/puvi-backend-main/utils/traceability.py, puvi-backend/puvi-backend-main/utils/expiry_utils.py
 - time
   Files: puvi-backend/puvi-backend-main/modules/batch_production.py
 - time_costs
@@ -778,7 +794,7 @@ These tables are referenced in code but don't exist in database:
 - traceable_code
   Files: puvi-backend/puvi-backend-main/transaction_management/tm_output_operations.py
 - traceable_codes
-  Files: puvi-backend/puvi-backend-main/modules/purchase.py
+  Files: puvi-backend/puvi-backend-main/tests/test_stock_ledger_and_cost_flow.py, puvi-backend/puvi-backend-main/modules/purchase.py
 - tracking
   Files: puvi-backend/puvi-backend-main/modules/sku_outbound.py
 - tracking_id
@@ -823,10 +839,14 @@ These tables are referenced in code but don't exist in database:
   Files: puvi-backend/puvi-backend-main/modules/masters_crud.py, puvi-backend/puvi-backend-main/modules/package_sizes.py
 - usage_stats
   Files: puvi-backend/puvi-backend-main/modules/masters_crud.py, puvi-backend/puvi-backend-main/modules/cost_management.py
+- used_in_packing
+  Files: puvi-backend/puvi-backend-main/modules/stock_ledger.py
 - user
   Files: puvi-backend/puvi-backend-main/utils/traceability.py
+- uses
+  Files: puvi-backend/puvi-backend-main/tests/test_stock_ledger_and_cost_flow.py, puvi-backend/puvi-backend-main/modules/stock_ledger.py
 - utils
-  Files: puvi-backend/puvi-backend-main/utils/purchase_corrections.py, puvi-backend/puvi-backend-main/utils/expiry_utils.py, puvi-backend/puvi-backend-main/tests/test_corrections.py and 21 more
+  Files: puvi-backend/puvi-backend-main/utils/purchase_corrections.py, puvi-backend/puvi-backend-main/utils/cost_flow.py, puvi-backend/puvi-backend-main/utils/expiry_utils.py and 24 more
 - v_writeoff_trends
   Files: puvi-backend/puvi-backend-main/modules/writeoff_analytics.py
 - validation
@@ -847,6 +867,8 @@ These tables are referenced in code but don't exist in database:
   Files: puvi-backend/puvi-backend-main/modules/sku_management.py
 - with
   Files: puvi-backend/puvi-backend-main/modules/masters_crud.py
+- with_uses
+  Files: puvi-backend/puvi-backend-main/modules/stock_ledger.py
 - witness
   Files: puvi-backend/puvi-backend-main/modules/writeoff_analytics.py
 - writeoff_adjustments
