@@ -1,5 +1,5 @@
 # Feature Pack: LOCATIONS
-Generated: 2026-12-06T00:02:37.093Z
+Generated: 2026-12-06T00:10:43.393Z
 Routes: 9 | Tables: 5 | Files: 1
 
 ## Table of Contents

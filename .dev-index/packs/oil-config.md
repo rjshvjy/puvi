@@ -1,5 +1,5 @@
 # Feature Pack: OIL-CONFIG
-Generated: 2026-12-06T00:02:37.094Z
+Generated: 2026-12-06T00:10:43.394Z
 Routes: 6 | Tables: 15 | Files: 1
 
 ## Table of Contents

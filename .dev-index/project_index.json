@@ -1,6 +1,6 @@
 {
   "version": "2.0",
-  "generatedAt": "2026-12-06T00:02:36.034Z",
+  "generatedAt": "2026-12-06T00:10:42.449Z",
   "filesScanned": 77,
   "jsFilesScanned": 45,
   "pyFilesScanned": 32,
@@ -1340,7 +1340,7 @@
       "method": "GET",
       "path": "/api/stock/lots",
       "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-      "line": 40,
+      "line": 43,
       "blueprint": "stock_ledger_bp",
       "function": "stock_lots",
       "source": "backend"
@@ -1349,7 +1349,7 @@
       "method": "GET",
       "path": "/api/stock/reconcile",
       "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-      "line": 68,
+      "line": 71,
       "blueprint": "stock_ledger_bp",
       "function": "stock_reconcile",
       "source": "backend"
@@ -9777,14 +9777,14 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-      "line": 48,
+      "line": 51,
       "type": "SELECT",
       "tables": [],
       "preview": "cur.execute(sql, (kind,) if kind else ())"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-      "line": 53,
+      "line": 56,
       "type": "SELECT",
       "tables": [
         "stock_movements"
@@ -9793,7 +9793,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-      "line": 73,
+      "line": 76,
       "type": "SELECT",
       "tables": [
         "stock_movements",
@@ -9806,7 +9806,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-      "line": 89,
+      "line": 92,
       "type": "SELECT",
       "tables": [
         "stock_movements",
@@ -9822,7 +9822,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-      "line": 111,
+      "line": 114,
       "type": "OTHER",
       "tables": [
         "stock_movements",
@@ -17844,7 +17844,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-      "line": 41,
+      "line": 44,
       "name": "stock_lots",
       "params": "",
       "type": "python",
@@ -17852,7 +17852,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-      "line": 69,
+      "line": 72,
       "name": "stock_reconcile",
       "params": "",
       "type": "python",
@@ -25767,14 +25767,14 @@
         "method": "GET",
         "path": "/api/stock/lots",
         "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-        "line": 40,
+        "line": 43,
         "function": "stock_lots"
       },
       {
         "method": "GET",
         "path": "/api/stock/reconcile",
         "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-        "line": 68,
+        "line": 71,
         "function": "stock_reconcile"
       }
     ],
@@ -30121,26 +30121,26 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-      "line": 45,
+      "line": 48,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-      "line": 62,
+      "line": 65,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-      "line": 72,
+      "line": 75,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-      "line": 119,
+      "line": 122,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"

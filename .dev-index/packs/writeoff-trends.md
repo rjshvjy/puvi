@@ -1,5 +1,5 @@
 # Feature Pack: WRITEOFF-TRENDS
-Generated: 2026-12-06T00:02:37.099Z
+Generated: 2026-12-06T00:10:43.397Z
 Routes: 2 | Tables: 15 | Files: 2
 
 ## Table of Contents

@@ -1,5 +1,5 @@
 # Feature Pack: ADD-SLUDGE-WRITEOFF
-Generated: 2026-12-06T00:02:37.098Z
+Generated: 2026-12-06T00:10:43.397Z
 Routes: 1 | Tables: 13 | Files: 1
 
 ## Table of Contents
