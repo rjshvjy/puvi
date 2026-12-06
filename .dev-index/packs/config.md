@@ -1,5 +1,5 @@
 # Feature Pack: CONFIG
-Generated: 2026-12-05T23:41:58.577Z
+Generated: 2026-12-06T00:02:37.101Z
 Routes: 5 | Tables: 8 | Files: 1
 
 ## Table of Contents
@@ -30,7 +30,7 @@ GET    /api/config/labor_rates
 | available_oil_types | system-config | 🟡 MEDIUM | Changes affect 1 other modules |
 | bom_category_mapping | system-config | 🟡 MEDIUM | Changes affect 1 other modules |
 | cost_elements_master | batch-production, cost-management, masters-crud | 🔴 HIGH | Changes affect 6 other modules |
-| materials | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 10 other modules |
+| materials | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 11 other modules |
 | sku_master | batch-production, masters-crud, material-writeoff | 🔴 HIGH | Changes affect 9 other modules |
 | suppliers | opening-balance, purchase, sku-production | 🔴 HIGH | Changes affect 5 other modules |
 | uom_master | masters-common, system-config | 🟡 MEDIUM | Changes affect 2 other modules |
@@ -44,7 +44,7 @@ GET    /api/config/labor_rates
 ## Data Flow & Integration
 ### 🔗 Cascading Dependencies
 - **materials** (HIGH RISK)
-  - Shared with: batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, system-config, writeoff-analytics, unknown
+  - Shared with: batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, stock-ledger, system-config, writeoff-analytics, unknown
   - Impact: Changes will cascade to these modules
 - **cost_elements_master** (HIGH RISK)
   - Shared with: batch-production, cost-management, masters-crud, package-sizes, sku-production, system-config

@@ -1,5 +1,5 @@
 # Feature Pack: BATCHES-FOR-OIL-TYPE
-Generated: 2026-12-05T23:41:58.569Z
+Generated: 2026-12-06T00:02:37.091Z
 Routes: 1 | Tables: 8 | Files: 1
 
 ## Table of Contents
@@ -19,12 +19,12 @@ GET    /api/batches_for_oil_type
 ## Database Dependencies
 | Table | Shared With | Risk | Impact |
 |-------|-------------|------|--------|
-| batch | batch-production, blending, cost-management | 🔴 HIGH | Changes affect 10 other modules |
+| batch | batch-production, blending, cost-management | 🔴 HIGH | Changes affect 11 other modules |
 | blend_batch_components | blending, sku-production, unknown | 🔴 HIGH | Changes affect 3 other modules |
-| blend_batches | blending, masters-crud, sku-production | 🔴 HIGH | Changes affect 4 other modules |
+| blend_batches | blending, masters-crud, sku-production | 🔴 HIGH | Changes affect 5 other modules |
 | categories_master | blending, masters-crud, material-writeoff | 🔴 HIGH | Changes affect 5 other modules |
-| inventory | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 8 other modules |
-| materials | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 10 other modules |
+| inventory | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 9 other modules |
+| materials | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 11 other modules |
 | purchases | batch-production, blending, opening-balance | 🔴 HIGH | Changes affect 6 other modules |
 | subcategories_master | blending, masters-crud, purchase | 🔴 HIGH | Changes affect 4 other modules |
 
@@ -33,10 +33,10 @@ GET    /api/batches_for_oil_type
 ## Data Flow & Integration
 ### 🔗 Cascading Dependencies
 - **materials** (HIGH RISK)
-  - Shared with: batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, system-config, writeoff-analytics, unknown
+  - Shared with: batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, stock-ledger, system-config, writeoff-analytics, unknown
   - Impact: Changes will cascade to these modules
 - **inventory** (HIGH RISK)
-  - Shared with: batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, unknown
+  - Shared with: batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, stock-ledger, unknown
   - Impact: Changes will cascade to these modules
 
 ### Integration Points

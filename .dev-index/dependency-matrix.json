@@ -1,9 +1,9 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-12-05T23:41:58.518Z",
+  "generatedAt": "2026-12-06T00:02:37.027Z",
   "summary": {
-    "totalTables": 75,
-    "sharedTables": 39,
+    "totalTables": 80,
+    "sharedTables": 40,
     "hardcodedCategories": 0,
     "migrationOpportunities": 0
   },
@@ -109,11 +109,12 @@
         "opening-balance",
         "purchase",
         "sku-production",
+        "stock-ledger",
         "system-config",
         "writeoff-analytics",
         "unknown"
       ],
-      "fileCount": 12,
+      "fileCount": 13,
       "operations": {
         "batch-production": {
           "files": [
@@ -157,6 +158,12 @@
           ],
           "queryCount": 0
         },
+        "stock-ledger": {
+          "files": [
+            "puvi-backend/puvi-backend-main/modules/stock_ledger.py"
+          ],
+          "queryCount": 0
+        },
         "system-config": {
           "files": [
             "puvi-backend/puvi-backend-main/modules/system_config.py"
@@ -189,10 +196,11 @@
         "material-writeoff",
         "opening-balance",
         "sku-production",
+        "stock-ledger",
         "writeoff-analytics",
         "unknown"
       ],
-      "fileCount": 12,
+      "fileCount": 14,
       "operations": {
         "batch-production": {
           "files": [
@@ -242,6 +250,12 @@
           ],
           "queryCount": 0
         },
+        "stock-ledger": {
+          "files": [
+            "puvi-backend/puvi-backend-main/modules/stock_ledger.py"
+          ],
+          "queryCount": 0
+        },
         "writeoff-analytics": {
           "files": [
             "puvi-backend/puvi-backend-main/modules/writeoff_analytics.py"
@@ -250,6 +264,7 @@
         },
         "unknown": {
           "files": [
+            "puvi-backend/puvi-backend-main/utils/cost_flow.py",
             "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
             "puvi-backend/puvi-backend-main/utils/traceability.py",
             "puvi-backend/puvi-backend-main/app.py"
@@ -422,9 +437,10 @@
         "opening-balance",
         "purchase",
         "sku-production",
+        "stock-ledger",
         "unknown"
       ],
-      "fileCount": 9,
+      "fileCount": 11,
       "operations": {
         "batch-production": {
           "files": [
@@ -468,8 +484,15 @@
           ],
           "queryCount": 0
         },
+        "stock-ledger": {
+          "files": [
+            "puvi-backend/puvi-backend-main/modules/stock_ledger.py"
+          ],
+          "queryCount": 0
+        },
         "unknown": {
           "files": [
+            "puvi-backend/puvi-backend-main/utils/cost_flow.py",
             "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
             "puvi-backend/puvi-backend-main/inventory_utils.py"
           ],
@@ -637,7 +660,7 @@
         "sku-production",
         "unknown"
       ],
-      "fileCount": 3,
+      "fileCount": 4,
       "operations": {
         "blending": {
           "files": [
@@ -653,6 +676,7 @@
         },
         "unknown": {
           "files": [
+            "puvi-backend/puvi-backend-main/utils/cost_flow.py",
             "puvi-backend/puvi-backend-main/utils/purchase_corrections.py"
           ],
           "queryCount": 0
@@ -664,9 +688,10 @@
         "blending",
         "masters-crud",
         "sku-production",
+        "stock-ledger",
         "unknown"
       ],
-      "fileCount": 4,
+      "fileCount": 6,
       "operations": {
         "blending": {
           "files": [
@@ -686,8 +711,15 @@
           ],
           "queryCount": 0
         },
+        "stock-ledger": {
+          "files": [
+            "puvi-backend/puvi-backend-main/modules/stock_ledger.py"
+          ],
+          "queryCount": 0
+        },
         "unknown": {
           "files": [
+            "puvi-backend/puvi-backend-main/utils/cost_flow.py",
             "puvi-backend/puvi-backend-main/utils/purchase_corrections.py"
           ],
           "queryCount": 0
@@ -1179,7 +1211,7 @@
         "sku-production",
         "unknown"
       ],
-      "fileCount": 6,
+      "fileCount": 7,
       "operations": {
         "material-writeoff": {
           "files": [
@@ -1207,6 +1239,7 @@
         },
         "unknown": {
           "files": [
+            "puvi-backend/puvi-backend-main/utils/cost_flow.py",
             "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
             "puvi-backend/puvi-backend-main/app.py"
           ],
@@ -1593,7 +1626,7 @@
         "sku-production",
         "unknown"
       ],
-      "fileCount": 2,
+      "fileCount": 3,
       "operations": {
         "sku-production": {
           "files": [
@@ -1603,6 +1636,7 @@
         },
         "unknown": {
           "files": [
+            "puvi-backend/puvi-backend-main/utils/cost_flow.py",
             "puvi-backend/puvi-backend-main/utils/purchase_corrections.py"
           ],
           "queryCount": 0
@@ -1618,6 +1652,69 @@
         "sku-production": {
           "files": [
             "puvi-backend/puvi-backend-main/modules/sku_production.py"
+          ],
+          "queryCount": 0
+        }
+      }
+    },
+    "stock_movements": {
+      "usedBy": [
+        "stock-ledger",
+        "unknown"
+      ],
+      "fileCount": 2,
+      "operations": {
+        "stock-ledger": {
+          "files": [
+            "puvi-backend/puvi-backend-main/modules/stock_ledger.py"
+          ],
+          "queryCount": 0
+        },
+        "unknown": {
+          "files": [
+            "puvi-backend/puvi-backend-main/utils/cost_flow.py"
+          ],
+          "queryCount": 0
+        }
+      }
+    },
+    "ledger": {
+      "usedBy": [
+        "stock-ledger"
+      ],
+      "fileCount": 1,
+      "operations": {
+        "stock-ledger": {
+          "files": [
+            "puvi-backend/puvi-backend-main/modules/stock_ledger.py"
+          ],
+          "queryCount": 0
+        }
+      }
+    },
+    "kept": {
+      "usedBy": [
+        "stock-ledger"
+      ],
+      "fileCount": 1,
+      "operations": {
+        "stock-ledger": {
+          "files": [
+            "puvi-backend/puvi-backend-main/modules/stock_ledger.py"
+          ],
+          "queryCount": 0
+        }
+      }
+    },
+    "used_in_packing": {
+      "usedBy": [
+        "stock-ledger"
+      ],
+      "fileCount": 1,
+      "operations": {
+        "stock-ledger": {
+          "files": [
+            "puvi-backend/puvi-backend-main/modules/stock_ledger.py"
           ],
           "queryCount": 0
         }
@@ -1751,6 +1848,36 @@
         }
       }
     },
+    "cost_corrections": {
+      "usedBy": [
+        "unknown"
+      ],
+      "fileCount": 2,
+      "operations": {
+        "unknown": {
+          "files": [
+            "puvi-backend/puvi-backend-main/utils/cost_flow.py",
+            "puvi-backend/puvi-backend-main/utils/purchase_corrections.py"
+          ],
+          "queryCount": 0
+        }
+      }
+    },
+    "stock_lot_balances": {
+      "usedBy": [
+        "unknown"
+      ],
+      "fileCount": 2,
+      "operations": {
+        "unknown": {
+          "files": [
+            "puvi-backend/puvi-backend-main/utils/cost_flow.py",
+            "puvi-backend/puvi-backend-main/utils/purchase_corrections.py"
+          ],
+          "queryCount": 0
+        }
+      }
+    },
     "this": {
       "usedBy": [
         "unknown"
@@ -1760,20 +1887,6 @@
         "unknown": {
           "files": [
             "puvi-backend/puvi-backend-main/utils/expiry_utils.py"
-          ],
-          "queryCount": 0
-        }
-      }
-    },
-    "cost_corrections": {
-      "usedBy": [
-        "unknown"
-      ],
-      "fileCount": 1,
-      "operations": {
-        "unknown": {
-          "files": [
-            "puvi-backend/puvi-backend-main/utils/purchase_corrections.py"
           ],
           "queryCount": 0
         }
@@ -1849,14 +1962,15 @@
         "opening-balance",
         "purchase",
         "sku-production",
+        "stock-ledger",
         "system-config",
         "writeoff-analytics",
         "unknown"
       ],
-      "moduleCount": 10,
-      "fileCount": 12,
+      "moduleCount": 11,
+      "fileCount": 13,
       "risk": "HIGH",
-      "recommendation": "⚠️ CRITICAL: Changes require coordination across 10 modules"
+      "recommendation": "⚠️ CRITICAL: Changes require coordination across 11 modules"
     },
     {
       "table": "batch",
@@ -1869,13 +1983,14 @@
         "material-writeoff",
         "opening-balance",
         "sku-production",
+        "stock-ledger",
         "writeoff-analytics",
         "unknown"
       ],
-      "moduleCount": 10,
-      "fileCount": 12,
+      "moduleCount": 11,
+      "fileCount": 14,
       "risk": "HIGH",
-      "recommendation": "⚠️ CRITICAL: Changes require coordination across 10 modules"
+      "recommendation": "⚠️ CRITICAL: Changes require coordination across 11 modules"
     },
     {
       "table": "sku_master",
@@ -1905,12 +2020,13 @@
         "opening-balance",
         "purchase",
         "sku-production",
+        "stock-ledger",
         "unknown"
       ],
-      "moduleCount": 8,
-      "fileCount": 9,
+      "moduleCount": 9,
+      "fileCount": 11,
       "risk": "HIGH",
-      "recommendation": "⚠️ CRITICAL: Changes require coordination across 8 modules"
+      "recommendation": "⚠️ CRITICAL: Changes require coordination across 9 modules"
     },
     {
       "table": "cost_elements_master",
@@ -1960,12 +2076,13 @@
         "blending",
         "masters-crud",
         "sku-production",
+        "stock-ledger",
         "unknown"
       ],
-      "moduleCount": 4,
-      "fileCount": 4,
+      "moduleCount": 5,
+      "fileCount": 6,
       "risk": "HIGH",
-      "recommendation": "⚠️ CRITICAL: Changes require coordination across 4 modules"
+      "recommendation": "⚠️ CRITICAL: Changes require coordination across 5 modules"
     },
     {
       "table": "customers",
@@ -2030,7 +2147,7 @@
         "unknown"
       ],
       "moduleCount": 5,
-      "fileCount": 6,
+      "fileCount": 7,
       "risk": "HIGH",
       "recommendation": "⚠️ CRITICAL: Changes require coordination across 5 modules"
     },
@@ -2092,7 +2209,7 @@
         "unknown"
       ],
       "moduleCount": 3,
-      "fileCount": 3,
+      "fileCount": 4,
       "risk": "MEDIUM",
       "recommendation": "Changes will affect blending, sku-production, unknown"
     },
@@ -2317,9 +2434,20 @@
         "unknown"
       ],
       "moduleCount": 2,
-      "fileCount": 2,
+      "fileCount": 3,
       "risk": "LOW",
       "recommendation": "Changes will affect sku-production, unknown"
+    },
+    {
+      "table": "stock_movements",
+      "sharedBy": [
+        "stock-ledger",
+        "unknown"
+      ],
+      "moduleCount": 2,
+      "fileCount": 2,
+      "risk": "LOW",
+      "recommendation": "Changes will affect stock-ledger, unknown"
     }
   ],
   "migrationOpportunities": [],

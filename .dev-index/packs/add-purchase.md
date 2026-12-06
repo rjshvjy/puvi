@@ -1,5 +1,5 @@
 # Feature Pack: ADD-PURCHASE
-Generated: 2026-12-05T23:41:58.576Z
+Generated: 2026-12-06T00:02:37.100Z
 Routes: 1 | Tables: 9 | Files: 1
 
 ## Table of Contents
@@ -20,9 +20,9 @@ POST   /api/add_purchase
 | Table | Shared With | Risk | Impact |
 |-------|-------------|------|--------|
 | categories_master | blending, masters-crud, material-writeoff | 🔴 HIGH | Changes affect 5 other modules |
-| inventory | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 8 other modules |
+| inventory | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 9 other modules |
 | material_tags | purchase | 🟡 MEDIUM | Changes affect 1 other modules |
-| materials | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 10 other modules |
+| materials | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 11 other modules |
 | purchase_items | batch-production, purchase, unknown | 🔴 HIGH | Changes affect 3 other modules |
 | purchases | batch-production, blending, opening-balance | 🔴 HIGH | Changes affect 6 other modules |
 | subcategories_master | blending, masters-crud, purchase | 🔴 HIGH | Changes affect 4 other modules |
@@ -34,10 +34,10 @@ POST   /api/add_purchase
 ## Data Flow & Integration
 ### 🔗 Cascading Dependencies
 - **materials** (HIGH RISK)
-  - Shared with: batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, system-config, writeoff-analytics, unknown
+  - Shared with: batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, stock-ledger, system-config, writeoff-analytics, unknown
   - Impact: Changes will cascade to these modules
 - **inventory** (HIGH RISK)
-  - Shared with: batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, unknown
+  - Shared with: batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, stock-ledger, unknown
   - Impact: Changes will cascade to these modules
 - **suppliers** (HIGH RISK)
   - Shared with: opening-balance, purchase, sku-production, system-config, unknown

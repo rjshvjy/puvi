@@ -1,5 +1,5 @@
 # Feature Pack: HEALTH
-Generated: 2026-12-05T23:41:58.577Z
+Generated: 2026-12-06T00:02:37.102Z
 Routes: 1 | Tables: 10 | Files: 1
 
 ## Table of Contents
@@ -19,10 +19,10 @@ GET    /api/health
 ## Database Dependencies
 | Table | Shared With | Risk | Impact |
 |-------|-------------|------|--------|
-| batch | batch-production, blending, cost-management | 🔴 HIGH | Changes affect 10 other modules |
+| batch | batch-production, blending, cost-management | 🔴 HIGH | Changes affect 11 other modules |
 | customers | customers, locations, sku-outbound | 🔴 HIGH | Changes affect 4 other modules |
 | locations_master | locations, sku-outbound, sku-production | 🔴 HIGH | Changes affect 4 other modules |
-| materials | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 10 other modules |
+| materials | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 11 other modules |
 | purchases | batch-production, blending, opening-balance | 🔴 HIGH | Changes affect 6 other modules |
 | sku_master | batch-production, masters-crud, material-writeoff | 🔴 HIGH | Changes affect 9 other modules |
 | sku_outbound | customers, locations, sku-outbound | 🔴 HIGH | Changes affect 4 other modules |
@@ -35,7 +35,7 @@ GET    /api/health
 ## Data Flow & Integration
 ### 🔗 Cascading Dependencies
 - **materials** (HIGH RISK)
-  - Shared with: batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, system-config, writeoff-analytics, unknown
+  - Shared with: batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, stock-ledger, system-config, writeoff-analytics, unknown
   - Impact: Changes will cascade to these modules
 - **suppliers** (HIGH RISK)
   - Shared with: opening-balance, purchase, sku-production, system-config, unknown

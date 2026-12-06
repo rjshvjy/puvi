@@ -1,12 +1,12 @@
 # PUVI System - Dependency Analysis Report
 
-**Generated:** 2026-12-05T23:41:58.518Z
+**Generated:** 2026-12-06T00:02:37.027Z
 **Version:** 1.0
 
 ## Executive Summary
 
-- **Total Tables:** 75
-- **Shared Tables:** 39 (cross-module dependencies)
+- **Total Tables:** 80
+- **Shared Tables:** 40 (cross-module dependencies)
 - **Hardcoded Categories:** 0
 - **Migration Opportunities:** 0
 
@@ -24,15 +24,15 @@ Tables used by multiple modules (changes have cascading effects):
 
 ### materials
 - **Risk Level:** HIGH
-- **Shared By:** batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, system-config, writeoff-analytics, unknown
-- **File Count:** 12
-- **Recommendation:** ⚠️ CRITICAL: Changes require coordination across 10 modules
+- **Shared By:** batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, stock-ledger, system-config, writeoff-analytics, unknown
+- **File Count:** 13
+- **Recommendation:** ⚠️ CRITICAL: Changes require coordination across 11 modules
 
 ### batch
 - **Risk Level:** HIGH
-- **Shared By:** batch-production, blending, cost-management, masters-crud, material-sales, material-writeoff, opening-balance, sku-production, writeoff-analytics, unknown
-- **File Count:** 12
-- **Recommendation:** ⚠️ CRITICAL: Changes require coordination across 10 modules
+- **Shared By:** batch-production, blending, cost-management, masters-crud, material-sales, material-writeoff, opening-balance, sku-production, stock-ledger, writeoff-analytics, unknown
+- **File Count:** 14
+- **Recommendation:** ⚠️ CRITICAL: Changes require coordination across 11 modules
 
 ### sku_master
 - **Risk Level:** HIGH
@@ -42,9 +42,9 @@ Tables used by multiple modules (changes have cascading effects):
 
 ### inventory
 - **Risk Level:** HIGH
-- **Shared By:** batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, unknown
-- **File Count:** 9
-- **Recommendation:** ⚠️ CRITICAL: Changes require coordination across 8 modules
+- **Shared By:** batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, stock-ledger, unknown
+- **File Count:** 11
+- **Recommendation:** ⚠️ CRITICAL: Changes require coordination across 9 modules
 
 ### cost_elements_master
 - **Risk Level:** HIGH
@@ -66,9 +66,9 @@ Tables used by multiple modules (changes have cascading effects):
 
 ### blend_batches
 - **Risk Level:** HIGH
-- **Shared By:** blending, masters-crud, sku-production, unknown
-- **File Count:** 4
-- **Recommendation:** ⚠️ CRITICAL: Changes require coordination across 4 modules
+- **Shared By:** blending, masters-crud, sku-production, stock-ledger, unknown
+- **File Count:** 6
+- **Recommendation:** ⚠️ CRITICAL: Changes require coordination across 5 modules
 
 ### customers
 - **Risk Level:** HIGH
@@ -97,7 +97,7 @@ Tables used by multiple modules (changes have cascading effects):
 ### sku_production
 - **Risk Level:** HIGH
 - **Shared By:** material-writeoff, sku-management, sku-outbound, sku-production, unknown
-- **File Count:** 6
+- **File Count:** 7
 - **Recommendation:** ⚠️ CRITICAL: Changes require coordination across 5 modules
 
 ### suppliers
@@ -127,7 +127,7 @@ Tables used by multiple modules (changes have cascading effects):
 ### blend_batch_components
 - **Risk Level:** MEDIUM
 - **Shared By:** blending, sku-production, unknown
-- **File Count:** 3
+- **File Count:** 4
 - **Recommendation:** Changes will affect blending, sku-production, unknown
 
 ### sku_expiry_tracking
@@ -166,13 +166,13 @@ Hardcoded values that should be moved to database:
 
 ## Appendix: Detailed Table Usage
 
-- **materials**: Used by batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, system-config, writeoff-analytics, unknown (12 files)
-- **batch**: Used by batch-production, blending, cost-management, masters-crud, material-sales, material-writeoff, opening-balance, sku-production, writeoff-analytics, unknown (12 files)
+- **materials**: Used by batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, stock-ledger, system-config, writeoff-analytics, unknown (13 files)
+- **batch**: Used by batch-production, blending, cost-management, masters-crud, material-sales, material-writeoff, opening-balance, sku-production, stock-ledger, writeoff-analytics, unknown (14 files)
 - **sku_master**: Used by batch-production, masters-crud, material-writeoff, package-sizes, sku-management, sku-outbound, sku-production, system-config, unknown (9 files)
-- **inventory**: Used by batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, unknown (9 files)
+- **inventory**: Used by batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, stock-ledger, unknown (11 files)
 - **purchases**: Used by batch-production, blending, opening-balance, purchase, sku-production, unknown (7 files)
 - **cost_elements_master**: Used by batch-production, cost-management, masters-crud, package-sizes, sku-production, system-config (6 files)
 - **categories_master**: Used by blending, masters-crud, material-writeoff, purchase, sku-outbound (5 files)
+- **blend_batches**: Used by blending, masters-crud, sku-production, stock-ledger, unknown (6 files)
 - **sku_inventory**: Used by locations, material-writeoff, sku-outbound, sku-production, unknown (5 files)
-- **sku_production**: Used by material-writeoff, sku-management, sku-outbound, sku-production, unknown (6 files)
-- **suppliers**: Used by opening-balance, purchase, sku-production, system-config, unknown (7 files)
+- **sku_production**: Used by material-writeoff, sku-management, sku-outbound, sku-production, unknown (7 files)

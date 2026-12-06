@@ -1,5 +1,5 @@
 # Feature Pack: MATERIAL-SALES-INVENTORY
-Generated: 2026-12-05T23:41:58.573Z
+Generated: 2026-12-06T00:02:37.095Z
 Routes: 1 | Tables: 5 | Files: 1
 
 ## Table of Contents
@@ -19,7 +19,7 @@ GET    /api/material_sales_inventory
 ## Database Dependencies
 | Table | Shared With | Risk | Impact |
 |-------|-------------|------|--------|
-| batch | batch-production, blending, cost-management | 🔴 HIGH | Changes affect 10 other modules |
+| batch | batch-production, blending, cost-management | 🔴 HIGH | Changes affect 11 other modules |
 | batches | material-sales | 🟡 MEDIUM | Changes affect 1 other modules |
 | oil_cake_inventory | batch-production, material-sales, material-writeoff | 🔴 HIGH | Changes affect 3 other modules |
 | oil_cake_sale_allocations | material-sales | 🟡 MEDIUM | Changes affect 1 other modules |

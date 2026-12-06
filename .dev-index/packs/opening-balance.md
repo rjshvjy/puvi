@@ -1,5 +1,5 @@
 # Feature Pack: OPENING-BALANCE
-Generated: 2026-12-05T23:41:58.576Z
+Generated: 2026-12-06T00:02:37.099Z
 Routes: 8 | Tables: 11 | Files: 1
 
 ## Table of Contents
@@ -33,11 +33,11 @@ POST   /api/opening_balance/import
 ## Database Dependencies
 | Table | Shared With | Risk | Impact |
 |-------|-------------|------|--------|
-| batch | batch-production, blending, cost-management | 🔴 HIGH | Changes affect 9 other modules |
-| inventory | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 7 other modules |
+| batch | batch-production, blending, cost-management | 🔴 HIGH | Changes affect 10 other modules |
+| inventory | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 8 other modules |
 | masters_audit_log | masters-common, sku-management | 🟡 MEDIUM | Changes affect 2 other modules |
 | material_writeoffs | material-writeoff, writeoff-analytics | 🟡 MEDIUM | Changes affect 2 other modules |
-| materials | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 9 other modules |
+| materials | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 10 other modules |
 | opening_balances | None | 🟢 LOW | Isolated to this module |
 | purchases | batch-production, blending, purchase | 🔴 HIGH | Changes affect 5 other modules |
 | serial_number_tracking | unknown | 🟡 MEDIUM | Changes affect 1 other modules |
@@ -50,10 +50,10 @@ POST   /api/opening_balance/import
 ## Data Flow & Integration
 ### 🔗 Cascading Dependencies
 - **materials** (HIGH RISK)
-  - Shared with: batch-production, blending, masters-crud, material-writeoff, purchase, sku-production, system-config, writeoff-analytics, unknown
+  - Shared with: batch-production, blending, masters-crud, material-writeoff, purchase, sku-production, stock-ledger, system-config, writeoff-analytics, unknown
   - Impact: Changes will cascade to these modules
 - **inventory** (HIGH RISK)
-  - Shared with: batch-production, blending, masters-crud, material-writeoff, purchase, sku-production, unknown
+  - Shared with: batch-production, blending, masters-crud, material-writeoff, purchase, sku-production, stock-ledger, unknown
   - Impact: Changes will cascade to these modules
 - **suppliers** (HIGH RISK)
   - Shared with: purchase, sku-production, system-config, unknown
