@@ -1,5 +1,5 @@
 # Feature Pack: WRITEOFF-DASHBOARD
-Generated: 2026-12-06T00:54:11.755Z
+Generated: 2026-12-06T01:18:48.652Z
 Routes: 2 | Tables: 15 | Files: 2
 
 ## Table of Contents

@@ -1,9 +1,9 @@
 {
   "version": "2.0",
-  "generatedAt": "2026-12-06T00:54:10.951Z",
-  "filesScanned": 78,
-  "jsFilesScanned": 45,
-  "pyFilesScanned": 33,
+  "generatedAt": "2026-12-06T01:18:47.500Z",
+  "filesScanned": 84,
+  "jsFilesScanned": 49,
+  "pyFilesScanned": 35,
   "routes": [
     {
       "method": "GETCOSTELEMENTSBYSTAGE",
@@ -62,7 +62,7 @@
       "method": "GET",
       "path": "/api/batch_history",
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 789,
+      "line": 790,
       "blueprint": "batch_bp",
       "function": "get_batch_history",
       "source": "backend"
@@ -71,7 +71,7 @@
       "method": "GET",
       "path": "/api/batch/<int:batch_id>",
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 949,
+      "line": 950,
       "blueprint": "batch_bp",
       "function": "get_batch_details",
       "source": "backend"
@@ -710,7 +710,7 @@
       "method": "GET",
       "path": "/api/material_sales_history",
       "file": "puvi-backend/puvi-backend-main/modules/material_sales.py",
-      "line": 437,
+      "line": 438,
       "blueprint": "material_sales_bp",
       "function": "get_material_sales_history",
       "source": "backend"
@@ -719,7 +719,7 @@
       "method": "GET",
       "path": "/api/cost_reconciliation_report",
       "file": "puvi-backend/puvi-backend-main/modules/material_sales.py",
-      "line": 579,
+      "line": 580,
       "blueprint": "material_sales_bp",
       "function": "get_cost_reconciliation_report",
       "source": "backend"
@@ -1034,7 +1034,7 @@
       "method": "POST",
       "path": "/api/add_purchase",
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 395,
+      "line": 396,
       "blueprint": "purchase_bp",
       "function": "add_purchase",
       "source": "backend"
@@ -1043,7 +1043,7 @@
       "method": "GET",
       "path": "/api/purchase_history",
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 437,
+      "line": 438,
       "blueprint": "purchase_bp",
       "function": "get_purchase_history",
       "source": "backend"
@@ -1052,7 +1052,7 @@
       "method": "GET",
       "path": "/api/suppliers",
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 587,
+      "line": 588,
       "blueprint": "purchase_bp",
       "function": "get_suppliers",
       "source": "backend"
@@ -1061,7 +1061,7 @@
       "method": "GET",
       "path": "/api/tags",
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 636,
+      "line": 637,
       "blueprint": "purchase_bp",
       "function": "get_tags",
       "source": "backend"
@@ -1070,7 +1070,7 @@
       "method": "GET",
       "path": "/api/purchases/<int:purchase_id>/entry",
       "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
-      "line": 43,
+      "line": 45,
       "blueprint": "purchase_corrections_bp",
       "function": "purchase_entry",
       "source": "backend"
@@ -1079,7 +1079,7 @@
       "method": "POST",
       "path": "/api/purchases/<int:purchase_id>/correct",
       "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
-      "line": 58,
+      "line": 65,
       "blueprint": "purchase_corrections_bp",
       "function": "purchase_correct",
       "source": "backend"
@@ -1428,6 +1428,51 @@
     },
     {
       "method": "GET",
+      "path": "/api/auth/config",
+      "file": "puvi-backend/puvi-backend-main/modules/users.py",
+      "line": 31,
+      "blueprint": "users_bp",
+      "function": "auth_config",
+      "source": "backend"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "file": "puvi-backend/puvi-backend-main/modules/users.py",
+      "line": 38,
+      "blueprint": "users_bp",
+      "function": "auth_me",
+      "source": "backend"
+    },
+    {
+      "method": "GET",
+      "path": "/api/users",
+      "file": "puvi-backend/puvi-backend-main/modules/users.py",
+      "line": 43,
+      "blueprint": "users_bp",
+      "function": "list_users",
+      "source": "backend"
+    },
+    {
+      "method": "POST",
+      "path": "/api/users",
+      "file": "puvi-backend/puvi-backend-main/modules/users.py",
+      "line": 71,
+      "blueprint": "users_bp",
+      "function": "add_user",
+      "source": "backend"
+    },
+    {
+      "method": "POST",
+      "path": "/api/users/<int:user_id>",
+      "file": "puvi-backend/puvi-backend-main/modules/users.py",
+      "line": 96,
+      "blueprint": "users_bp",
+      "function": "update_user",
+      "source": "backend"
+    },
+    {
+      "method": "GET",
       "path": "/api/writeoff_impact",
       "file": "puvi-backend/puvi-backend-main/modules/writeoff_analytics.py",
       "line": 20,
@@ -1475,7 +1520,7 @@
       "method": "GET",
       "path": "/",
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 136,
+      "line": 146,
       "blueprint": "app",
       "function": "home",
       "source": "backend"
@@ -1484,7 +1529,7 @@
       "method": "GET",
       "path": "/api/health",
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 182,
+      "line": 192,
       "blueprint": "app",
       "function": "health_check",
       "source": "backend"
@@ -1493,7 +1538,7 @@
       "method": "GET",
       "path": "/api/test-cors",
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 213,
+      "line": 223,
       "blueprint": "app",
       "function": "test_cors",
       "source": "backend"
@@ -1502,7 +1547,7 @@
       "method": "GET",
       "path": "/api/sequence_status",
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 224,
+      "line": 234,
       "blueprint": "app",
       "function": "sequence_status",
       "source": "backend"
@@ -1511,7 +1556,7 @@
       "method": "POST",
       "path": "/api/sync_sequences",
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 240,
+      "line": 250,
       "blueprint": "app",
       "function": "manual_sync_sequences",
       "source": "backend"
@@ -1520,7 +1565,7 @@
       "method": "GET",
       "path": "/api/system_info",
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 270,
+      "line": 280,
       "blueprint": "app",
       "function": "system_info",
       "source": "backend"
@@ -1532,9 +1577,11 @@
       "usedIn": [
         "puvi-frontend/puvi-frontend-main/src/App.js",
         "puvi-frontend/puvi-frontend-main/src/index.js",
+        "puvi-frontend/puvi-frontend-main/src/auth/AuthContext.js",
+        "puvi-frontend/puvi-frontend-main/src/auth/AuthGate.js",
+        "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
         "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/BatchProductionReport.js",
         "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
-        "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
         "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/CostCapture.js",
         "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/CostElementsManager.js",
         "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/TimeTracker.js",
@@ -1552,6 +1599,7 @@
         "puvi-frontend/puvi-frontend-main/src/modules/SKUOutbound/OutboundHistory.js",
         "puvi-frontend/puvi-frontend-main/src/modules/SKUOutbound/index.js",
         "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
+        "puvi-frontend/puvi-frontend-main/src/modules/Users/index.js",
         "puvi-frontend/puvi-frontend-main/src/modules/MastersManagement/components/PackageSizeManager.js",
         "puvi-frontend/puvi-frontend-main/src/modules/SKUManagement/components/BOMConfig.js",
         "puvi-frontend/puvi-frontend-main/src/modules/SKUManagement/components/ExpiryAlert.js",
@@ -1560,12 +1608,12 @@
         "puvi-frontend/puvi-frontend-main/src/modules/SKUManagement/components/ProductionHistory.js",
         "puvi-frontend/puvi-frontend-main/src/modules/SKUManagement/components/ProductionSummaryReport.js",
         "puvi-frontend/puvi-frontend-main/src/modules/SKUManagement/components/SKUMaster.js",
+        "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
         "puvi-frontend/puvi-frontend-main/src/components/Masters/MasterForm.jsx",
         "puvi-frontend/puvi-frontend-main/src/components/Masters/MastersList.jsx",
         "puvi-frontend/puvi-frontend-main/src/components/Masters/OilConfigurationDashboard.jsx",
         "puvi-frontend/puvi-frontend-main/src/components/Masters/SubcategoriesList.jsx",
         "puvi-frontend/puvi-frontend-main/src/components/Masters/SubcategoryForm.jsx",
-        "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
         "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
         "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx"
       ]
@@ -1662,6 +1710,24 @@
       ]
     },
     {
+      "from": "./modules/Users",
+      "usedIn": [
+        "puvi-frontend/puvi-frontend-main/src/App.js"
+      ]
+    },
+    {
+      "from": "./auth/AuthContext",
+      "usedIn": [
+        "puvi-frontend/puvi-frontend-main/src/App.js"
+      ]
+    },
+    {
+      "from": "./auth/session",
+      "usedIn": [
+        "puvi-frontend/puvi-frontend-main/src/index.js"
+      ]
+    },
+    {
       "from": "react-dom/client",
       "usedIn": [
         "puvi-frontend/puvi-frontend-main/src/index.js"
@@ -1671,6 +1737,36 @@
       "from": "./App",
       "usedIn": [
         "puvi-frontend/puvi-frontend-main/src/index.js"
+      ]
+    },
+    {
+      "from": "./auth/AuthGate",
+      "usedIn": [
+        "puvi-frontend/puvi-frontend-main/src/index.js"
+      ]
+    },
+    {
+      "from": "./AuthContext",
+      "usedIn": [
+        "puvi-frontend/puvi-frontend-main/src/auth/AuthGate.js"
+      ]
+    },
+    {
+      "from": "./session",
+      "usedIn": [
+        "puvi-frontend/puvi-frontend-main/src/auth/AuthGate.js"
+      ]
+    },
+    {
+      "from": "./AuthGate.css",
+      "usedIn": [
+        "puvi-frontend/puvi-frontend-main/src/auth/AuthGate.js"
+      ]
+    },
+    {
+      "from": "@supabase/supabase-js",
+      "usedIn": [
+        "puvi-frontend/puvi-frontend-main/src/auth/session.js"
       ]
     },
     {
@@ -1835,6 +1931,13 @@
       ]
     },
     {
+      "from": "../../auth/AuthContext",
+      "usedIn": [
+        "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+        "puvi-frontend/puvi-frontend-main/src/modules/Users/index.js"
+      ]
+    },
+    {
       "from": "./PurchaseEntry",
       "usedIn": [
         "puvi-frontend/puvi-frontend-main/src/modules/Purchase/index.js"
@@ -1931,6 +2034,18 @@
       ]
     },
     {
+      "from": "../../auth/session",
+      "usedIn": [
+        "puvi-frontend/puvi-frontend-main/src/modules/Users/index.js"
+      ]
+    },
+    {
+      "from": "./Users.css",
+      "usedIn": [
+        "puvi-frontend/puvi-frontend-main/src/modules/Users/index.js"
+      ]
+    },
+    {
       "from": "../../../services/api",
       "usedIn": [
         "puvi-frontend/puvi-frontend-main/src/modules/MastersManagement/components/PackageSizeManager.js",
@@ -1967,6 +2082,12 @@
       ]
     },
     {
+      "from": "./CostElementRow.css",
+      "usedIn": [
+        "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js"
+      ]
+    },
+    {
       "from": "./MasterForm.css",
       "usedIn": [
         "puvi-frontend/puvi-frontend-main/src/components/Masters/MasterForm.jsx"
@@ -1976,12 +2097,6 @@
       "from": "../../modules/MastersManagement/MastersManagement.css",
       "usedIn": [
         "puvi-frontend/puvi-frontend-main/src/components/Masters/OilConfigurationDashboard.jsx"
-      ]
-    },
-    {
-      "from": "./CostElementRow.css",
-      "usedIn": [
-        "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js"
       ]
     },
     {
@@ -2001,62 +2116,107 @@
     {
       "name": "apiCall",
       "file": "puvi-frontend/puvi-frontend-main/src/index.js",
-      "line": 52
+      "line": 56
     },
     {
       "name": "api",
       "file": "puvi-frontend/puvi-frontend-main/src/index.js",
-      "line": 96
+      "line": 100
     },
     {
       "name": "mastersAPI",
       "file": "puvi-frontend/puvi-frontend-main/src/index.js",
-      "line": 141
+      "line": 145
     },
     {
       "name": "purchaseAPI",
       "file": "puvi-frontend/puvi-frontend-main/src/index.js",
-      "line": 189
+      "line": 193
     },
     {
       "name": "batchAPI",
       "file": "puvi-frontend/puvi-frontend-main/src/index.js",
-      "line": 213
+      "line": 217
     },
     {
       "name": "skuAPI",
       "file": "puvi-frontend/puvi-frontend-main/src/index.js",
-      "line": 234
+      "line": 238
     },
     {
       "name": "writeoffAPI",
       "file": "puvi-frontend/puvi-frontend-main/src/index.js",
-      "line": 261
+      "line": 265
     },
     {
       "name": "blendingAPI",
       "file": "puvi-frontend/puvi-frontend-main/src/index.js",
-      "line": 276
+      "line": 280
     },
     {
       "name": "openingBalanceAPI",
       "file": "puvi-frontend/puvi-frontend-main/src/index.js",
-      "line": 291
+      "line": 295
     },
     {
       "name": "salesAPI",
       "file": "puvi-frontend/puvi-frontend-main/src/index.js",
-      "line": 318
+      "line": 322
     },
     {
       "name": "costAPI",
       "file": "puvi-frontend/puvi-frontend-main/src/index.js",
-      "line": 333
+      "line": 337
     },
     {
       "name": "API_URL",
       "file": "puvi-frontend/puvi-frontend-main/src/index.js",
-      "line": 351
+      "line": 355
+    },
+    {
+      "name": "AuthContext",
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/AuthContext.js",
+      "line": 5
+    },
+    {
+      "name": "useAuth",
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/AuthContext.js",
+      "line": 6
+    },
+    {
+      "name": "ROLE_LABELS",
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/AuthContext.js",
+      "line": 8
+    },
+    {
+      "name": "API_BASE",
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/session.js",
+      "line": 9
+    },
+    {
+      "name": "getSupabase",
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/session.js",
+      "line": 14
+    },
+    {
+      "name": "initSupabase",
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/session.js",
+      "line": 16
+    },
+    {
+      "name": "getToken",
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/session.js",
+      "line": 25
+    },
+    {
+      "name": "loadAuthConfig",
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/session.js",
+      "line": 50
+    },
+    {
+      "name": "fetchMe",
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/session.js",
+      "line": 56
     },
     {
       "name": "dateService",
@@ -2228,14 +2388,26 @@
     {
       "name": "DashboardContent",
       "file": "puvi-frontend/puvi-frontend-main/src/App.js",
-      "line": 319,
+      "line": 336,
       "type": "const"
     },
     {
       "name": "App",
       "file": "puvi-frontend/puvi-frontend-main/src/App.js",
-      "line": 518,
+      "line": 535,
       "type": "default-export"
+    },
+    {
+      "name": "AuthGate",
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/AuthGate.js",
+      "line": 21,
+      "type": "default-export"
+    },
+    {
+      "name": "Blending",
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 9,
+      "type": "const"
     },
     {
       "name": "BatchProductionReport",
@@ -2253,12 +2425,6 @@
       "name": "StepIndicator",
       "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
       "line": 772,
-      "type": "const"
-    },
-    {
-      "name": "Blending",
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 9,
       "type": "const"
     },
     {
@@ -2330,7 +2496,7 @@
     {
       "name": "PurchaseEntry",
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 64,
+      "line": 65,
       "type": "const"
     },
     {
@@ -2400,6 +2566,12 @@
       "type": "const"
     },
     {
+      "name": "Users",
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Users/index.js",
+      "line": 26,
+      "type": "default-export"
+    },
+    {
       "name": "PackageSizeManager",
       "file": "puvi-frontend/puvi-frontend-main/src/modules/MastersManagement/components/PackageSizeManager.js",
       "line": 10,
@@ -2445,6 +2617,12 @@
       "name": "SKUMaster",
       "file": "puvi-frontend/puvi-frontend-main/src/modules/SKUManagement/components/SKUMaster.js",
       "line": 9,
+      "type": "const"
+    },
+    {
+      "name": "CostElementRow",
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 30,
       "type": "const"
     },
     {
@@ -2535,12 +2713,6 @@
       "name": "SubcategoryForm",
       "file": "puvi-frontend/puvi-frontend-main/src/components/Masters/SubcategoryForm.jsx",
       "line": 42,
-      "type": "const"
-    },
-    {
-      "name": "CostElementRow",
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 30,
       "type": "const"
     },
     {
@@ -2934,7 +3106,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 582,
+      "line": 583,
       "type": "SELECT",
       "tables": [
         "purchases",
@@ -2953,7 +3125,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 610,
+      "line": 611,
       "type": "SELECT",
       "tables": [
         "purchases",
@@ -2973,7 +3145,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 615,
+      "line": 616,
       "type": "SELECT",
       "tables": [
         "purchases",
@@ -2993,7 +3165,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 624,
+      "line": 625,
       "type": "UPDATE",
       "tables": [
         "purchases",
@@ -3013,7 +3185,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 644,
+      "line": 645,
       "type": "INSERT",
       "tables": [
         "purchases",
@@ -3033,7 +3205,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 671,
+      "line": 672,
       "type": "UPDATE",
       "tables": [
         "purchases",
@@ -3053,7 +3225,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 694,
+      "line": 695,
       "type": "SELECT",
       "tables": [
         "purchases",
@@ -3074,7 +3246,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 718,
+      "line": 719,
       "type": "UPDATE",
       "tables": [
         "purchases",
@@ -3095,28 +3267,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 727,
-      "type": "INSERT",
-      "tables": [
-        "purchases",
-        "purchase_items",
-        "oil_cake_rate_master",
-        "materials",
-        "batch",
-        "oil_cake_sales",
-        "oil_cake_inventory",
-        "existing",
-        "SKU",
-        "sku_master",
-        "cost_elements_master",
-        "batch_extended_costs",
-        "inventory"
-      ],
-      "preview": "cur.execute(\"\"\""
-    },
-    {
-      "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 748,
+      "line": 728,
       "type": "INSERT",
       "tables": [
         "purchases",
@@ -3137,7 +3288,28 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 847,
+      "line": 749,
+      "type": "INSERT",
+      "tables": [
+        "purchases",
+        "purchase_items",
+        "oil_cake_rate_master",
+        "materials",
+        "batch",
+        "oil_cake_sales",
+        "oil_cake_inventory",
+        "existing",
+        "SKU",
+        "sku_master",
+        "cost_elements_master",
+        "batch_extended_costs",
+        "inventory"
+      ],
+      "preview": "cur.execute(\"\"\""
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
+      "line": 848,
       "type": "OTHER",
       "tables": [
         "purchases",
@@ -3158,7 +3330,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 899,
+      "line": 900,
       "type": "OTHER",
       "tables": [
         "purchases",
@@ -3179,7 +3351,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 903,
+      "line": 904,
       "type": "SELECT",
       "tables": [
         "purchases",
@@ -3200,7 +3372,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 957,
+      "line": 958,
       "type": "SELECT",
       "tables": [
         "purchases",
@@ -3221,7 +3393,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 979,
+      "line": 980,
       "type": "SELECT",
       "tables": [
         "purchases",
@@ -5655,7 +5827,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/material_sales.py",
-      "line": 323,
+      "line": 324,
       "type": "INSERT",
       "tables": [
         "batches",
@@ -5668,7 +5840,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/material_sales.py",
-      "line": 341,
+      "line": 342,
       "type": "UPDATE",
       "tables": [
         "batches",
@@ -5681,7 +5853,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/material_sales.py",
-      "line": 348,
+      "line": 349,
       "type": "UPDATE",
       "tables": [
         "batches",
@@ -5694,7 +5866,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/material_sales.py",
-      "line": 356,
+      "line": 357,
       "type": "UPDATE",
       "tables": [
         "batches",
@@ -5707,7 +5879,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/material_sales.py",
-      "line": 366,
+      "line": 367,
       "type": "SELECT",
       "tables": [
         "batches",
@@ -5720,7 +5892,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/material_sales.py",
-      "line": 398,
+      "line": 399,
       "type": "UPDATE",
       "tables": [
         "batches",
@@ -5733,7 +5905,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/material_sales.py",
-      "line": 494,
+      "line": 495,
       "type": "OTHER",
       "tables": [
         "batches",
@@ -5746,7 +5918,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/material_sales.py",
-      "line": 516,
+      "line": 517,
       "type": "SELECT",
       "tables": [
         "batches",
@@ -5759,7 +5931,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/material_sales.py",
-      "line": 545,
+      "line": 546,
       "type": "SELECT",
       "tables": [
         "batches",
@@ -5772,7 +5944,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/material_sales.py",
-      "line": 587,
+      "line": 588,
       "type": "SELECT",
       "tables": [
         "batches",
@@ -7899,7 +8071,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 341,
+      "line": 342,
       "type": "SELECT",
       "tables": [
         "materials",
@@ -7914,7 +8086,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 364,
+      "line": 365,
       "type": "INSERT",
       "tables": [
         "materials",
@@ -7930,7 +8102,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 377,
+      "line": 378,
       "type": "SELECT",
       "tables": [
         "materials",
@@ -7947,7 +8119,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 388,
+      "line": 389,
       "type": "UPDATE",
       "tables": [
         "materials",
@@ -7964,7 +8136,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 480,
+      "line": 481,
       "type": "OTHER",
       "tables": [
         "materials",
@@ -7981,7 +8153,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 501,
+      "line": 502,
       "type": "SELECT",
       "tables": [
         "materials",
@@ -7998,7 +8170,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 555,
+      "line": 556,
       "type": "SELECT",
       "tables": [
         "materials",
@@ -8015,7 +8187,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 594,
+      "line": 595,
       "type": "SELECT",
       "tables": [
         "materials",
@@ -8032,7 +8204,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 643,
+      "line": 644,
       "type": "SELECT",
       "tables": [
         "materials",
@@ -9976,6 +10148,60 @@
       "preview": "cur.execute(\"\"\""
     },
     {
+      "file": "puvi-backend/puvi-backend-main/modules/users.py",
+      "line": 48,
+      "type": "SELECT",
+      "tables": [
+        "app_users"
+      ],
+      "preview": "cur.execute(f\"SELECT {USER_COLS} FROM app_users ORDER BY is_active DESC, lower(email)\")"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/users.py",
+      "line": 66,
+      "type": "SELECT",
+      "tables": [
+        "app_users"
+      ],
+      "preview": "cur.execute(\"SELECT count(*) FROM app_users WHERE role = 'admin' AND is_active AND user_id <> %s\","
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/users.py",
+      "line": 79,
+      "type": "SELECT",
+      "tables": [
+        "app_users"
+      ],
+      "preview": "cur.execute(\"SELECT 1 FROM app_users WHERE lower(email) = %s\", (data['email'],))"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/users.py",
+      "line": 82,
+      "type": "INSERT",
+      "tables": [
+        "app_users"
+      ],
+      "preview": "cur.execute(f\"\"\"INSERT INTO app_users (email, full_name, role, created_by)"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/users.py",
+      "line": 104,
+      "type": "SELECT",
+      "tables": [
+        "app_users"
+      ],
+      "preview": "cur.execute(f\"SELECT {USER_COLS} FROM app_users WHERE user_id = %s\", (user_id,))"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/users.py",
+      "line": 117,
+      "type": "UPDATE",
+      "tables": [
+        "app_users"
+      ],
+      "preview": "cur.execute(f\"\"\"UPDATE app_users SET full_name = %s, role = %s, is_active = %s,"
+    },
+    {
       "file": "puvi-backend/puvi-backend-main/modules/writeoff_analytics.py",
       "line": 28,
       "type": "SELECT",
@@ -10186,6 +10412,25 @@
       "preview": "cur.execute(\"\"\""
     },
     {
+      "file": "puvi-backend/puvi-backend-main/utils/auth.py",
+      "line": 75,
+      "type": "SELECT",
+      "tables": [
+        "app_users"
+      ],
+      "preview": "cur.execute(\"\"\"SELECT user_id, email, full_name, role, is_active"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/auth.py",
+      "line": 128,
+      "type": "UPDATE",
+      "tables": [
+        "app_users",
+        "PUVI"
+      ],
+      "preview": "cur.execute(\"UPDATE app_users SET last_seen_at = now() WHERE user_id = %s\", (user['user_id'],))"
+    },
+    {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
       "line": 62,
       "type": "SELECT",
@@ -10304,7 +10549,7 @@
         "public",
         "system_configuration"
       ],
-      "preview": "cur.execute(f'''SELECT c.record_status, p.\"{DATE_COLUMNS[parent]}\", p.created_at"
+      "preview": "cur.execute(f'''SELECT c.record_status, p.\"{DATE_COLUMNS[parent]}\", p.created_at, p.created_by"
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
@@ -10315,11 +10560,11 @@
         "public",
         "system_configuration"
       ],
-      "preview": "cur.execute(f'''SELECT record_status, \"{DATE_COLUMNS[table]}\", created_at"
+      "preview": "cur.execute(f'''SELECT record_status, \"{DATE_COLUMNS[table]}\", created_at, created_by"
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 284,
+      "line": 292,
       "type": "SELECT",
       "tables": [
         "pg_attribute",
@@ -10331,7 +10576,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 309,
+      "line": 331,
       "type": "SELECT",
       "tables": [
         "pg_attribute",
@@ -10343,7 +10588,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 317,
+      "line": 339,
       "type": "SELECT",
       "tables": [
         "pg_attribute",
@@ -10356,7 +10601,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 330,
+      "line": 352,
       "type": "INSERT",
       "tables": [
         "pg_attribute",
@@ -10903,7 +11148,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
-      "line": 330,
+      "line": 331,
       "type": "UPDATE",
       "tables": [
         "purchases",
@@ -10922,7 +11167,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
-      "line": 358,
+      "line": 359,
       "type": "SELECT",
       "tables": [
         "purchases",
@@ -10942,7 +11187,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
-      "line": 364,
+      "line": 365,
       "type": "SELECT",
       "tables": [
         "purchases",
@@ -10963,7 +11208,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
-      "line": 367,
+      "line": 368,
       "type": "SELECT",
       "tables": [
         "purchases",
@@ -11266,14 +11511,14 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 190,
+      "line": 200,
       "type": "SELECT",
       "tables": [],
       "preview": "cur.execute(\"SELECT 1\")"
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 278,
+      "line": 288,
       "type": "SELECT",
       "tables": [
         "system_configuration"
@@ -11282,7 +11527,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 287,
+      "line": 297,
       "type": "SELECT",
       "tables": [
         "system_configuration",
@@ -11934,6 +12179,13 @@
       ]
     },
     {
+      "name": "app_users",
+      "files": [
+        "puvi-backend/puvi-backend-main/modules/users.py",
+        "puvi-backend/puvi-backend-main/utils/auth.py"
+      ]
+    },
+    {
       "name": "calculate_writeoff_impact",
       "files": [
         "puvi-backend/puvi-backend-main/modules/writeoff_analytics.py"
@@ -11943,6 +12195,12 @@
       "name": "v_writeoff_trends",
       "files": [
         "puvi-backend/puvi-backend-main/modules/writeoff_analytics.py"
+      ]
+    },
+    {
+      "name": "PUVI",
+      "files": [
+        "puvi-backend/puvi-backend-main/utils/auth.py"
       ]
     },
     {
@@ -12038,7 +12296,7 @@
   "functionSignatures": [
     {
       "file": "puvi-frontend/puvi-frontend-main/src/App.js",
-      "line": 24,
+      "line": 26,
       "name": "App",
       "params": "",
       "type": "function",
@@ -12046,7 +12304,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/App.js",
-      "line": 93,
+      "line": 97,
       "name": "checkAPIConnection",
       "params": "",
       "type": "arrow",
@@ -12054,7 +12312,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/App.js",
-      "line": 108,
+      "line": 112,
       "name": "fetchSystemStats",
       "params": "",
       "type": "arrow",
@@ -12062,7 +12320,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/App.js",
-      "line": 112,
+      "line": 116,
       "name": "fetchWithFallback",
       "params": "url",
       "type": "arrow",
@@ -12070,7 +12328,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/App.js",
-      "line": 145,
+      "line": 149,
       "name": "toggleSidebar",
       "params": "",
       "type": "arrow",
@@ -12078,7 +12336,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/App.js",
-      "line": 150,
+      "line": 154,
       "name": "toggleMobileMenu",
       "params": "",
       "type": "arrow",
@@ -12086,7 +12344,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/App.js",
-      "line": 155,
+      "line": 159,
       "name": "getModuleTitle",
       "params": "",
       "type": "arrow",
@@ -12094,7 +12352,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/App.js",
-      "line": 177,
+      "line": 182,
       "name": "getModuleSubtitle",
       "params": "",
       "type": "arrow",
@@ -12102,7 +12360,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/App.js",
-      "line": 199,
+      "line": 205,
       "name": "renderModuleContent",
       "params": "",
       "type": "arrow",
@@ -12110,7 +12368,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/App.js",
-      "line": 319,
+      "line": 336,
       "name": "DashboardContent",
       "params": "{ stats, onNavigate, onRefresh }",
       "type": "arrow",
@@ -12118,7 +12376,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/index.js",
-      "line": 25,
+      "line": 29,
       "name": "handleResponse",
       "params": "response",
       "type": "arrow",
@@ -12126,9 +12384,105 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/index.js",
-      "line": 52,
+      "line": 56,
       "name": "apiCall",
       "params": "endpoint, options = {}",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/AuthContext.js",
+      "line": 6,
+      "name": "useAuth",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/AuthGate.js",
+      "line": 10,
+      "name": "GoogleMark",
+      "params": "",
+      "type": "function",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/AuthGate.js",
+      "line": 21,
+      "name": "AuthGate",
+      "params": "{ children }",
+      "type": "function",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/AuthGate.js",
+      "line": 56,
+      "name": "onExpired",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/AuthGate.js",
+      "line": 70,
+      "name": "signIn",
+      "params": "",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/AuthGate.js",
+      "line": 79,
+      "name": "signOut",
+      "params": "",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/session.js",
+      "line": 14,
+      "name": "getSupabase",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/session.js",
+      "line": 16,
+      "name": "initSupabase",
+      "params": "url, anonKey",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/session.js",
+      "line": 25,
+      "name": "getToken",
+      "params": "",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/session.js",
+      "line": 31,
+      "name": "isBackend",
+      "params": "input",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/session.js",
+      "line": 50,
+      "name": "loadAuthConfig",
+      "params": "",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/session.js",
+      "line": 56,
+      "name": "fetchMe",
+      "params": "",
       "type": "arrow",
       "isAsync": true
     },
@@ -12267,6 +12621,118 @@
       "params": "dateInput",
       "type": "function",
       "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 9,
+      "name": "Blending",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 49,
+      "name": "fetchOilTypes",
+      "params": "",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 64,
+      "name": "fetchAvailableResultTypes",
+      "params": "",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 77,
+      "name": "checkResultOilTypeNeeded",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 100,
+      "name": "fetchBatchesForOilType",
+      "params": "oilType, componentId",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 115,
+      "name": "fetchBlendHistory",
+      "params": "",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 127,
+      "name": "handleOilTypeChange",
+      "params": "componentId, oilType",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 147,
+      "name": "handleBatchChange",
+      "params": "componentId, batchId",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 171,
+      "name": "handlePercentageChange",
+      "params": "componentId, percentage",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 181,
+      "name": "addComponent",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 197,
+      "name": "removeComponent",
+      "params": "componentId",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 204,
+      "name": "calculateTotals",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 231,
+      "name": "isDifferentOilsMix",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 237,
+      "name": "handleSubmit",
+      "params": "",
+      "type": "arrow",
+      "isAsync": true
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/BatchProductionReport.js",
@@ -12459,118 +12925,6 @@
       "params": "",
       "type": "arrow",
       "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 9,
-      "name": "Blending",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 49,
-      "name": "fetchOilTypes",
-      "params": "",
-      "type": "arrow",
-      "isAsync": true
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 64,
-      "name": "fetchAvailableResultTypes",
-      "params": "",
-      "type": "arrow",
-      "isAsync": true
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 77,
-      "name": "checkResultOilTypeNeeded",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 100,
-      "name": "fetchBatchesForOilType",
-      "params": "oilType, componentId",
-      "type": "arrow",
-      "isAsync": true
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 115,
-      "name": "fetchBlendHistory",
-      "params": "",
-      "type": "arrow",
-      "isAsync": true
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 127,
-      "name": "handleOilTypeChange",
-      "params": "componentId, oilType",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 147,
-      "name": "handleBatchChange",
-      "params": "componentId, batchId",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 171,
-      "name": "handlePercentageChange",
-      "params": "componentId, percentage",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 181,
-      "name": "addComponent",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 197,
-      "name": "removeComponent",
-      "params": "componentId",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 204,
-      "name": "calculateTotals",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 231,
-      "name": "isDifferentOilsMix",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 237,
-      "name": "handleSubmit",
-      "params": "",
-      "type": "arrow",
-      "isAsync": true
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/CostManagement/CostCapture.js",
@@ -13638,7 +13992,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 10,
+      "line": 11,
       "name": "money",
       "params": "v",
       "type": "arrow",
@@ -13646,7 +14000,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 11,
+      "line": 12,
       "name": "qty",
       "params": "v",
       "type": "arrow",
@@ -13654,7 +14008,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 42,
+      "line": 43,
       "name": "draftFrom",
       "params": "entry",
       "type": "function",
@@ -13662,7 +14016,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 64,
+      "line": 65,
       "name": "PurchaseEntry",
       "params": "{ purchaseId, onBack, onOpen, initialNotice }",
       "type": "arrow",
@@ -13670,7 +14024,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 91,
+      "line": 95,
       "name": "startAction",
       "params": "name",
       "type": "arrow",
@@ -13678,7 +14032,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 101,
+      "line": 105,
       "name": "setItem",
       "params": "index, field, value",
       "type": "arrow",
@@ -13686,7 +14040,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 108,
+      "line": 112,
       "name": "submit",
       "params": "",
       "type": "arrow",
@@ -13694,7 +14048,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 145,
+      "line": 149,
       "name": "costs",
       "params": "body.data.cost_corrections || []).map((c",
       "type": "arrow",
@@ -14427,6 +14781,54 @@
       "params": "field, value",
       "type": "arrow",
       "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Users/index.js",
+      "line": 15,
+      "name": "call",
+      "params": "path, body",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Users/index.js",
+      "line": 24,
+      "name": "when",
+      "params": "iso",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Users/index.js",
+      "line": 26,
+      "name": "Users",
+      "params": "",
+      "type": "function",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Users/index.js",
+      "line": 32,
+      "name": "load",
+      "params": "",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Users/index.js",
+      "line": 37,
+      "name": "add",
+      "params": "e",
+      "type": "arrow",
+      "isAsync": true
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Users/index.js",
+      "line": 47,
+      "name": "change",
+      "params": "row, patch",
+      "type": "arrow",
+      "isAsync": true
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/MastersManagement/components/PackageSizeManager.js",
@@ -15349,6 +15751,22 @@
       "isAsync": false
     },
     {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 76,
+      "name": "handleRateChange",
+      "params": "e",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 83,
+      "name": "getCategoryClass",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
       "file": "puvi-frontend/puvi-frontend-main/src/components/Masters/MasterForm.jsx",
       "line": 13,
       "name": "apiCall",
@@ -15973,22 +16391,6 @@
       "isAsync": true
     },
     {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 76,
-      "name": "handleRateChange",
-      "params": "e",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 83,
-      "name": "getCategoryClass",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
       "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
       "line": 11,
       "name": "apiCall",
@@ -16350,7 +16752,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 790,
+      "line": 791,
       "name": "get_batch_history",
       "params": "",
       "type": "python",
@@ -16358,7 +16760,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 950,
+      "line": 951,
       "name": "get_batch_details",
       "params": "batch_id",
       "type": "python",
@@ -17118,7 +17520,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/material_sales.py",
-      "line": 438,
+      "line": 439,
       "name": "get_material_sales_history",
       "params": "",
       "type": "python",
@@ -17126,7 +17528,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/material_sales.py",
-      "line": 580,
+      "line": 581,
       "name": "get_cost_reconciliation_report",
       "params": "",
       "type": "python",
@@ -17422,7 +17824,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 396,
+      "line": 397,
       "name": "add_purchase",
       "params": "",
       "type": "python",
@@ -17430,7 +17832,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 438,
+      "line": 439,
       "name": "get_purchase_history",
       "params": "",
       "type": "python",
@@ -17438,7 +17840,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 588,
+      "line": 589,
       "name": "get_suppliers",
       "params": "",
       "type": "python",
@@ -17446,7 +17848,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 637,
+      "line": 638,
       "name": "get_tags",
       "params": "",
       "type": "python",
@@ -17454,7 +17856,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
-      "line": 24,
+      "line": 26,
       "name": "_plain",
       "params": "value, key=None",
       "type": "python",
@@ -17462,7 +17864,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
-      "line": 39,
+      "line": 41,
       "name": "_is_admin",
       "params": "value",
       "type": "python",
@@ -17470,7 +17872,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
-      "line": 44,
+      "line": 46,
       "name": "purchase_entry",
       "params": "purchase_id",
       "type": "python",
@@ -17478,7 +17880,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
-      "line": 59,
+      "line": 66,
       "name": "purchase_correct",
       "params": "purchase_id",
       "type": "python",
@@ -17901,6 +18303,70 @@
       "isRoute": true
     },
     {
+      "file": "puvi-backend/puvi-backend-main/modules/users.py",
+      "line": 22,
+      "name": "_row",
+      "params": "r",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/users.py",
+      "line": 32,
+      "name": "auth_config",
+      "params": "",
+      "type": "python",
+      "isRoute": true
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/users.py",
+      "line": 39,
+      "name": "auth_me",
+      "params": "",
+      "type": "python",
+      "isRoute": true
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/users.py",
+      "line": 44,
+      "name": "list_users",
+      "params": "",
+      "type": "python",
+      "isRoute": true
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/users.py",
+      "line": 54,
+      "name": "_check",
+      "params": "data, partial=False",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/users.py",
+      "line": 65,
+      "name": "_active_admins",
+      "params": "cur, excluding=None",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/users.py",
+      "line": 72,
+      "name": "add_user",
+      "params": "",
+      "type": "python",
+      "isRoute": true
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/users.py",
+      "line": 97,
+      "name": "update_user",
+      "params": "user_id",
+      "type": "python",
+      "isRoute": true
+    },
+    {
       "file": "puvi-backend/puvi-backend-main/modules/writeoff_analytics.py",
       "line": 21,
       "name": "get_writeoff_impact",
@@ -17955,6 +18421,70 @@
       "params": "writeoff_id",
       "type": "python",
       "isRoute": true
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/auth.py",
+      "line": 46,
+      "name": "auth_required",
+      "params": "",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/auth.py",
+      "line": 50,
+      "name": "_email_for_token",
+      "params": "token",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/auth.py",
+      "line": 74,
+      "name": "load_user",
+      "params": "cur, email",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/auth.py",
+      "line": 84,
+      "name": "current_user",
+      "params": "",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/auth.py",
+      "line": 88,
+      "name": "current_role",
+      "params": "",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/auth.py",
+      "line": 93,
+      "name": "has_role",
+      "params": "minimum",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/auth.py",
+      "line": 100,
+      "name": "_deny",
+      "params": "status, message",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/auth.py",
+      "line": 106,
+      "name": "check_request",
+      "params": "get_db_connection, close_connection",
+      "type": "python",
+      "isRoute": false
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
@@ -18064,13 +18594,13 @@
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
       "line": 258,
       "name": "correction_policy",
-      "params": "cur, table, row_id, is_admin=False, now=None",
+      "params": "cur, table, row_id, is_admin=False, now=None, role=None, user=None",
       "type": "python",
       "isRoute": false
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 300,
+      "line": 322,
       "name": "_require",
       "params": "policy, action",
       "type": "python",
@@ -18078,7 +18608,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 307,
+      "line": 329,
       "name": "_snapshot",
       "params": "cur, table, row_id",
       "type": "python",
@@ -18086,7 +18616,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 313,
+      "line": 335,
       "name": "validate_reason",
       "params": "cur, category, reason",
       "type": "python",
@@ -18094,7 +18624,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 343,
+      "line": 365,
       "name": "_reverse_and_replace",
       "params": "cur, table, row_id, changes, negate",
       "type": "python",
@@ -18102,17 +18632,9 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 351,
-      "name": "edit_entry",
-      "params": "cur, table, row_id, changes, negate, category, reason, user, is_admin=False, now=None",
-      "type": "python",
-      "isRoute": false
-    },
-    {
-      "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
-      "line": 380,
+      "line": 403,
       "name": "cancel_entry",
-      "params": "cur, table, row_id, category, reason, user, is_admin=False, now=None",
+      "params": "cur, table, row_id, category, reason, user, is_admin=False, now=None, role=None",
       "type": "python",
       "isRoute": false
     },
@@ -18446,9 +18968,9 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
-      "line": 346,
+      "line": 347,
       "name": "entry_view",
-      "params": "cur, purchase_id, is_admin=False, now=None",
+      "params": "cur, purchase_id, is_admin=False, now=None, role=None, user=None",
       "type": "python",
       "isRoute": false
     },
@@ -18694,7 +19216,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 65,
+      "line": 69,
       "name": "handle_preflight",
       "params": "",
       "type": "python",
@@ -18702,7 +19224,15 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 77,
+      "line": 81,
+      "name": "require_sign_in",
+      "params": "",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/app.py",
+      "line": 86,
       "name": "ensure_cors_headers",
       "params": "response",
       "type": "python",
@@ -18710,7 +19240,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 137,
+      "line": 147,
       "name": "home",
       "params": "",
       "type": "python",
@@ -18718,7 +19248,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 183,
+      "line": 193,
       "name": "health_check",
       "params": "",
       "type": "python",
@@ -18726,7 +19256,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 214,
+      "line": 224,
       "name": "test_cors",
       "params": "",
       "type": "python",
@@ -18734,7 +19264,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 225,
+      "line": 235,
       "name": "sequence_status",
       "params": "",
       "type": "python",
@@ -18742,7 +19272,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 241,
+      "line": 251,
       "name": "manual_sync_sequences",
       "params": "",
       "type": "python",
@@ -18750,7 +19280,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 271,
+      "line": 281,
       "name": "system_info",
       "params": "",
       "type": "python",
@@ -18758,7 +19288,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 344,
+      "line": 354,
       "name": "not_found",
       "params": "error",
       "type": "python",
@@ -18766,7 +19296,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 352,
+      "line": 362,
       "name": "internal_error",
       "params": "error",
       "type": "python",
@@ -18774,7 +19304,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 359,
+      "line": 369,
       "name": "startup_sequence_sync",
       "params": "",
       "type": "python",
@@ -18848,7 +19378,13 @@
   "stateManagement": [
     {
       "file": "puvi-frontend/puvi-frontend-main/src/App.js",
-      "line": 26,
+      "line": 27,
+      "type": "useAuth",
+      "hook": "useAuth"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/App.js",
+      "line": 29,
       "type": "useState",
       "name": "activeModule",
       "setter": "setActiveModule",
@@ -18856,13 +19392,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/App.js",
-      "line": 26,
+      "line": 29,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/App.js",
-      "line": 27,
+      "line": 30,
       "type": "useState",
       "name": "sidebarCollapsed",
       "setter": "setSidebarCollapsed",
@@ -18870,13 +19406,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/App.js",
-      "line": 27,
+      "line": 30,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/App.js",
-      "line": 28,
+      "line": 31,
       "type": "useState",
       "name": "mobileMenuOpen",
       "setter": "setMobileMenuOpen",
@@ -18884,13 +19420,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/App.js",
-      "line": 28,
+      "line": 31,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/App.js",
-      "line": 29,
+      "line": 32,
       "type": "useState",
       "name": "systemStats",
       "setter": "setSystemStats",
@@ -18898,19 +19434,209 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/App.js",
-      "line": 29,
+      "line": 32,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/App.js",
-      "line": 88,
+      "line": 92,
       "type": "useEffect",
       "hook": "useEffect"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/App.js",
-      "line": 104,
+      "line": 108,
+      "type": "useEffect",
+      "hook": "useEffect"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/AuthContext.js",
+      "line": 6,
+      "type": "useContext",
+      "hook": "useContext"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/AuthGate.js",
+      "line": 22,
+      "type": "useState",
+      "name": "state",
+      "setter": "setState",
+      "initial": "{}"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/AuthGate.js",
+      "line": 22,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/AuthGate.js",
+      "line": 24,
+      "type": "useCallback",
+      "hook": "useCallback"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/AuthGate.js",
+      "line": 53,
+      "type": "useEffect",
+      "hook": "useEffect"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/AuthGate.js",
+      "line": 61,
+      "type": "useEffect",
+      "hook": "useEffect"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 10,
+      "type": "useState",
+      "name": "oilTypes",
+      "setter": "setOilTypes",
+      "initial": "[]"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 10,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 11,
+      "type": "useState",
+      "name": "blendHistory",
+      "setter": "setBlendHistory",
+      "initial": "[]"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 11,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 12,
+      "type": "useState",
+      "name": "showHistory",
+      "setter": "setShowHistory",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 12,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 13,
+      "type": "useState",
+      "name": "loading",
+      "setter": "setLoading",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 13,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 14,
+      "type": "useState",
+      "name": "message",
+      "setter": "setMessage",
+      "initial": ""
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 14,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 17,
+      "type": "useState",
+      "name": "resultOilType",
+      "setter": "setResultOilType",
+      "initial": ""
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 17,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 18,
+      "type": "useState",
+      "name": "availableResultTypes",
+      "setter": "setAvailableResultTypes",
+      "initial": "[]"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 18,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 21,
+      "type": "useState",
+      "name": "blendData",
+      "setter": "setBlendData",
+      "initial": "{}"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 21,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 29,
+      "type": "useState",
+      "name": "components",
+      "setter": "setComponents",
+      "initial": "[]"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 29,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 35,
+      "type": "useState",
+      "name": "batchesForComponents",
+      "setter": "setBatchesForComponents",
+      "initial": "{}"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 35,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 40,
+      "type": "useEffect",
+      "hook": "useEffect"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 45,
       "type": "useEffect",
       "hook": "useEffect"
     },
@@ -19139,158 +19865,6 @@
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
       "line": 187,
-      "type": "useEffect",
-      "hook": "useEffect"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 10,
-      "type": "useState",
-      "name": "oilTypes",
-      "setter": "setOilTypes",
-      "initial": "[]"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 10,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 11,
-      "type": "useState",
-      "name": "blendHistory",
-      "setter": "setBlendHistory",
-      "initial": "[]"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 11,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 12,
-      "type": "useState",
-      "name": "showHistory",
-      "setter": "setShowHistory",
-      "initial": null
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 12,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 13,
-      "type": "useState",
-      "name": "loading",
-      "setter": "setLoading",
-      "initial": null
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 13,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 14,
-      "type": "useState",
-      "name": "message",
-      "setter": "setMessage",
-      "initial": ""
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 14,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 17,
-      "type": "useState",
-      "name": "resultOilType",
-      "setter": "setResultOilType",
-      "initial": ""
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 17,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 18,
-      "type": "useState",
-      "name": "availableResultTypes",
-      "setter": "setAvailableResultTypes",
-      "initial": "[]"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 18,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 21,
-      "type": "useState",
-      "name": "blendData",
-      "setter": "setBlendData",
-      "initial": "{}"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 21,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 29,
-      "type": "useState",
-      "name": "components",
-      "setter": "setComponents",
-      "initial": "[]"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 29,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 35,
-      "type": "useState",
-      "name": "batchesForComponents",
-      "setter": "setBatchesForComponents",
-      "initial": "{}"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 35,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 40,
-      "type": "useEffect",
-      "hook": "useEffect"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 45,
       "type": "useEffect",
       "hook": "useEffect"
     },
@@ -20869,7 +21443,7 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 65,
+      "line": 66,
       "type": "useState",
       "name": "entry",
       "setter": "setEntry",
@@ -20877,13 +21451,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 65,
+      "line": 66,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 66,
+      "line": 67,
       "type": "useState",
       "name": "error",
       "setter": "setError",
@@ -20891,13 +21465,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 66,
+      "line": 67,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 67,
+      "line": 68,
       "type": "useState",
       "name": "notice",
       "setter": "setNotice",
@@ -20905,13 +21479,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 67,
+      "line": 68,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 68,
+      "line": 69,
       "type": "useState",
       "name": "action",
       "setter": "setAction",
@@ -20919,13 +21493,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 68,
+      "line": 69,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 69,
+      "line": 70,
       "type": "useState",
       "name": "draft",
       "setter": "setDraft",
@@ -20933,13 +21507,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 69,
+      "line": 70,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 70,
+      "line": 71,
       "type": "useState",
       "name": "category",
       "setter": "setCategory",
@@ -20947,13 +21521,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 70,
+      "line": 71,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 71,
+      "line": 72,
       "type": "useState",
       "name": "reason",
       "setter": "setReason",
@@ -20961,13 +21535,19 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 71,
+      "line": 72,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 72,
+      "line": 75,
+      "type": "useAuth",
+      "hook": "useAuth"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
+      "line": 76,
       "type": "useState",
       "name": "user",
       "setter": "setUser",
@@ -20975,13 +21555,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 72,
+      "line": 76,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 73,
+      "line": 77,
       "type": "useState",
       "name": "asAdmin",
       "setter": "setAsAdmin",
@@ -20989,13 +21569,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 73,
+      "line": 77,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 74,
+      "line": 78,
       "type": "useState",
       "name": "busy",
       "setter": "setBusy",
@@ -21003,13 +21583,13 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 74,
+      "line": 78,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 75,
+      "line": 79,
       "type": "useState",
       "name": "blockers",
       "setter": "setBlockers",
@@ -21017,19 +21597,19 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 75,
+      "line": 79,
       "type": "useState",
       "hook": "useState"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 77,
+      "line": 81,
       "type": "useCallback",
       "hook": "useCallback"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 89,
+      "line": 93,
       "type": "useEffect",
       "hook": "useEffect"
     },
@@ -22026,6 +22606,60 @@
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/TransactionManager/index.js",
       "line": 589,
+      "type": "useEffect",
+      "hook": "useEffect"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Users/index.js",
+      "line": 27,
+      "type": "useAuth",
+      "hook": "useAuth"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Users/index.js",
+      "line": 28,
+      "type": "useState",
+      "name": "rows",
+      "setter": "setRows",
+      "initial": "[]"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Users/index.js",
+      "line": 28,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Users/index.js",
+      "line": 29,
+      "type": "useState",
+      "name": "form",
+      "setter": "setForm",
+      "initial": "{}"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Users/index.js",
+      "line": 29,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Users/index.js",
+      "line": 30,
+      "type": "useState",
+      "name": "message",
+      "setter": "setMessage",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Users/index.js",
+      "line": 30,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Users/index.js",
+      "line": 35,
       "type": "useEffect",
       "hook": "useEffect"
     },
@@ -23661,6 +24295,46 @@
       "hook": "useEffect"
     },
     {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 46,
+      "type": "useState",
+      "name": "localOverrideRate",
+      "setter": "setLocalOverrideRate",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 46,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 47,
+      "type": "useState",
+      "name": "showOverrideWarning",
+      "setter": "setShowOverrideWarning",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 47,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 61,
+      "type": "useEffect",
+      "hook": "useEffect"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 71,
+      "type": "useEffect",
+      "hook": "useEffect"
+    },
+    {
       "file": "puvi-frontend/puvi-frontend-main/src/components/Masters/MasterForm.jsx",
       "line": 304,
       "type": "useState",
@@ -24367,46 +25041,6 @@
       "hook": "useEffect"
     },
     {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 46,
-      "type": "useState",
-      "name": "localOverrideRate",
-      "setter": "setLocalOverrideRate",
-      "initial": null
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 46,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 47,
-      "type": "useState",
-      "name": "showOverrideWarning",
-      "setter": "setShowOverrideWarning",
-      "initial": null
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 47,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 61,
-      "type": "useEffect",
-      "hook": "useEffect"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 71,
-      "type": "useEffect",
-      "hook": "useEffect"
-    },
-    {
       "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
       "line": 36,
       "type": "useState",
@@ -24825,14 +25459,14 @@
         "method": "GET",
         "path": "/api/batch_history",
         "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-        "line": 789,
+        "line": 790,
         "function": "get_batch_history"
       },
       {
         "method": "GET",
         "path": "/api/batch/<int:batch_id>",
         "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-        "line": 949,
+        "line": 950,
         "function": "get_batch_details"
       }
     ],
@@ -25341,14 +25975,14 @@
         "method": "GET",
         "path": "/api/material_sales_history",
         "file": "puvi-backend/puvi-backend-main/modules/material_sales.py",
-        "line": 437,
+        "line": 438,
         "function": "get_material_sales_history"
       },
       {
         "method": "GET",
         "path": "/api/cost_reconciliation_report",
         "file": "puvi-backend/puvi-backend-main/modules/material_sales.py",
-        "line": 579,
+        "line": 580,
         "function": "get_cost_reconciliation_report"
       }
     ],
@@ -25601,28 +26235,28 @@
         "method": "POST",
         "path": "/api/add_purchase",
         "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-        "line": 395,
+        "line": 396,
         "function": "add_purchase"
       },
       {
         "method": "GET",
         "path": "/api/purchase_history",
         "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-        "line": 437,
+        "line": 438,
         "function": "get_purchase_history"
       },
       {
         "method": "GET",
         "path": "/api/suppliers",
         "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-        "line": 587,
+        "line": 588,
         "function": "get_suppliers"
       },
       {
         "method": "GET",
         "path": "/api/tags",
         "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-        "line": 636,
+        "line": 637,
         "function": "get_tags"
       }
     ],
@@ -25631,14 +26265,14 @@
         "method": "GET",
         "path": "/api/purchases/<int:purchase_id>/entry",
         "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
-        "line": 43,
+        "line": 45,
         "function": "purchase_entry"
       },
       {
         "method": "POST",
         "path": "/api/purchases/<int:purchase_id>/correct",
         "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
-        "line": 58,
+        "line": 65,
         "function": "purchase_correct"
       }
     ],
@@ -25918,6 +26552,43 @@
         "function": "get_labor_rates"
       }
     ],
+    "users_bp": [
+      {
+        "method": "GET",
+        "path": "/api/auth/config",
+        "file": "puvi-backend/puvi-backend-main/modules/users.py",
+        "line": 31,
+        "function": "auth_config"
+      },
+      {
+        "method": "GET",
+        "path": "/api/auth/me",
+        "file": "puvi-backend/puvi-backend-main/modules/users.py",
+        "line": 38,
+        "function": "auth_me"
+      },
+      {
+        "method": "GET",
+        "path": "/api/users",
+        "file": "puvi-backend/puvi-backend-main/modules/users.py",
+        "line": 43,
+        "function": "list_users"
+      },
+      {
+        "method": "POST",
+        "path": "/api/users",
+        "file": "puvi-backend/puvi-backend-main/modules/users.py",
+        "line": 71,
+        "function": "add_user"
+      },
+      {
+        "method": "POST",
+        "path": "/api/users/<int:user_id>",
+        "file": "puvi-backend/puvi-backend-main/modules/users.py",
+        "line": 96,
+        "function": "update_user"
+      }
+    ],
     "writeoff_analytics_bp": [
       {
         "method": "GET",
@@ -25960,42 +26631,42 @@
         "method": "GET",
         "path": "/",
         "file": "puvi-backend/puvi-backend-main/app.py",
-        "line": 136,
+        "line": 146,
         "function": "home"
       },
       {
         "method": "GET",
         "path": "/api/health",
         "file": "puvi-backend/puvi-backend-main/app.py",
-        "line": 182,
+        "line": 192,
         "function": "health_check"
       },
       {
         "method": "GET",
         "path": "/api/test-cors",
         "file": "puvi-backend/puvi-backend-main/app.py",
-        "line": 213,
+        "line": 223,
         "function": "test_cors"
       },
       {
         "method": "GET",
         "path": "/api/sequence_status",
         "file": "puvi-backend/puvi-backend-main/app.py",
-        "line": 224,
+        "line": 234,
         "function": "sequence_status"
       },
       {
         "method": "POST",
         "path": "/api/sync_sequences",
         "file": "puvi-backend/puvi-backend-main/app.py",
-        "line": 240,
+        "line": 250,
         "function": "manual_sync_sequences"
       },
       {
         "method": "GET",
         "path": "/api/system_info",
         "file": "puvi-backend/puvi-backend-main/app.py",
-        "line": 270,
+        "line": 280,
         "function": "system_info"
       }
     ]
@@ -26004,73 +26675,151 @@
   "errorHandling": [
     {
       "file": "puvi-frontend/puvi-frontend-main/src/App.js",
-      "line": 94,
+      "line": 98,
       "type": "try-catch",
       "code": "try {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/App.js",
-      "line": 97,
+      "line": 101,
       "type": "catch",
       "code": "} catch (error) {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/App.js",
-      "line": 110,
-      "type": "try-catch",
-      "code": "try {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/App.js",
-      "line": 113,
+      "line": 114,
       "type": "try-catch",
       "code": "try {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/App.js",
       "line": 117,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/App.js",
+      "line": 121,
       "type": "catch",
       "code": "} catch (error) {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/App.js",
-      "line": 138,
+      "line": 142,
       "type": "catch",
       "code": "} catch (error) {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/index.js",
-      "line": 30,
+      "line": 34,
       "type": "try-catch",
       "code": "try {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/index.js",
-      "line": 33,
+      "line": 37,
       "type": "catch",
       "code": "} catch (e) {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/index.js",
-      "line": 41,
+      "line": 45,
       "type": "try-catch",
       "code": "try {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/index.js",
+      "line": 48,
+      "type": "catch",
+      "code": "} catch (e) {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/index.js",
+      "line": 90,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/index.js",
+      "line": 93,
+      "type": "catch",
+      "code": "} catch (error) {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/AuthGate.js",
+      "line": 25,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/AuthGate.js",
       "line": 44,
       "type": "catch",
       "code": "} catch (e) {"
     },
     {
-      "file": "puvi-frontend/puvi-frontend-main/src/index.js",
-      "line": 86,
+      "file": "puvi-frontend/puvi-frontend-main/src/auth/session.js",
+      "line": 58,
+      "type": "catch",
+      "code": "const body = await r.json().catch(() => ({}));"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 50,
       "type": "try-catch",
       "code": "try {"
     },
     {
-      "file": "puvi-frontend/puvi-frontend-main/src/index.js",
-      "line": 89,
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 58,
+      "type": "catch",
+      "code": "} catch (error) {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 65,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 72,
+      "type": "catch",
+      "code": "} catch (error) {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 101,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 110,
+      "type": "catch",
+      "code": "} catch (error) {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 116,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 122,
+      "type": "catch",
+      "code": "} catch (error) {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 266,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
+      "line": 329,
       "type": "catch",
       "code": "} catch (error) {"
     },
@@ -26143,66 +26892,6 @@
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/BatchProduction/index.js",
       "line": 731,
-      "type": "catch",
-      "code": "} catch (error) {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 50,
-      "type": "try-catch",
-      "code": "try {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 58,
-      "type": "catch",
-      "code": "} catch (error) {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 65,
-      "type": "try-catch",
-      "code": "try {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 72,
-      "type": "catch",
-      "code": "} catch (error) {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 101,
-      "type": "try-catch",
-      "code": "try {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 110,
-      "type": "catch",
-      "code": "} catch (error) {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 116,
-      "type": "try-catch",
-      "code": "try {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 122,
-      "type": "catch",
-      "code": "} catch (error) {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 266,
-      "type": "try-catch",
-      "code": "try {"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/modules/Blending/index.js",
-      "line": 329,
       "type": "catch",
       "code": "} catch (error) {"
     },
@@ -26700,25 +27389,25 @@
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 79,
+      "line": 83,
       "type": "try-catch",
       "code": "try {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 84,
+      "line": 88,
       "type": "catch",
       "code": "} catch (e) {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 133,
+      "line": 137,
       "type": "try-catch",
       "code": "try {"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/Purchase/PurchaseEntry.js",
-      "line": 156,
+      "line": 160,
       "type": "catch",
       "code": "} catch (e) {"
     },
@@ -27033,6 +27722,48 @@
       "line": 731,
       "type": "catch",
       "code": "} catch (err) {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Users/index.js",
+      "line": 19,
+      "type": "catch",
+      "code": "const data = await r.json().catch(() => ({}));"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Users/index.js",
+      "line": 33,
+      "type": "try-catch",
+      "code": "try { setRows((await call('/api/users')).data); } catch (e) { setMessage({ type: 'error', text: e.message }); }"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Users/index.js",
+      "line": 33,
+      "type": "catch",
+      "code": "try { setRows((await call('/api/users')).data); } catch (e) { setMessage({ type: 'error', text: e.message }); }"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Users/index.js",
+      "line": 39,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Users/index.js",
+      "line": 44,
+      "type": "catch",
+      "code": "} catch (err) { setMessage({ type: 'error', text: err.message }); }"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Users/index.js",
+      "line": 48,
+      "type": "try-catch",
+      "code": "try {"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/modules/Users/index.js",
+      "line": 52,
+      "type": "catch",
+      "code": "} catch (err) { setMessage({ type: 'error', text: err.message }); }"
     },
     {
       "file": "puvi-frontend/puvi-frontend-main/src/modules/MastersManagement/components/PackageSizeManager.js",
@@ -28140,33 +28871,33 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 779,
+      "line": 780,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 795,
+      "line": 796,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 943,
+      "line": 944,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 955,
+      "line": 956,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 1004,
+      "line": 1005,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
@@ -29187,33 +29918,33 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/material_sales.py",
-      "line": 428,
+      "line": 429,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/material_sales.py",
-      "line": 443,
+      "line": 444,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/material_sales.py",
-      "line": 573,
+      "line": 574,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/material_sales.py",
-      "line": 585,
+      "line": 586,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/material_sales.py",
-      "line": 655,
+      "line": 656,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
@@ -29675,112 +30406,112 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 402,
+      "line": 403,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 411,
+      "line": 412,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 413,
+      "line": 414,
       "type": "except",
       "exception": "ValueError",
       "code": "except ValueError as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 428,
+      "line": 429,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 443,
+      "line": 444,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 581,
+      "line": 582,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 593,
+      "line": 594,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 630,
+      "line": 631,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 642,
+      "line": 643,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase.py",
-      "line": 672,
+      "line": 673,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
-      "line": 47,
+      "line": 49,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
-      "line": 50,
+      "line": 57,
       "type": "except",
       "exception": "CorrectionError",
       "code": "except CorrectionError as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
-      "line": 52,
+      "line": 59,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
-      "line": 63,
+      "line": 71,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
-      "line": 78,
+      "line": 87,
       "type": "except",
       "exception": "StockShortfall",
       "code": "except StockShortfall as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
-      "line": 82,
+      "line": 91,
       "type": "except",
       "exception": "CorrectionError",
       "code": "except CorrectionError as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/purchase_corrections.py",
-      "line": 85,
+      "line": 94,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
@@ -30367,6 +31098,38 @@
       "code": "except Exception as e:"
     },
     {
+      "file": "puvi-backend/puvi-backend-main/modules/users.py",
+      "line": 47,
+      "type": "try-catch",
+      "code": "try:"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/users.py",
+      "line": 77,
+      "type": "try-catch",
+      "code": "try:"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/users.py",
+      "line": 89,
+      "type": "except",
+      "exception": "ValueError",
+      "code": "except ValueError as e:"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/users.py",
+      "line": 102,
+      "type": "try-catch",
+      "code": "try:"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/users.py",
+      "line": 125,
+      "type": "except",
+      "exception": "ValueError",
+      "code": "except ValueError as e:"
+    },
+    {
       "file": "puvi-backend/puvi-backend-main/modules/writeoff_analytics.py",
       "line": 26,
       "type": "try-catch",
@@ -30430,6 +31193,24 @@
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/auth.py",
+      "line": 58,
+      "type": "try-catch",
+      "code": "try:"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/auth.py",
+      "line": 61,
+      "type": "except",
+      "code": "except (urllib.error.URLError, ValueError, TimeoutError):"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/auth.py",
+      "line": 125,
+      "type": "try-catch",
+      "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/corrections.py",
@@ -30658,13 +31439,13 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
-      "line": 325,
+      "line": 326,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
-      "line": 327,
+      "line": 328,
       "type": "except",
       "exception": "ValueError",
       "code": "except ValueError as e:"
@@ -30731,65 +31512,65 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 140,
+      "line": 150,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 143,
+      "line": 153,
       "type": "except",
       "exception": "generic",
       "code": "except:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 186,
+      "line": 196,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 193,
+      "line": 203,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 243,
+      "line": 253,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 262,
+      "line": 272,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 276,
+      "line": 286,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 334,
+      "line": 344,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 366,
+      "line": 376,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/app.py",
-      "line": 396,
+      "line": 406,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
@@ -30862,19 +31643,19 @@
   ],
   "lineNumbers": {},
   "summary": {
-    "totalFiles": 78,
-    "jsFiles": 45,
-    "pyFiles": 33,
-    "components": 55,
-    "routes": 169,
-    "exports": 45,
-    "imports": 69,
+    "totalFiles": 84,
+    "jsFiles": 49,
+    "pyFiles": 35,
+    "components": 57,
+    "routes": 174,
+    "exports": 54,
+    "imports": 80,
     "hardcodedValues": 26,
-    "databaseQueries": 590,
-    "databaseTables": 84,
-    "functions": 851,
-    "stateHooks": 856,
+    "databaseQueries": 598,
+    "databaseTables": 86,
+    "functions": 885,
+    "stateHooks": 872,
     "missingEndpoints": 1,
-    "errorHandlers": 774
+    "errorHandlers": 792
   }
 }

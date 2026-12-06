@@ -1,9 +1,9 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-12-06T00:54:11.692Z",
+  "generatedAt": "2026-12-06T01:18:48.580Z",
   "summary": {
-    "totalTables": 84,
-    "sharedTables": 40,
+    "totalTables": 86,
+    "sharedTables": 41,
     "hardcodedCategories": 0,
     "migrationOpportunities": 0
   },
@@ -1761,6 +1761,27 @@
         }
       }
     },
+    "app_users": {
+      "usedBy": [
+        "users",
+        "unknown"
+      ],
+      "fileCount": 2,
+      "operations": {
+        "users": {
+          "files": [
+            "puvi-backend/puvi-backend-main/modules/users.py"
+          ],
+          "queryCount": 0
+        },
+        "unknown": {
+          "files": [
+            "puvi-backend/puvi-backend-main/utils/auth.py"
+          ],
+          "queryCount": 0
+        }
+      }
+    },
     "calculate_writeoff_impact": {
       "usedBy": [
         "writeoff-analytics"
@@ -1784,6 +1805,20 @@
         "writeoff-analytics": {
           "files": [
             "puvi-backend/puvi-backend-main/modules/writeoff_analytics.py"
+          ],
+          "queryCount": 0
+        }
+      }
+    },
+    "PUVI": {
+      "usedBy": [
+        "unknown"
+      ],
+      "fileCount": 1,
+      "operations": {
+        "unknown": {
+          "files": [
+            "puvi-backend/puvi-backend-main/utils/auth.py"
           ],
           "queryCount": 0
         }
@@ -2503,6 +2538,17 @@
       "fileCount": 3,
       "risk": "LOW",
       "recommendation": "Changes will affect sku-production, unknown"
+    },
+    {
+      "table": "app_users",
+      "sharedBy": [
+        "users",
+        "unknown"
+      ],
+      "moduleCount": 2,
+      "fileCount": 2,
+      "risk": "LOW",
+      "recommendation": "Changes will affect users, unknown"
     }
   ],
   "migrationOpportunities": [],

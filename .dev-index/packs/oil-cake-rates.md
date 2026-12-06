@@ -1,5 +1,5 @@
 # Feature Pack: OIL-CAKE-RATES
-Generated: 2026-12-06T00:54:11.747Z
+Generated: 2026-12-06T01:18:48.644Z
 Routes: 1 | Tables: 13 | Files: 1
 
 ## Table of Contents
