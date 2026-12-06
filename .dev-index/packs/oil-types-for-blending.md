@@ -1,6 +1,6 @@
 # Feature Pack: OIL-TYPES-FOR-BLENDING
-Generated: 2026-12-06T00:10:43.391Z
-Routes: 1 | Tables: 8 | Files: 1
+Generated: 2026-12-06T00:54:11.748Z
+Routes: 1 | Tables: 7 | Files: 1
 
 ## Table of Contents
 1. [API Endpoints](#api-endpoints)
@@ -19,11 +19,10 @@ GET    /api/oil_types_for_blending
 ## Database Dependencies
 | Table | Shared With | Risk | Impact |
 |-------|-------------|------|--------|
-| batch | batch-production, blending, cost-management | 🔴 HIGH | Changes affect 11 other modules |
 | blend_batch_components | blending, sku-production, unknown | 🔴 HIGH | Changes affect 3 other modules |
 | blend_batches | blending, masters-crud, sku-production | 🔴 HIGH | Changes affect 5 other modules |
 | categories_master | blending, masters-crud, material-writeoff | 🔴 HIGH | Changes affect 5 other modules |
-| inventory | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 9 other modules |
+| inventory | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 8 other modules |
 | materials | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 11 other modules |
 | purchases | batch-production, blending, opening-balance | 🔴 HIGH | Changes affect 6 other modules |
 | subcategories_master | blending, masters-crud, purchase | 🔴 HIGH | Changes affect 4 other modules |
@@ -36,7 +35,7 @@ GET    /api/oil_types_for_blending
   - Shared with: batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, stock-ledger, system-config, writeoff-analytics, unknown
   - Impact: Changes will cascade to these modules
 - **inventory** (HIGH RISK)
-  - Shared with: batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, stock-ledger, unknown
+  - Shared with: batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, stock-ledger, unknown
   - Impact: Changes will cascade to these modules
 
 ### Integration Points

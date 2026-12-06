@@ -1,5 +1,5 @@
 # Feature Pack: WRITEOFF-IMPACT
-Generated: 2026-12-06T00:10:43.397Z
+Generated: 2026-12-06T00:54:11.755Z
 Routes: 2 | Tables: 15 | Files: 2
 
 ## Table of Contents
@@ -20,10 +20,10 @@ GET    /api/writeoff_impact
 ## Database Dependencies
 | Table | Shared With | Risk | Impact |
 |-------|-------------|------|--------|
-| batch | batch-production, blending, cost-management | 🔴 HIGH | Changes affect 11 other modules |
+| batch | batch-production, cost-management, masters-crud | 🔴 HIGH | Changes affect 10 other modules |
 | calculate_writeoff_impact | writeoff-analytics | 🟡 MEDIUM | Changes affect 1 other modules |
 | categories_master | blending, masters-crud, material-writeoff | 🔴 HIGH | Changes affect 5 other modules |
-| inventory | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 9 other modules |
+| inventory | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 8 other modules |
 | material_writeoffs | material-writeoff, opening-balance, writeoff-analytics | 🔴 HIGH | Changes affect 3 other modules |
 | materials | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 11 other modules |
 | oil_cake_inventory | batch-production, material-sales, material-writeoff | 🔴 HIGH | Changes affect 3 other modules |
@@ -44,7 +44,7 @@ GET    /api/writeoff_impact
   - Shared with: batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, stock-ledger, system-config, writeoff-analytics, unknown
   - Impact: Changes will cascade to these modules
 - **inventory** (HIGH RISK)
-  - Shared with: batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, stock-ledger, unknown
+  - Shared with: batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, stock-ledger, unknown
   - Impact: Changes will cascade to these modules
 
 ### Integration Points

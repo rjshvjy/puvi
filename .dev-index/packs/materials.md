@@ -1,5 +1,5 @@
 # Feature Pack: MATERIALS
-Generated: 2026-12-06T00:10:43.398Z
+Generated: 2026-12-06T00:54:11.756Z
 Routes: 4 | Tables: 15 | Files: 2
 
 ## Table of Contents
@@ -29,7 +29,7 @@ GET    /api/materials/units
 | bom_category_mapping | system-config | 🟡 MEDIUM | Changes affect 1 other modules |
 | categories_master | blending, masters-crud, material-writeoff | 🔴 HIGH | Changes affect 5 other modules |
 | cost_elements_master | batch-production, cost-management, masters-crud | 🔴 HIGH | Changes affect 6 other modules |
-| inventory | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 9 other modules |
+| inventory | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 8 other modules |
 | material_tags | purchase | 🟡 MEDIUM | Changes affect 1 other modules |
 | materials | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 11 other modules |
 | purchase_items | batch-production, purchase, unknown | 🔴 HIGH | Changes affect 3 other modules |
@@ -51,11 +51,11 @@ GET    /api/materials/units
 - **materials** (HIGH RISK)
   - Shared with: batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, stock-ledger, system-config, writeoff-analytics, unknown
   - Impact: Changes will cascade to these modules
-- **inventory** (HIGH RISK)
-  - Shared with: batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, stock-ledger, unknown
-  - Impact: Changes will cascade to these modules
 - **cost_elements_master** (HIGH RISK)
   - Shared with: batch-production, cost-management, masters-crud, package-sizes, sku-production, system-config
+  - Impact: Changes will cascade to these modules
+- **inventory** (HIGH RISK)
+  - Shared with: batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, stock-ledger, unknown
   - Impact: Changes will cascade to these modules
 - **suppliers** (HIGH RISK)
   - Shared with: opening-balance, purchase, sku-production, system-config, unknown

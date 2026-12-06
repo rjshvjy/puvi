@@ -1,6 +1,6 @@
 # Feature Pack: STOCK
-Generated: 2026-12-06T00:10:43.399Z
-Routes: 2 | Tables: 8 | Files: 1
+Generated: 2026-12-06T00:54:11.757Z
+Routes: 3 | Tables: 8 | Files: 1
 
 ## Table of Contents
 1. [API Endpoints](#api-endpoints)
@@ -16,18 +16,20 @@ Routes: 2 | Tables: 8 | Files: 1
 GET    /api/stock/lots
 # stock_reconcile
 GET    /api/stock/reconcile
+# stock_sync
+POST   /api/stock/sync
 ```
 
 ## Database Dependencies
 | Table | Shared With | Risk | Impact |
 |-------|-------------|------|--------|
-| batch | batch-production, blending, cost-management | 🔴 HIGH | Changes affect 11 other modules |
+| batch | batch-production, cost-management, masters-crud | 🔴 HIGH | Changes affect 10 other modules |
 | blend_batches | blending, masters-crud, sku-production | 🔴 HIGH | Changes affect 5 other modules |
-| inventory | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 9 other modules |
+| inventory | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 8 other modules |
 | kept | stock-ledger | 🟡 MEDIUM | Changes affect 1 other modules |
 | ledger | stock-ledger | 🟡 MEDIUM | Changes affect 1 other modules |
 | materials | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 11 other modules |
-| stock_movements | stock-ledger, unknown | 🟡 MEDIUM | Changes affect 2 other modules |
+| stock_movements | sku-production, stock-ledger, unknown | 🔴 HIGH | Changes affect 3 other modules |
 | used_in_packing | stock-ledger | 🟡 MEDIUM | Changes affect 1 other modules |
 
 ## Backend Implementation
@@ -38,7 +40,7 @@ GET    /api/stock/reconcile
   - Shared with: batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, stock-ledger, system-config, writeoff-analytics, unknown
   - Impact: Changes will cascade to these modules
 - **inventory** (HIGH RISK)
-  - Shared with: batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, stock-ledger, unknown
+  - Shared with: batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, stock-ledger, unknown
   - Impact: Changes will cascade to these modules
 
 ### Integration Points

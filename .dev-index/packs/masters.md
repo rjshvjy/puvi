@@ -1,5 +1,5 @@
 # Feature Pack: MASTERS
-Generated: 2026-12-06T00:10:43.393Z
+Generated: 2026-12-06T00:54:11.751Z
 Routes: 32 | Tables: 16 | Files: 4
 
 ## Table of Contents
@@ -81,7 +81,7 @@ POST   /api/masters/package_sizes/validate
 ## Database Dependencies
 | Table | Shared With | Risk | Impact |
 |-------|-------------|------|--------|
-| batch | batch-production, blending, cost-management | 🔴 HIGH | Changes affect 11 other modules |
+| batch | batch-production, cost-management, masters-crud | 🔴 HIGH | Changes affect 10 other modules |
 | batch_extended_costs | batch-production, cost-management, masters-crud | 🔴 HIGH | Changes affect 3 other modules |
 | blend_batches | blending, masters-crud, sku-production | 🔴 HIGH | Changes affect 5 other modules |
 | categories_master | blending, masters-crud, material-writeoff | 🔴 HIGH | Changes affect 5 other modules |
@@ -92,7 +92,7 @@ POST   /api/masters/package_sizes/validate
 | cost_element_unit_types | masters-crud | 🟡 MEDIUM | Changes affect 1 other modules |
 | cost_elements_master | batch-production, cost-management, masters-crud | 🔴 HIGH | Changes affect 6 other modules |
 | information_schema | masters-common, masters-crud | 🟡 MEDIUM | Changes affect 2 other modules |
-| inventory | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 9 other modules |
+| inventory | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 8 other modules |
 | materials | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 11 other modules |
 | package_sizes_master | masters-crud, package-sizes, sku-production | 🔴 HIGH | Changes affect 3 other modules |
 | sku_master | batch-production, masters-crud, material-writeoff | 🔴 HIGH | Changes affect 9 other modules |
@@ -110,11 +110,11 @@ POST   /api/masters/package_sizes/validate
 - **materials** (HIGH RISK)
   - Shared with: batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, stock-ledger, system-config, writeoff-analytics, unknown
   - Impact: Changes will cascade to these modules
-- **inventory** (HIGH RISK)
-  - Shared with: batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, sku-production, stock-ledger, unknown
-  - Impact: Changes will cascade to these modules
 - **cost_elements_master** (HIGH RISK)
   - Shared with: batch-production, cost-management, masters-crud, package-sizes, sku-production, system-config
+  - Impact: Changes will cascade to these modules
+- **inventory** (HIGH RISK)
+  - Shared with: batch-production, blending, masters-crud, material-writeoff, opening-balance, purchase, stock-ledger, unknown
   - Impact: Changes will cascade to these modules
 
 ### Integration Points

@@ -1,9 +1,9 @@
 {
   "version": "2.0",
-  "generatedAt": "2026-12-06T00:10:42.449Z",
-  "filesScanned": 77,
+  "generatedAt": "2026-12-06T00:54:10.951Z",
+  "filesScanned": 78,
   "jsFilesScanned": 45,
-  "pyFilesScanned": 32,
+  "pyFilesScanned": 33,
   "routes": [
     {
       "method": "GETCOSTELEMENTSBYSTAGE",
@@ -17,7 +17,7 @@
       "method": "GET",
       "path": "/api/seeds_for_batch",
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 19,
+      "line": 20,
       "blueprint": "batch_bp",
       "function": "get_seeds_for_batch",
       "source": "backend"
@@ -26,7 +26,7 @@
       "method": "GET",
       "path": "/api/cost_elements_for_batch",
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 88,
+      "line": 89,
       "blueprint": "batch_bp",
       "function": "get_cost_elements_for_batch",
       "source": "backend"
@@ -35,7 +35,7 @@
       "method": "GET",
       "path": "/api/oil_cake_rates",
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 197,
+      "line": 198,
       "blueprint": "batch_bp",
       "function": "get_oil_cake_rates",
       "source": "backend"
@@ -44,7 +44,7 @@
       "method": "GET",
       "path": "/api/oil_types",
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 342,
+      "line": 343,
       "blueprint": "batch_bp",
       "function": "get_oil_types",
       "source": "backend"
@@ -53,7 +53,7 @@
       "method": "POST",
       "path": "/api/add_batch",
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 401,
+      "line": 402,
       "blueprint": "batch_bp",
       "function": "add_batch",
       "source": "backend"
@@ -62,7 +62,7 @@
       "method": "GET",
       "path": "/api/batch_history",
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 804,
+      "line": 789,
       "blueprint": "batch_bp",
       "function": "get_batch_history",
       "source": "backend"
@@ -71,7 +71,7 @@
       "method": "GET",
       "path": "/api/batch/<int:batch_id>",
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 964,
+      "line": 949,
       "blueprint": "batch_bp",
       "function": "get_batch_details",
       "source": "backend"
@@ -80,7 +80,7 @@
       "method": "GET",
       "path": "/api/oil_types_for_blending",
       "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 19,
+      "line": 20,
       "blueprint": "blending_bp",
       "function": "get_oil_types_for_blending",
       "source": "backend"
@@ -89,7 +89,7 @@
       "method": "GET",
       "path": "/api/batches_for_oil_type",
       "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 68,
+      "line": 69,
       "blueprint": "blending_bp",
       "function": "get_batches_for_oil_type",
       "source": "backend"
@@ -98,7 +98,7 @@
       "method": "POST",
       "path": "/api/create_blend",
       "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 312,
+      "line": 175,
       "blueprint": "blending_bp",
       "function": "create_blend",
       "source": "backend"
@@ -107,7 +107,7 @@
       "method": "GET",
       "path": "/api/blend_history",
       "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 606,
+      "line": 466,
       "blueprint": "blending_bp",
       "function": "get_blend_history",
       "source": "backend"
@@ -1250,7 +1250,7 @@
       "method": "GET",
       "path": "/api/sku/mrp-history/<int:sku_id>",
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 73,
+      "line": 75,
       "blueprint": "sku_production_bp",
       "function": "get_mrp_history",
       "source": "backend"
@@ -1259,7 +1259,7 @@
       "method": "GET",
       "path": "/api/sku/current-mrp/<int:sku_id>",
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 120,
+      "line": 122,
       "blueprint": "sku_production_bp",
       "function": "get_current_mrp",
       "source": "backend"
@@ -1268,7 +1268,7 @@
       "method": "POST",
       "path": "/api/sku/production",
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 169,
+      "line": 171,
       "blueprint": "sku_production_bp",
       "function": "create_sku_production",
       "source": "backend"
@@ -1277,7 +1277,7 @@
       "method": "GET",
       "path": "/api/sku/production/history",
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 615,
+      "line": 648,
       "blueprint": "sku_production_bp",
       "function": "get_production_history",
       "source": "backend"
@@ -1286,7 +1286,7 @@
       "method": "GET",
       "path": "/api/sku/expiry-alerts",
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 746,
+      "line": 779,
       "blueprint": "sku_production_bp",
       "function": "get_expiry_alerts",
       "source": "backend"
@@ -1295,7 +1295,7 @@
       "method": "GET",
       "path": "/api/sku/expiry-summary",
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 776,
+      "line": 809,
       "blueprint": "sku_production_bp",
       "function": "get_expiry_summary",
       "source": "backend"
@@ -1304,7 +1304,7 @@
       "method": "POST",
       "path": "/api/sku/fefo-allocation/<int:sku_id>",
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 804,
+      "line": 837,
       "blueprint": "sku_production_bp",
       "function": "get_fefo_allocation_for_sku",
       "source": "backend"
@@ -1313,7 +1313,7 @@
       "method": "GET",
       "path": "/api/sku/production-summary/<int:production_id>",
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 839,
+      "line": 872,
       "blueprint": "sku_production_bp",
       "function": "get_production_summary_report",
       "source": "backend"
@@ -1322,7 +1322,7 @@
       "method": "POST",
       "path": "/api/sku/production/plan",
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 1137,
+      "line": 1170,
       "blueprint": "sku_production_bp",
       "function": "create_production_plan",
       "source": "backend"
@@ -1331,7 +1331,7 @@
       "method": "POST",
       "path": "/api/sku/production/allocate-oil",
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 1381,
+      "line": 1373,
       "blueprint": "sku_production_bp",
       "function": "allocate_oil_for_production",
       "source": "backend"
@@ -1340,7 +1340,7 @@
       "method": "GET",
       "path": "/api/stock/lots",
       "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-      "line": 43,
+      "line": 48,
       "blueprint": "stock_ledger_bp",
       "function": "stock_lots",
       "source": "backend"
@@ -1349,9 +1349,18 @@
       "method": "GET",
       "path": "/api/stock/reconcile",
       "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-      "line": 71,
+      "line": 76,
       "blueprint": "stock_ledger_bp",
       "function": "stock_reconcile",
+      "source": "backend"
+    },
+    {
+      "method": "POST",
+      "path": "/api/stock/sync",
+      "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
+      "line": 133,
+      "blueprint": "stock_ledger_bp",
+      "function": "stock_sync",
       "source": "backend"
     },
     {
@@ -1551,12 +1560,12 @@
         "puvi-frontend/puvi-frontend-main/src/modules/SKUManagement/components/ProductionHistory.js",
         "puvi-frontend/puvi-frontend-main/src/modules/SKUManagement/components/ProductionSummaryReport.js",
         "puvi-frontend/puvi-frontend-main/src/modules/SKUManagement/components/SKUMaster.js",
-        "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
         "puvi-frontend/puvi-frontend-main/src/components/Masters/MasterForm.jsx",
         "puvi-frontend/puvi-frontend-main/src/components/Masters/MastersList.jsx",
         "puvi-frontend/puvi-frontend-main/src/components/Masters/OilConfigurationDashboard.jsx",
         "puvi-frontend/puvi-frontend-main/src/components/Masters/SubcategoriesList.jsx",
         "puvi-frontend/puvi-frontend-main/src/components/Masters/SubcategoryForm.jsx",
+        "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
         "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
         "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/SystemStatusDashboard.jsx"
       ]
@@ -1958,12 +1967,6 @@
       ]
     },
     {
-      "from": "./CostElementRow.css",
-      "usedIn": [
-        "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js"
-      ]
-    },
-    {
       "from": "./MasterForm.css",
       "usedIn": [
         "puvi-frontend/puvi-frontend-main/src/components/Masters/MasterForm.jsx"
@@ -1973,6 +1976,12 @@
       "from": "../../modules/MastersManagement/MastersManagement.css",
       "usedIn": [
         "puvi-frontend/puvi-frontend-main/src/components/Masters/OilConfigurationDashboard.jsx"
+      ]
+    },
+    {
+      "from": "./CostElementRow.css",
+      "usedIn": [
+        "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js"
       ]
     },
     {
@@ -2439,12 +2448,6 @@
       "type": "const"
     },
     {
-      "name": "CostElementRow",
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 30,
-      "type": "const"
-    },
-    {
       "name": "FormSection",
       "file": "puvi-frontend/puvi-frontend-main/src/components/Masters/MasterForm.jsx",
       "line": 53,
@@ -2532,6 +2535,12 @@
       "name": "SubcategoryForm",
       "file": "puvi-frontend/puvi-frontend-main/src/components/Masters/SubcategoryForm.jsx",
       "line": 42,
+      "type": "const"
+    },
+    {
+      "name": "CostElementRow",
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 30,
       "type": "const"
     },
     {
@@ -2709,7 +2718,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 430,
+      "line": 444,
       "type": "object",
       "code": "print(f\"Using cost element: {element_name} @ ₹{labor_rate_per_unit}/unit for {bottles_produced} bott"
     },
@@ -2723,7 +2732,7 @@
   "databaseQueries": [
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 27,
+      "line": 28,
       "type": "SELECT",
       "tables": [
         "purchases",
@@ -2733,7 +2742,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 142,
+      "line": 143,
       "type": "OTHER",
       "tables": [
         "purchases",
@@ -2743,7 +2752,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 144,
+      "line": 145,
       "type": "OTHER",
       "tables": [
         "purchases",
@@ -2753,7 +2762,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 206,
+      "line": 207,
       "type": "SELECT",
       "tables": [
         "purchases",
@@ -2764,7 +2773,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 230,
+      "line": 231,
       "type": "SELECT",
       "tables": [
         "purchases",
@@ -2777,7 +2786,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 251,
+      "line": 252,
       "type": "SELECT",
       "tables": [
         "purchases",
@@ -2790,7 +2799,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 270,
+      "line": 271,
       "type": "SELECT",
       "tables": [
         "purchases",
@@ -2805,7 +2814,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 288,
+      "line": 289,
       "type": "SELECT",
       "tables": [
         "purchases",
@@ -2820,7 +2829,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 303,
+      "line": 304,
       "type": "SELECT",
       "tables": [
         "purchases",
@@ -2835,7 +2844,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 350,
+      "line": 351,
       "type": "SELECT",
       "tables": [
         "purchases",
@@ -2853,7 +2862,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 422,
+      "line": 423,
       "type": "SELECT",
       "tables": [
         "purchases",
@@ -2871,7 +2880,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 467,
+      "line": 468,
       "type": "SELECT",
       "tables": [
         "purchases",
@@ -2889,26 +2898,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 525,
-      "type": "SELECT",
-      "tables": [
-        "purchases",
-        "purchase_items",
-        "oil_cake_rate_master",
-        "materials",
-        "batch",
-        "oil_cake_sales",
-        "oil_cake_inventory",
-        "existing",
-        "SKU",
-        "sku_master",
-        "inventory"
-      ],
-      "preview": "cur.execute(\"\"\""
-    },
-    {
-      "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 546,
+      "line": 538,
       "type": "OTHER",
       "tables": [
         "purchases",
@@ -2920,14 +2910,13 @@
         "oil_cake_inventory",
         "existing",
         "SKU",
-        "sku_master",
-        "inventory"
+        "sku_master"
       ],
       "preview": "cur.execute(\"BEGIN\")"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 549,
+      "line": 541,
       "type": "INSERT",
       "tables": [
         "purchases",
@@ -2939,14 +2928,13 @@
         "oil_cake_inventory",
         "existing",
         "SKU",
-        "sku_master",
-        "inventory"
+        "sku_master"
       ],
       "preview": "cur.execute(\"\"\""
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 590,
+      "line": 582,
       "type": "SELECT",
       "tables": [
         "purchases",
@@ -2959,14 +2947,13 @@
         "existing",
         "SKU",
         "sku_master",
-        "inventory",
         "cost_elements_master"
       ],
       "preview": "cur.execute(\"\"\""
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 618,
+      "line": 610,
       "type": "SELECT",
       "tables": [
         "purchases",
@@ -2979,7 +2966,6 @@
         "existing",
         "SKU",
         "sku_master",
-        "inventory",
         "cost_elements_master",
         "batch_extended_costs"
       ],
@@ -2987,7 +2973,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 623,
+      "line": 615,
       "type": "SELECT",
       "tables": [
         "purchases",
@@ -3000,7 +2986,6 @@
         "existing",
         "SKU",
         "sku_master",
-        "inventory",
         "cost_elements_master",
         "batch_extended_costs"
       ],
@@ -3008,7 +2993,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 632,
+      "line": 624,
       "type": "UPDATE",
       "tables": [
         "purchases",
@@ -3021,7 +3006,6 @@
         "existing",
         "SKU",
         "sku_master",
-        "inventory",
         "cost_elements_master",
         "batch_extended_costs"
       ],
@@ -3029,7 +3013,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 652,
+      "line": 644,
       "type": "INSERT",
       "tables": [
         "purchases",
@@ -3042,7 +3026,6 @@
         "existing",
         "SKU",
         "sku_master",
-        "inventory",
         "cost_elements_master",
         "batch_extended_costs"
       ],
@@ -3050,7 +3033,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 679,
+      "line": 671,
       "type": "UPDATE",
       "tables": [
         "purchases",
@@ -3063,7 +3046,6 @@
         "existing",
         "SKU",
         "sku_master",
-        "inventory",
         "cost_elements_master",
         "batch_extended_costs"
       ],
@@ -3071,28 +3053,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 698,
-      "type": "UPDATE",
-      "tables": [
-        "purchases",
-        "purchase_items",
-        "oil_cake_rate_master",
-        "materials",
-        "batch",
-        "oil_cake_sales",
-        "oil_cake_inventory",
-        "existing",
-        "SKU",
-        "sku_master",
-        "inventory",
-        "cost_elements_master",
-        "batch_extended_costs"
-      ],
-      "preview": "cur.execute(\"\"\""
-    },
-    {
-      "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 712,
+      "line": 694,
       "type": "SELECT",
       "tables": [
         "purchases",
@@ -3105,15 +3066,15 @@
         "existing",
         "SKU",
         "sku_master",
-        "inventory",
         "cost_elements_master",
-        "batch_extended_costs"
+        "batch_extended_costs",
+        "inventory"
       ],
       "preview": "cur.execute(\"\"\""
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 736,
+      "line": 718,
       "type": "UPDATE",
       "tables": [
         "purchases",
@@ -3126,15 +3087,15 @@
         "existing",
         "SKU",
         "sku_master",
-        "inventory",
         "cost_elements_master",
-        "batch_extended_costs"
+        "batch_extended_costs",
+        "inventory"
       ],
       "preview": "cur.execute(\"\"\""
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 745,
+      "line": 727,
       "type": "INSERT",
       "tables": [
         "purchases",
@@ -3147,15 +3108,15 @@
         "existing",
         "SKU",
         "sku_master",
-        "inventory",
         "cost_elements_master",
-        "batch_extended_costs"
+        "batch_extended_costs",
+        "inventory"
       ],
       "preview": "cur.execute(\"\"\""
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 763,
+      "line": 748,
       "type": "INSERT",
       "tables": [
         "purchases",
@@ -3168,15 +3129,15 @@
         "existing",
         "SKU",
         "sku_master",
-        "inventory",
         "cost_elements_master",
-        "batch_extended_costs"
+        "batch_extended_costs",
+        "inventory"
       ],
       "preview": "cur.execute(\"\"\""
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 862,
+      "line": 847,
       "type": "OTHER",
       "tables": [
         "purchases",
@@ -3189,15 +3150,15 @@
         "existing",
         "SKU",
         "sku_master",
-        "inventory",
         "cost_elements_master",
-        "batch_extended_costs"
+        "batch_extended_costs",
+        "inventory"
       ],
       "preview": "cur.execute(query, params)"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 914,
+      "line": 899,
       "type": "OTHER",
       "tables": [
         "purchases",
@@ -3210,15 +3171,15 @@
         "existing",
         "SKU",
         "sku_master",
-        "inventory",
         "cost_elements_master",
-        "batch_extended_costs"
+        "batch_extended_costs",
+        "inventory"
       ],
       "preview": "cur.execute(summary_query, params[:-1])  # Exclude limit"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 918,
+      "line": 903,
       "type": "SELECT",
       "tables": [
         "purchases",
@@ -3231,15 +3192,15 @@
         "existing",
         "SKU",
         "sku_master",
-        "inventory",
         "cost_elements_master",
-        "batch_extended_costs"
+        "batch_extended_costs",
+        "inventory"
       ],
       "preview": "cur.execute(\"\"\""
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 972,
+      "line": 957,
       "type": "SELECT",
       "tables": [
         "purchases",
@@ -3252,15 +3213,15 @@
         "existing",
         "SKU",
         "sku_master",
-        "inventory",
         "cost_elements_master",
-        "batch_extended_costs"
+        "batch_extended_costs",
+        "inventory"
       ],
       "preview": "cur.execute(\"\"\""
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 994,
+      "line": 979,
       "type": "SELECT",
       "tables": [
         "purchases",
@@ -3273,93 +3234,40 @@
         "existing",
         "SKU",
         "sku_master",
-        "inventory",
         "cost_elements_master",
-        "batch_extended_costs"
-      ],
-      "preview": "cur.execute(\"\"\""
-    },
-    {
-      "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 28,
-      "type": "SELECT",
-      "tables": [
-        "subcategories_master",
-        "categories_master"
-      ],
-      "preview": "cur.execute(\"\"\""
-    },
-    {
-      "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 82,
-      "type": "SELECT",
-      "tables": [
-        "subcategories_master",
-        "categories_master"
-      ],
-      "preview": "cur.execute(\"\"\""
-    },
-    {
-      "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 104,
-      "type": "SELECT",
-      "tables": [
-        "subcategories_master",
-        "categories_master",
-        "batch"
-      ],
-      "preview": "cur.execute(\"\"\""
-    },
-    {
-      "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 130,
-      "type": "SELECT",
-      "tables": [
-        "subcategories_master",
-        "categories_master",
-        "batch",
+        "batch_extended_costs",
         "inventory"
       ],
       "preview": "cur.execute(\"\"\""
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 143,
+      "line": 29,
       "type": "SELECT",
       "tables": [
         "subcategories_master",
-        "categories_master",
-        "batch",
-        "inventory",
-        "blend_batch_components"
+        "categories_master"
       ],
       "preview": "cur.execute(\"\"\""
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 207,
+      "line": 83,
       "type": "SELECT",
       "tables": [
         "subcategories_master",
-        "categories_master",
-        "batch",
-        "inventory",
-        "blend_batch_components",
-        "blend_batches"
+        "categories_master"
       ],
       "preview": "cur.execute(\"\"\""
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 257,
+      "line": 120,
       "type": "SELECT",
       "tables": [
         "subcategories_master",
         "categories_master",
-        "batch",
         "inventory",
-        "blend_batch_components",
-        "blend_batches",
         "purchases",
         "materials"
       ],
@@ -3367,15 +3275,12 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 355,
+      "line": 218,
       "type": "SELECT",
       "tables": [
         "subcategories_master",
         "categories_master",
-        "batch",
         "inventory",
-        "blend_batch_components",
-        "blend_batches",
         "purchases",
         "materials"
       ],
@@ -3383,15 +3288,12 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 384,
+      "line": 247,
       "type": "SELECT",
       "tables": [
         "subcategories_master",
         "categories_master",
-        "batch",
         "inventory",
-        "blend_batch_components",
-        "blend_batches",
         "purchases",
         "materials"
       ],
@@ -3399,15 +3301,12 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 410,
+      "line": 273,
       "type": "SELECT",
       "tables": [
         "subcategories_master",
         "categories_master",
-        "batch",
         "inventory",
-        "blend_batch_components",
-        "blend_batches",
         "purchases",
         "materials"
       ],
@@ -3415,15 +3314,25 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 458,
+      "line": 329,
+      "type": "SELECT",
+      "tables": [
+        "subcategories_master",
+        "categories_master",
+        "inventory",
+        "purchases",
+        "materials"
+      ],
+      "preview": "cur.execute(\"SELECT closing_stock FROM inventory WHERE inventory_id = %s\","
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/blending.py",
+      "line": 342,
       "type": "OTHER",
       "tables": [
         "subcategories_master",
         "categories_master",
-        "batch",
         "inventory",
-        "blend_batch_components",
-        "blend_batches",
         "purchases",
         "materials"
       ],
@@ -3431,161 +3340,120 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 461,
+      "line": 345,
       "type": "INSERT",
       "tables": [
         "subcategories_master",
         "categories_master",
-        "batch",
         "inventory",
-        "blend_batch_components",
-        "blend_batches",
         "purchases",
-        "materials"
+        "materials",
+        "blend_batches"
       ],
       "preview": "cur.execute(\"\"\""
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 492,
+      "line": 376,
       "type": "INSERT",
       "tables": [
         "subcategories_master",
         "categories_master",
-        "batch",
         "inventory",
-        "blend_batch_components",
-        "blend_batches",
         "purchases",
-        "materials"
+        "materials",
+        "blend_batches",
+        "blend_batch_components"
       ],
       "preview": "cur.execute(\"\"\""
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 513,
+      "line": 398,
       "type": "UPDATE",
       "tables": [
         "subcategories_master",
         "categories_master",
-        "batch",
         "inventory",
-        "blend_batch_components",
-        "blend_batches",
         "purchases",
-        "materials"
+        "materials",
+        "blend_batches",
+        "blend_batch_components"
       ],
       "preview": "cur.execute(\"\"\""
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 533,
-      "type": "UPDATE",
-      "tables": [
-        "subcategories_master",
-        "categories_master",
-        "batch",
-        "inventory",
-        "blend_batch_components",
-        "blend_batches",
-        "purchases",
-        "materials"
-      ],
-      "preview": "cur.execute(\"\"\""
-    },
-    {
-      "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 551,
-      "type": "UPDATE",
-      "tables": [
-        "subcategories_master",
-        "categories_master",
-        "batch",
-        "inventory",
-        "blend_batch_components",
-        "blend_batches",
-        "purchases",
-        "materials"
-      ],
-      "preview": "cur.execute(\"\"\""
-    },
-    {
-      "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 567,
+      "line": 418,
       "type": "INSERT",
       "tables": [
         "subcategories_master",
         "categories_master",
-        "batch",
         "inventory",
-        "blend_batch_components",
-        "blend_batches",
         "purchases",
-        "materials"
+        "materials",
+        "blend_batches",
+        "blend_batch_components"
       ],
       "preview": "cur.execute(\"\"\""
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 623,
+      "line": 483,
       "type": "SELECT",
       "tables": [
         "subcategories_master",
         "categories_master",
-        "batch",
         "inventory",
-        "blend_batch_components",
-        "blend_batches",
         "purchases",
-        "materials"
+        "materials",
+        "blend_batches",
+        "blend_batch_components"
       ],
       "preview": "cur.execute(\"\"\""
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 680,
+      "line": 540,
       "type": "OTHER",
       "tables": [
         "subcategories_master",
         "categories_master",
-        "batch",
         "inventory",
-        "blend_batch_components",
-        "blend_batches",
         "purchases",
-        "materials"
+        "materials",
+        "blend_batches",
+        "blend_batch_components"
       ],
       "preview": "cur.execute(query, params)"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 700,
+      "line": 560,
       "type": "SELECT",
       "tables": [
         "subcategories_master",
         "categories_master",
-        "batch",
         "inventory",
-        "blend_batch_components",
-        "blend_batches",
         "purchases",
-        "materials"
+        "materials",
+        "blend_batches",
+        "blend_batch_components"
       ],
       "preview": "cur.execute(\"\"\""
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 756,
+      "line": 616,
       "type": "OTHER",
       "tables": [
         "subcategories_master",
         "categories_master",
-        "batch",
         "inventory",
-        "blend_batch_components",
-        "blend_batches",
         "purchases",
-        "materials"
+        "materials",
+        "blend_batches",
+        "blend_batch_components"
       ],
       "preview": "cur.execute(summary_query, summary_params)"
     },
@@ -9133,7 +9001,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 80,
+      "line": 82,
       "type": "SELECT",
       "tables": [
         "sku_mrp_history",
@@ -9143,7 +9011,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 129,
+      "line": 131,
       "type": "SELECT",
       "tables": [
         "sku_mrp_history",
@@ -9154,7 +9022,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 195,
+      "line": 197,
       "type": "OTHER",
       "tables": [
         "sku_mrp_history",
@@ -9165,7 +9033,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 203,
+      "line": 205,
       "type": "SELECT",
       "tables": [
         "sku_mrp_history",
@@ -9177,7 +9045,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 220,
+      "line": 222,
       "type": "SELECT",
       "tables": [
         "sku_mrp_history",
@@ -9189,7 +9057,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 233,
+      "line": 235,
       "type": "SELECT",
       "tables": [
         "sku_mrp_history",
@@ -9202,7 +9070,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 266,
+      "line": 268,
       "type": "SELECT",
       "tables": [
         "sku_mrp_history",
@@ -9218,7 +9086,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 292,
+      "line": 294,
       "type": "SELECT",
       "tables": [
         "sku_mrp_history",
@@ -9234,7 +9102,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 324,
+      "line": 326,
       "type": "SELECT",
       "tables": [
         "sku_mrp_history",
@@ -9252,7 +9120,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 395,
+      "line": 409,
       "type": "SELECT",
       "tables": [
         "sku_mrp_history",
@@ -9272,7 +9140,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 442,
+      "line": 456,
       "type": "INSERT",
       "tables": [
         "sku_mrp_history",
@@ -9292,7 +9160,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 477,
+      "line": 491,
       "type": "INSERT",
       "tables": [
         "sku_mrp_history",
@@ -9313,7 +9181,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 503,
+      "line": 517,
       "type": "INSERT",
       "tables": [
         "sku_mrp_history",
@@ -9335,7 +9203,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 529,
+      "line": 549,
       "type": "INSERT",
       "tables": [
         "sku_mrp_history",
@@ -9358,7 +9226,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 547,
+      "line": 567,
       "type": "INSERT",
       "tables": [
         "sku_mrp_history",
@@ -9382,7 +9250,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 688,
+      "line": 721,
       "type": "OTHER",
       "tables": [
         "sku_mrp_history",
@@ -9406,7 +9274,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 847,
+      "line": 880,
       "type": "SELECT",
       "tables": [
         "sku_mrp_history",
@@ -9430,7 +9298,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 888,
+      "line": 921,
       "type": "SELECT",
       "tables": [
         "sku_mrp_history",
@@ -9456,7 +9324,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 920,
+      "line": 953,
       "type": "SELECT",
       "tables": [
         "sku_mrp_history",
@@ -9484,7 +9352,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 954,
+      "line": 987,
       "type": "SELECT",
       "tables": [
         "sku_mrp_history",
@@ -9513,7 +9381,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 1030,
+      "line": 1063,
       "type": "SELECT",
       "tables": [
         "sku_mrp_history",
@@ -9542,7 +9410,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 1163,
+      "line": 1196,
       "type": "SELECT",
       "tables": [
         "sku_mrp_history",
@@ -9571,7 +9439,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 1177,
+      "line": 1210,
       "type": "SELECT",
       "tables": [
         "sku_mrp_history",
@@ -9600,7 +9468,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 1181,
+      "line": 1214,
       "type": "SELECT",
       "tables": [
         "sku_mrp_history",
@@ -9629,7 +9497,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 1221,
+      "line": 1254,
       "type": "SELECT",
       "tables": [
         "sku_mrp_history",
@@ -9658,36 +9526,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 1248,
-      "type": "SELECT",
-      "tables": [
-        "sku_mrp_history",
-        "DESC",
-        "sku_master",
-        "locations_master",
-        "sku_bom_master",
-        "sku_production",
-        "created_at",
-        "CURRENT_DATE",
-        "sku_bom_details",
-        "materials",
-        "cost_elements_master",
-        "package_sizes_master",
-        "sku_cost_overrides",
-        "sku_inventory",
-        "sku_oil_allocation",
-        "sku_material_consumption",
-        "batch",
-        "blend_batches",
-        "purchases",
-        "suppliers",
-        "blend_batch_components"
-      ],
-      "preview": "cur.execute(\"\"\""
-    },
-    {
-      "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 1306,
+      "line": 1297,
       "type": "SELECT",
       "tables": [
         "sku_mrp_history",
@@ -9711,13 +9550,13 @@
         "purchases",
         "suppliers",
         "blend_batch_components",
-        "inventory"
+        "stock_movements"
       ],
       "preview": "cur.execute(\"\"\""
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 1394,
+      "line": 1386,
       "type": "SELECT",
       "tables": [
         "sku_mrp_history",
@@ -9741,50 +9580,21 @@
         "purchases",
         "suppliers",
         "blend_batch_components",
-        "inventory"
+        "stock_movements",
+        "the"
       ],
       "preview": "cur.execute(\"SELECT oil_type FROM sku_master WHERE sku_id = %s\", (sku_id,))"
     },
     {
-      "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 1398,
-      "type": "SELECT",
-      "tables": [
-        "sku_mrp_history",
-        "DESC",
-        "sku_master",
-        "locations_master",
-        "sku_bom_master",
-        "sku_production",
-        "created_at",
-        "CURRENT_DATE",
-        "sku_bom_details",
-        "materials",
-        "cost_elements_master",
-        "package_sizes_master",
-        "sku_cost_overrides",
-        "sku_inventory",
-        "sku_oil_allocation",
-        "sku_material_consumption",
-        "batch",
-        "blend_batches",
-        "purchases",
-        "suppliers",
-        "blend_batch_components",
-        "inventory"
-      ],
-      "preview": "cur.execute(\"\"\""
-    },
-    {
       "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-      "line": 51,
+      "line": 56,
       "type": "SELECT",
       "tables": [],
       "preview": "cur.execute(sql, (kind,) if kind else ())"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-      "line": 56,
+      "line": 61,
       "type": "SELECT",
       "tables": [
         "stock_movements"
@@ -9793,7 +9603,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-      "line": 76,
+      "line": 81,
       "type": "SELECT",
       "tables": [
         "stock_movements",
@@ -9806,7 +9616,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-      "line": 92,
+      "line": 97,
       "type": "SELECT",
       "tables": [
         "stock_movements",
@@ -9822,7 +9632,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-      "line": 114,
+      "line": 119,
       "type": "OTHER",
       "tables": [
         "stock_movements",
@@ -9835,6 +9645,22 @@
         "used_in_packing"
       ],
       "preview": "cur.execute(LOT_LABEL_SQL + \" WHERE l.quantity_left < 0 ORDER BY l.item_kind, l.lot_id\")"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
+      "line": 138,
+      "type": "SELECT",
+      "tables": [
+        "stock_movements",
+        "inventory",
+        "ledger",
+        "kept",
+        "materials",
+        "batch",
+        "blend_batches",
+        "used_in_packing"
+      ],
+      "preview": "cur.execute(\"\"\"SELECT DISTINCT material_id FROM inventory"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/system_config.py",
@@ -11158,6 +10984,128 @@
       "preview": "cur.execute(\"SELECT * FROM cost_corrections WHERE source_table = 'purchases' AND source_id = %s \""
     },
     {
+      "file": "puvi-backend/puvi-backend-main/utils/stock_moves.py",
+      "line": 47,
+      "type": "SELECT",
+      "tables": [
+        "stock_lot_balances"
+      ],
+      "preview": "cur.execute(\"\"\"SELECT quantity_left FROM stock_lot_balances"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/stock_moves.py",
+      "line": 56,
+      "type": "SELECT",
+      "tables": [
+        "stock_lot_balances",
+        "stock_movements"
+      ],
+      "preview": "cur.execute(\"\"\"SELECT COALESCE(SUM(quantity), 0) FROM stock_movements"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/stock_moves.py",
+      "line": 63,
+      "type": "SELECT",
+      "tables": [
+        "stock_lot_balances",
+        "stock_movements",
+        "batch",
+        "blend_batches",
+        "materials"
+      ],
+      "preview": "cur.execute(\"SELECT batch_code FROM batch WHERE batch_id = %s\", (lot_id,))"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/stock_moves.py",
+      "line": 65,
+      "type": "SELECT",
+      "tables": [
+        "stock_lot_balances",
+        "stock_movements",
+        "batch",
+        "blend_batches",
+        "materials"
+      ],
+      "preview": "cur.execute(\"SELECT blend_code FROM blend_batches WHERE blend_id = %s\", (lot_id,))"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/stock_moves.py",
+      "line": 71,
+      "type": "SELECT",
+      "tables": [
+        "stock_lot_balances",
+        "stock_movements",
+        "batch",
+        "blend_batches",
+        "materials"
+      ],
+      "preview": "cur.execute(\"SELECT material_name FROM materials WHERE material_id = %s\", (material_id,))"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/stock_moves.py",
+      "line": 119,
+      "type": "SELECT",
+      "tables": [
+        "stock_lot_balances",
+        "stock_movements",
+        "batch",
+        "blend_batches",
+        "materials",
+        "blend_batch_components"
+      ],
+      "preview": "cur.execute(\"\"\""
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/stock_moves.py",
+      "line": 146,
+      "type": "SELECT",
+      "tables": [
+        "stock_lot_balances",
+        "stock_movements",
+        "batch",
+        "blend_batches",
+        "materials",
+        "blend_batch_components",
+        "inventory"
+      ],
+      "preview": "cur.execute(\"\"\""
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/stock_moves.py",
+      "line": 161,
+      "type": "SELECT",
+      "tables": [
+        "stock_lot_balances",
+        "stock_movements",
+        "batch",
+        "blend_batches",
+        "materials",
+        "blend_batch_components",
+        "inventory",
+        "newest",
+        "pool"
+      ],
+      "preview": "cur.execute(\"\"\""
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/stock_moves.py",
+      "line": 180,
+      "type": "SELECT",
+      "tables": [
+        "stock_lot_balances",
+        "stock_movements",
+        "batch",
+        "blend_batches",
+        "materials",
+        "blend_batch_components",
+        "inventory",
+        "newest",
+        "pool",
+        "COALESCE"
+      ],
+      "preview": "cur.execute(\"\"\""
+    },
+    {
       "file": "puvi-backend/puvi-backend-main/utils/traceability.py",
       "line": 42,
       "type": "INSERT",
@@ -11482,6 +11430,7 @@
         "puvi-backend/puvi-backend-main/modules/system_config.py",
         "puvi-backend/puvi-backend-main/modules/writeoff_analytics.py",
         "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+        "puvi-backend/puvi-backend-main/utils/stock_moves.py",
         "puvi-backend/puvi-backend-main/utils/traceability.py",
         "puvi-backend/puvi-backend-main/app.py"
       ]
@@ -11490,7 +11439,6 @@
       "name": "batch",
       "files": [
         "puvi-backend/puvi-backend-main/modules/batch_production.py",
-        "puvi-backend/puvi-backend-main/modules/blending.py",
         "puvi-backend/puvi-backend-main/modules/cost_management.py",
         "puvi-backend/puvi-backend-main/modules/masters_crud.py",
         "puvi-backend/puvi-backend-main/modules/material_sales.py",
@@ -11501,6 +11449,7 @@
         "puvi-backend/puvi-backend-main/modules/writeoff_analytics.py",
         "puvi-backend/puvi-backend-main/utils/cost_flow.py",
         "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+        "puvi-backend/puvi-backend-main/utils/stock_moves.py",
         "puvi-backend/puvi-backend-main/utils/traceability.py",
         "puvi-backend/puvi-backend-main/app.py"
       ]
@@ -11549,22 +11498,6 @@
       ]
     },
     {
-      "name": "inventory",
-      "files": [
-        "puvi-backend/puvi-backend-main/modules/batch_production.py",
-        "puvi-backend/puvi-backend-main/modules/blending.py",
-        "puvi-backend/puvi-backend-main/modules/masters_crud.py",
-        "puvi-backend/puvi-backend-main/modules/material_writeoff.py",
-        "puvi-backend/puvi-backend-main/modules/opening_balance.py",
-        "puvi-backend/puvi-backend-main/modules/purchase.py",
-        "puvi-backend/puvi-backend-main/modules/sku_production.py",
-        "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-        "puvi-backend/puvi-backend-main/utils/cost_flow.py",
-        "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
-        "puvi-backend/puvi-backend-main/inventory_utils.py"
-      ]
-    },
-    {
       "name": "cost_elements_master",
       "files": [
         "puvi-backend/puvi-backend-main/modules/batch_production.py",
@@ -11581,6 +11514,22 @@
         "puvi-backend/puvi-backend-main/modules/batch_production.py",
         "puvi-backend/puvi-backend-main/modules/cost_management.py",
         "puvi-backend/puvi-backend-main/modules/masters_crud.py"
+      ]
+    },
+    {
+      "name": "inventory",
+      "files": [
+        "puvi-backend/puvi-backend-main/modules/batch_production.py",
+        "puvi-backend/puvi-backend-main/modules/blending.py",
+        "puvi-backend/puvi-backend-main/modules/masters_crud.py",
+        "puvi-backend/puvi-backend-main/modules/material_writeoff.py",
+        "puvi-backend/puvi-backend-main/modules/opening_balance.py",
+        "puvi-backend/puvi-backend-main/modules/purchase.py",
+        "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
+        "puvi-backend/puvi-backend-main/utils/cost_flow.py",
+        "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+        "puvi-backend/puvi-backend-main/utils/stock_moves.py",
+        "puvi-backend/puvi-backend-main/inventory_utils.py"
       ]
     },
     {
@@ -11603,15 +11552,6 @@
       ]
     },
     {
-      "name": "blend_batch_components",
-      "files": [
-        "puvi-backend/puvi-backend-main/modules/blending.py",
-        "puvi-backend/puvi-backend-main/modules/sku_production.py",
-        "puvi-backend/puvi-backend-main/utils/cost_flow.py",
-        "puvi-backend/puvi-backend-main/utils/purchase_corrections.py"
-      ]
-    },
-    {
       "name": "blend_batches",
       "files": [
         "puvi-backend/puvi-backend-main/modules/blending.py",
@@ -11619,7 +11559,18 @@
         "puvi-backend/puvi-backend-main/modules/sku_production.py",
         "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
         "puvi-backend/puvi-backend-main/utils/cost_flow.py",
-        "puvi-backend/puvi-backend-main/utils/purchase_corrections.py"
+        "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+        "puvi-backend/puvi-backend-main/utils/stock_moves.py"
+      ]
+    },
+    {
+      "name": "blend_batch_components",
+      "files": [
+        "puvi-backend/puvi-backend-main/modules/blending.py",
+        "puvi-backend/puvi-backend-main/modules/sku_production.py",
+        "puvi-backend/puvi-backend-main/utils/cost_flow.py",
+        "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+        "puvi-backend/puvi-backend-main/utils/stock_moves.py"
       ]
     },
     {
@@ -11940,8 +11891,16 @@
     {
       "name": "stock_movements",
       "files": [
+        "puvi-backend/puvi-backend-main/modules/sku_production.py",
         "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-        "puvi-backend/puvi-backend-main/utils/cost_flow.py"
+        "puvi-backend/puvi-backend-main/utils/cost_flow.py",
+        "puvi-backend/puvi-backend-main/utils/stock_moves.py"
+      ]
+    },
+    {
+      "name": "the",
+      "files": [
+        "puvi-backend/puvi-backend-main/modules/sku_production.py"
       ]
     },
     {
@@ -12029,13 +11988,32 @@
       "name": "stock_lot_balances",
       "files": [
         "puvi-backend/puvi-backend-main/utils/cost_flow.py",
-        "puvi-backend/puvi-backend-main/utils/purchase_corrections.py"
+        "puvi-backend/puvi-backend-main/utils/purchase_corrections.py",
+        "puvi-backend/puvi-backend-main/utils/stock_moves.py"
       ]
     },
     {
       "name": "this",
       "files": [
         "puvi-backend/puvi-backend-main/utils/expiry_utils.py"
+      ]
+    },
+    {
+      "name": "newest",
+      "files": [
+        "puvi-backend/puvi-backend-main/utils/stock_moves.py"
+      ]
+    },
+    {
+      "name": "pool",
+      "files": [
+        "puvi-backend/puvi-backend-main/utils/stock_moves.py"
+      ]
+    },
+    {
+      "name": "COALESCE",
+      "files": [
+        "puvi-backend/puvi-backend-main/utils/stock_moves.py"
       ]
     },
     {
@@ -15371,22 +15349,6 @@
       "isAsync": false
     },
     {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 76,
-      "name": "handleRateChange",
-      "params": "e",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 83,
-      "name": "getCategoryClass",
-      "params": "",
-      "type": "arrow",
-      "isAsync": false
-    },
-    {
       "file": "puvi-frontend/puvi-frontend-main/src/components/Masters/MasterForm.jsx",
       "line": 13,
       "name": "apiCall",
@@ -16011,6 +15973,22 @@
       "isAsync": true
     },
     {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 76,
+      "name": "handleRateChange",
+      "params": "e",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 83,
+      "name": "getCategoryClass",
+      "params": "",
+      "type": "arrow",
+      "isAsync": false
+    },
+    {
       "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
       "line": 11,
       "name": "apiCall",
@@ -16332,7 +16310,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 20,
+      "line": 21,
       "name": "get_seeds_for_batch",
       "params": "",
       "type": "python",
@@ -16340,7 +16318,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 89,
+      "line": 90,
       "name": "get_cost_elements_for_batch",
       "params": "",
       "type": "python",
@@ -16348,7 +16326,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 198,
+      "line": 199,
       "name": "get_oil_cake_rates",
       "params": "",
       "type": "python",
@@ -16356,7 +16334,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 343,
+      "line": 344,
       "name": "get_oil_types",
       "params": "",
       "type": "python",
@@ -16364,7 +16342,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 402,
+      "line": 403,
       "name": "add_batch",
       "params": "",
       "type": "python",
@@ -16372,7 +16350,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 805,
+      "line": 790,
       "name": "get_batch_history",
       "params": "",
       "type": "python",
@@ -16380,7 +16358,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 965,
+      "line": 950,
       "name": "get_batch_details",
       "params": "batch_id",
       "type": "python",
@@ -16388,7 +16366,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 20,
+      "line": 21,
       "name": "get_oil_types_for_blending",
       "params": "",
       "type": "python",
@@ -16396,7 +16374,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 69,
+      "line": 70,
       "name": "get_batches_for_oil_type",
       "params": "",
       "type": "python",
@@ -16404,7 +16382,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 313,
+      "line": 176,
       "name": "create_blend",
       "params": "",
       "type": "python",
@@ -16412,7 +16390,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 607,
+      "line": 467,
       "name": "get_blend_history",
       "params": "",
       "type": "python",
@@ -17748,7 +17726,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 32,
+      "line": 34,
       "name": "extract_variety_code_from_oil_source",
       "params": "oil_traceable_code",
       "type": "python",
@@ -17756,7 +17734,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 74,
+      "line": 76,
       "name": "get_mrp_history",
       "params": "sku_id",
       "type": "python",
@@ -17764,7 +17742,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 121,
+      "line": 123,
       "name": "get_current_mrp",
       "params": "sku_id",
       "type": "python",
@@ -17772,7 +17750,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 170,
+      "line": 172,
       "name": "create_sku_production",
       "params": "",
       "type": "python",
@@ -17780,7 +17758,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 616,
+      "line": 649,
       "name": "get_production_history",
       "params": "",
       "type": "python",
@@ -17788,7 +17766,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 747,
+      "line": 780,
       "name": "get_expiry_alerts",
       "params": "",
       "type": "python",
@@ -17796,7 +17774,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 777,
+      "line": 810,
       "name": "get_expiry_summary",
       "params": "",
       "type": "python",
@@ -17804,7 +17782,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 805,
+      "line": 838,
       "name": "get_fefo_allocation_for_sku",
       "params": "sku_id",
       "type": "python",
@@ -17812,7 +17790,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 840,
+      "line": 873,
       "name": "get_production_summary_report",
       "params": "production_id",
       "type": "python",
@@ -17820,7 +17798,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 1138,
+      "line": 1171,
       "name": "create_production_plan",
       "params": "",
       "type": "python",
@@ -17828,7 +17806,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 1382,
+      "line": 1374,
       "name": "allocate_oil_for_production",
       "params": "",
       "type": "python",
@@ -17836,7 +17814,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-      "line": 19,
+      "line": 24,
       "name": "_f",
       "params": "v",
       "type": "python",
@@ -17844,7 +17822,7 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-      "line": 44,
+      "line": 49,
       "name": "stock_lots",
       "params": "",
       "type": "python",
@@ -17852,8 +17830,16 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-      "line": 72,
+      "line": 77,
       "name": "stock_reconcile",
+      "params": "",
+      "type": "python",
+      "isRoute": true
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
+      "line": 134,
+      "name": "stock_sync",
       "params": "",
       "type": "python",
       "isRoute": true
@@ -18463,6 +18449,102 @@
       "line": 346,
       "name": "entry_view",
       "params": "cur, purchase_id, is_admin=False, now=None",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/stock_moves.py",
+      "line": 36,
+      "name": "_d",
+      "params": "v",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/stock_moves.py",
+      "line": 40,
+      "name": "oil_lot_table",
+      "params": "source_type",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/stock_moves.py",
+      "line": 46,
+      "name": "oil_lot_left",
+      "params": "cur, lot_table, lot_id",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/stock_moves.py",
+      "line": 54,
+      "name": "material_left",
+      "params": "cur, material_id",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/stock_moves.py",
+      "line": 61,
+      "name": "_lot_label",
+      "params": "cur, lot_table, lot_id",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/stock_moves.py",
+      "line": 70,
+      "name": "_material_label",
+      "params": "cur, material_id",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/stock_moves.py",
+      "line": 76,
+      "name": "check_oil",
+      "params": "cur, needs",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/stock_moves.py",
+      "line": 95,
+      "name": "check_materials",
+      "params": "cur, needs",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/stock_moves.py",
+      "line": 110,
+      "name": "require",
+      "params": "shortfalls",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/stock_moves.py",
+      "line": 115,
+      "name": "oil_sources",
+      "params": "cur, oil_type",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/stock_moves.py",
+      "line": 143,
+      "name": "sync_material",
+      "params": "cur, material_id, used=None, day=None",
+      "type": "python",
+      "isRoute": false
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/utils/stock_moves.py",
+      "line": 156,
+      "name": "sync_bulk_oil",
+      "params": "cur, day=None",
       "type": "python",
       "isRoute": false
     },
@@ -23579,46 +23661,6 @@
       "hook": "useEffect"
     },
     {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 46,
-      "type": "useState",
-      "name": "localOverrideRate",
-      "setter": "setLocalOverrideRate",
-      "initial": null
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 46,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 47,
-      "type": "useState",
-      "name": "showOverrideWarning",
-      "setter": "setShowOverrideWarning",
-      "initial": null
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 47,
-      "type": "useState",
-      "hook": "useState"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 61,
-      "type": "useEffect",
-      "hook": "useEffect"
-    },
-    {
-      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
-      "line": 71,
-      "type": "useEffect",
-      "hook": "useEffect"
-    },
-    {
       "file": "puvi-frontend/puvi-frontend-main/src/components/Masters/MasterForm.jsx",
       "line": 304,
       "type": "useState",
@@ -24325,6 +24367,46 @@
       "hook": "useEffect"
     },
     {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 46,
+      "type": "useState",
+      "name": "localOverrideRate",
+      "setter": "setLocalOverrideRate",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 46,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 47,
+      "type": "useState",
+      "name": "showOverrideWarning",
+      "setter": "setShowOverrideWarning",
+      "initial": null
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 47,
+      "type": "useState",
+      "hook": "useState"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 61,
+      "type": "useEffect",
+      "hook": "useEffect"
+    },
+    {
+      "file": "puvi-frontend/puvi-frontend-main/src/components/CostManagement/CostElementRow.js",
+      "line": 71,
+      "type": "useEffect",
+      "hook": "useEffect"
+    },
+    {
       "file": "puvi-frontend/puvi-frontend-main/src/components/OpeningBalance/OpeningBalanceEntry.jsx",
       "line": 36,
       "type": "useState",
@@ -24708,49 +24790,49 @@
         "method": "GET",
         "path": "/api/seeds_for_batch",
         "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-        "line": 19,
+        "line": 20,
         "function": "get_seeds_for_batch"
       },
       {
         "method": "GET",
         "path": "/api/cost_elements_for_batch",
         "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-        "line": 88,
+        "line": 89,
         "function": "get_cost_elements_for_batch"
       },
       {
         "method": "GET",
         "path": "/api/oil_cake_rates",
         "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-        "line": 197,
+        "line": 198,
         "function": "get_oil_cake_rates"
       },
       {
         "method": "GET",
         "path": "/api/oil_types",
         "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-        "line": 342,
+        "line": 343,
         "function": "get_oil_types"
       },
       {
         "method": "POST",
         "path": "/api/add_batch",
         "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-        "line": 401,
+        "line": 402,
         "function": "add_batch"
       },
       {
         "method": "GET",
         "path": "/api/batch_history",
         "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-        "line": 804,
+        "line": 789,
         "function": "get_batch_history"
       },
       {
         "method": "GET",
         "path": "/api/batch/<int:batch_id>",
         "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-        "line": 964,
+        "line": 949,
         "function": "get_batch_details"
       }
     ],
@@ -24759,28 +24841,28 @@
         "method": "GET",
         "path": "/api/oil_types_for_blending",
         "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-        "line": 19,
+        "line": 20,
         "function": "get_oil_types_for_blending"
       },
       {
         "method": "GET",
         "path": "/api/batches_for_oil_type",
         "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-        "line": 68,
+        "line": 69,
         "function": "get_batches_for_oil_type"
       },
       {
         "method": "POST",
         "path": "/api/create_blend",
         "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-        "line": 312,
+        "line": 175,
         "function": "create_blend"
       },
       {
         "method": "GET",
         "path": "/api/blend_history",
         "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-        "line": 606,
+        "line": 466,
         "function": "get_blend_history"
       }
     ],
@@ -25695,70 +25777,70 @@
         "method": "GET",
         "path": "/api/sku/mrp-history/<int:sku_id>",
         "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-        "line": 73,
+        "line": 75,
         "function": "get_mrp_history"
       },
       {
         "method": "GET",
         "path": "/api/sku/current-mrp/<int:sku_id>",
         "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-        "line": 120,
+        "line": 122,
         "function": "get_current_mrp"
       },
       {
         "method": "POST",
         "path": "/api/sku/production",
         "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-        "line": 169,
+        "line": 171,
         "function": "create_sku_production"
       },
       {
         "method": "GET",
         "path": "/api/sku/production/history",
         "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-        "line": 615,
+        "line": 648,
         "function": "get_production_history"
       },
       {
         "method": "GET",
         "path": "/api/sku/expiry-alerts",
         "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-        "line": 746,
+        "line": 779,
         "function": "get_expiry_alerts"
       },
       {
         "method": "GET",
         "path": "/api/sku/expiry-summary",
         "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-        "line": 776,
+        "line": 809,
         "function": "get_expiry_summary"
       },
       {
         "method": "POST",
         "path": "/api/sku/fefo-allocation/<int:sku_id>",
         "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-        "line": 804,
+        "line": 837,
         "function": "get_fefo_allocation_for_sku"
       },
       {
         "method": "GET",
         "path": "/api/sku/production-summary/<int:production_id>",
         "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-        "line": 839,
+        "line": 872,
         "function": "get_production_summary_report"
       },
       {
         "method": "POST",
         "path": "/api/sku/production/plan",
         "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-        "line": 1137,
+        "line": 1170,
         "function": "create_production_plan"
       },
       {
         "method": "POST",
         "path": "/api/sku/production/allocate-oil",
         "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-        "line": 1381,
+        "line": 1373,
         "function": "allocate_oil_for_production"
       }
     ],
@@ -25767,15 +25849,22 @@
         "method": "GET",
         "path": "/api/stock/lots",
         "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-        "line": 43,
+        "line": 48,
         "function": "stock_lots"
       },
       {
         "method": "GET",
         "path": "/api/stock/reconcile",
         "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-        "line": 71,
+        "line": 76,
         "function": "stock_reconcile"
+      },
+      {
+        "method": "POST",
+        "path": "/api/stock/sync",
+        "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
+        "line": 133,
+        "function": "stock_sync"
       }
     ],
     "system_config_bp": [
@@ -27967,169 +28056,183 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 25,
+      "line": 26,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 82,
+      "line": 83,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 97,
+      "line": 98,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 190,
+      "line": 191,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 203,
+      "line": 204,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 205,
+      "line": 206,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 225,
+      "line": 226,
       "type": "except",
       "exception": "generic",
       "code": "except:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 336,
+      "line": 337,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 348,
+      "line": 349,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 390,
+      "line": 391,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 407,
+      "line": 408,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 487,
+      "line": 488,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 494,
+      "line": 495,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 794,
+      "line": 779,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 810,
+      "line": 795,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 958,
+      "line": 943,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 970,
+      "line": 955,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/batch_production.py",
-      "line": 1019,
-      "type": "except",
-      "exception": "Exception",
-      "code": "except Exception as e:"
-    },
-    {
-      "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 25,
-      "type": "try-catch",
-      "code": "try:"
-    },
-    {
-      "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 62,
+      "line": 1004,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 74,
+      "line": 26,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 306,
+      "line": 63,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 318,
+      "line": 75,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 597,
+      "line": 169,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 612,
+      "line": 181,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/blending.py",
-      "line": 770,
+      "line": 451,
+      "type": "except",
+      "exception": "StockShort",
+      "code": "except StockShort as e:"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/blending.py",
+      "line": 454,
+      "type": "except",
+      "exception": "ValueError",
+      "code": "except ValueError as e:"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/blending.py",
+      "line": 457,
+      "type": "except",
+      "exception": "Exception",
+      "code": "except Exception as e:"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/blending.py",
+      "line": 472,
+      "type": "try-catch",
+      "code": "try:"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/blending.py",
+      "line": 630,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
@@ -29991,156 +30094,183 @@
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 79,
+      "line": 81,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 114,
+      "line": 116,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 126,
+      "line": 128,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 159,
+      "line": 161,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 175,
+      "line": 177,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 602,
+      "line": 629,
+      "type": "except",
+      "exception": "StockShort",
+      "code": "except StockShort as e:"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
+      "line": 632,
+      "type": "except",
+      "exception": "ValueError",
+      "code": "except ValueError as e:"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
+      "line": 635,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 621,
+      "line": 654,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 736,
+      "line": 769,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 752,
+      "line": 785,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 770,
+      "line": 803,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 782,
+      "line": 815,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 798,
+      "line": 831,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 810,
+      "line": 843,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 829,
+      "line": 862,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 845,
+      "line": 878,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 1127,
+      "line": 1160,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 1143,
+      "line": 1176,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 1371,
+      "line": 1363,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 1387,
+      "line": 1379,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/sku_production.py",
-      "line": 1487,
+      "line": 1431,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-      "line": 48,
+      "line": 53,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-      "line": 65,
+      "line": 70,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-      "line": 75,
+      "line": 80,
       "type": "try-catch",
       "code": "try:"
     },
     {
       "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
-      "line": 122,
+      "line": 127,
+      "type": "except",
+      "exception": "Exception",
+      "code": "except Exception as e:"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
+      "line": 137,
+      "type": "try-catch",
+      "code": "try:"
+    },
+    {
+      "file": "puvi-backend/puvi-backend-main/modules/stock_ledger.py",
+      "line": 147,
       "type": "except",
       "exception": "Exception",
       "code": "except Exception as e:"
@@ -30732,19 +30862,19 @@
   ],
   "lineNumbers": {},
   "summary": {
-    "totalFiles": 77,
+    "totalFiles": 78,
     "jsFiles": 45,
-    "pyFiles": 32,
+    "pyFiles": 33,
     "components": 55,
-    "routes": 168,
+    "routes": 169,
     "exports": 45,
     "imports": 69,
     "hardcodedValues": 26,
-    "databaseQueries": 589,
-    "databaseTables": 80,
-    "functions": 838,
+    "databaseQueries": 590,
+    "databaseTables": 84,
+    "functions": 851,
     "stateHooks": 856,
     "missingEndpoints": 1,
-    "errorHandlers": 768
+    "errorHandlers": 774
   }
 }

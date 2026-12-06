@@ -1,5 +1,5 @@
 # Feature Pack: OPENING-BALANCE
-Generated: 2026-12-06T00:10:43.398Z
+Generated: 2026-12-06T00:54:11.756Z
 Routes: 8 | Tables: 11 | Files: 1
 
 ## Table of Contents
@@ -33,8 +33,8 @@ POST   /api/opening_balance/import
 ## Database Dependencies
 | Table | Shared With | Risk | Impact |
 |-------|-------------|------|--------|
-| batch | batch-production, blending, cost-management | 🔴 HIGH | Changes affect 10 other modules |
-| inventory | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 8 other modules |
+| batch | batch-production, cost-management, masters-crud | 🔴 HIGH | Changes affect 9 other modules |
+| inventory | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 7 other modules |
 | masters_audit_log | masters-common, sku-management | 🟡 MEDIUM | Changes affect 2 other modules |
 | material_writeoffs | material-writeoff, writeoff-analytics | 🟡 MEDIUM | Changes affect 2 other modules |
 | materials | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 10 other modules |
@@ -53,7 +53,7 @@ POST   /api/opening_balance/import
   - Shared with: batch-production, blending, masters-crud, material-writeoff, purchase, sku-production, stock-ledger, system-config, writeoff-analytics, unknown
   - Impact: Changes will cascade to these modules
 - **inventory** (HIGH RISK)
-  - Shared with: batch-production, blending, masters-crud, material-writeoff, purchase, sku-production, stock-ledger, unknown
+  - Shared with: batch-production, blending, masters-crud, material-writeoff, purchase, stock-ledger, unknown
   - Impact: Changes will cascade to these modules
 - **suppliers** (HIGH RISK)
   - Shared with: purchase, sku-production, system-config, unknown

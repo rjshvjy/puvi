@@ -1,5 +1,5 @@
 # Feature Pack: SYSTEM-INFO
-Generated: 2026-12-06T00:10:43.400Z
+Generated: 2026-12-06T00:54:11.758Z
 Routes: 1 | Tables: 10 | Files: 1
 
 ## Table of Contents
@@ -19,7 +19,7 @@ GET    /api/system_info
 ## Database Dependencies
 | Table | Shared With | Risk | Impact |
 |-------|-------------|------|--------|
-| batch | batch-production, blending, cost-management | 🔴 HIGH | Changes affect 11 other modules |
+| batch | batch-production, cost-management, masters-crud | 🔴 HIGH | Changes affect 10 other modules |
 | customers | customers, locations, sku-outbound | 🔴 HIGH | Changes affect 4 other modules |
 | locations_master | locations, sku-outbound, sku-production | 🔴 HIGH | Changes affect 4 other modules |
 | materials | batch-production, blending, masters-crud | 🔴 HIGH | Changes affect 11 other modules |

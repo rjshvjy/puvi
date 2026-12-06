@@ -1,5 +1,5 @@
 # Feature Pack: MATERIAL-SALES-HISTORY
-Generated: 2026-12-06T00:10:43.395Z
+Generated: 2026-12-06T00:54:11.753Z
 Routes: 1 | Tables: 5 | Files: 1
 
 ## Table of Contents
@@ -19,7 +19,7 @@ GET    /api/material_sales_history
 ## Database Dependencies
 | Table | Shared With | Risk | Impact |
 |-------|-------------|------|--------|
-| batch | batch-production, blending, cost-management | 🔴 HIGH | Changes affect 11 other modules |
+| batch | batch-production, cost-management, masters-crud | 🔴 HIGH | Changes affect 10 other modules |
 | batches | material-sales | 🟡 MEDIUM | Changes affect 1 other modules |
 | oil_cake_inventory | batch-production, material-sales, material-writeoff | 🔴 HIGH | Changes affect 3 other modules |
 | oil_cake_sale_allocations | material-sales | 🟡 MEDIUM | Changes affect 1 other modules |
