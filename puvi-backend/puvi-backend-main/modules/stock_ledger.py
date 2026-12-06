@@ -31,8 +31,11 @@ LOT_LABEL_SQL = """
              WHEN 'blend' THEN (SELECT blend_code FROM blend_batches WHERE blend_id = l.lot_id)
              WHEN 'sku_production' THEN (SELECT production_code FROM sku_production WHERE production_id = l.lot_id)
            END AS lot_code,
-           COALESCE((SELECT material_name FROM materials WHERE material_id = l.material_id),
-                    (SELECT sku_code FROM sku_master WHERE sku_id = l.sku_id), l.oil_type) AS item_name
+           CASE l.item_kind
+             WHEN 'material' THEN (SELECT material_name FROM materials WHERE material_id = l.material_id)
+             WHEN 'sku' THEN (SELECT sku_code FROM sku_master WHERE sku_id = l.sku_id)
+             ELSE l.oil_type
+           END AS item_name
     FROM stock_lot_balances l
 """
 

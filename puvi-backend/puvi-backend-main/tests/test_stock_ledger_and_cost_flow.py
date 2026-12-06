@@ -163,6 +163,7 @@ def test_stock_endpoints(client, db):
     assert res.status_code == 200 and body["success"], body
     lot = next(l for l in body["data"] if l["lot_table"] == "batch" and l["lot_id"] == c["batch_id"])
     assert lot["lot_code"] == "FLOW-B1" and lot["quantity_left"] == 10
+    assert lot["item_name"] == "Groundnut"  # an oil lot is named by its oil, not the bottles it went into
     assert {u["type"] for u in lot["uses"]} == {"blend_component", "packing_oil"}
     res = client.get("/api/stock/reconcile")
     body = res.get_json()
