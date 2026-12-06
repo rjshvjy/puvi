@@ -3,6 +3,7 @@
 // Opened by clicking a purchase in Purchase History (drill-down).
 import React, { useCallback, useEffect, useState } from 'react';
 import './PurchaseEntry.css';
+import { useAuth } from '../../auth/AuthContext';
 
 const API = 'https://puvi-backend.onrender.com';
 const USER_KEY = 'puvi_correction_user';
@@ -69,6 +70,9 @@ const PurchaseEntry = ({ purchaseId, onBack, onOpen, initialNotice }) => {
   const [draft, setDraft] = useState(null);
   const [category, setCategory] = useState('');
   const [reason, setReason] = useState('');
+  // Signed in: the server knows who you are and what your role allows.
+  // Not signed in (sign-in switched off): type a name, tick admin, as before.
+  const { user: signedIn } = useAuth();
   const [user, setUser] = useState(() => localStorage.getItem(USER_KEY) || '');
   const [asAdmin, setAsAdmin] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -107,8 +111,8 @@ const PurchaseEntry = ({ purchaseId, onBack, onOpen, initialNotice }) => {
 
   const submit = async () => {
     if (!reason.trim()) { setError('Please write a reason for the correction.'); return; }
-    if (!user.trim()) { setError('Please enter your name.'); return; }
-    localStorage.setItem(USER_KEY, user.trim());
+    if (!signedIn && !user.trim()) { setError('Please enter your name.'); return; }
+    if (!signedIn) localStorage.setItem(USER_KEY, user.trim());
     const p = entry.purchase;
     const payload = {
       action: action === 'correct' ? 'reverse' : action,
@@ -228,7 +232,7 @@ const PurchaseEntry = ({ purchaseId, onBack, onOpen, initialNotice }) => {
         <div className="form-card">
           <h3 className="section-title">Corrections</h3>
           {policy.warning && <div className="pe-alert pe-alert-warn">{policy.warning}</div>}
-          {policy.needs_admin && (
+          {policy.needs_admin && !signedIn && (
             <label className="pe-admin">
               <input type="checkbox" checked={asAdmin} onChange={(e) => { setAsAdmin(e.target.checked); load(e.target.checked); }} />
               I am acting as admin
@@ -296,7 +300,9 @@ const PurchaseEntry = ({ purchaseId, onBack, onOpen, initialNotice }) => {
                 {categories.map((c) => <option key={c.code} value={c.code}>{c.label}</option>)}
               </select>
             </label>
-            <label>Your name<input value={user} onChange={(e) => setUser(e.target.value)} /></label>
+            {signedIn
+              ? <label>Recorded as<input value={signedIn.name} readOnly /></label>
+              : <label>Your name<input value={user} onChange={(e) => setUser(e.target.value)} /></label>}
           </div>
           <label className="pe-reason">Reason (required)
             <textarea rows={2} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="What was wrong, and what the paper says" />

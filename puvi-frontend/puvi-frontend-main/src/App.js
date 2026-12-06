@@ -20,8 +20,11 @@ import OilConfigurationDashboard from './components/Masters/OilConfigurationDash
 import CustomerManager from './modules/MasterData/CustomerManager';
 import LocationsManager from './modules/MasterData/LocationsManager';
 import TransactionManager from './modules/TransactionManager';
+import Users from './modules/Users';
+import { useAuth, ROLE_LABELS } from './auth/AuthContext';
 
 function App() {
+  const { user, authRequired, signOut, signIn } = useAuth();
   // State Management
   const [activeModule, setActiveModule] = useState('dashboard');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -79,7 +82,8 @@ function App() {
     {
       section: 'ADMINISTRATION',
       items: [
-        { id: 'transactionManager', label: 'Transaction Manager', icon: '🔧', badge: 'NEW' }
+        { id: 'transactionManager', label: 'Transaction Manager', icon: '🔧', badge: 'NEW' },
+        ...(user && user.role === 'admin' ? [{ id: 'users', label: 'Users', icon: '🔑', badge: null }] : [])
       ]
     }
   ];
@@ -168,7 +172,8 @@ function App() {
       locations: 'Location Management',
       masters: 'Master Data Management',
       oilConfig: 'Oil Configuration Manager',
-      transactionManager: 'Transaction Management Console'
+      transactionManager: 'Transaction Management Console',
+      users: 'Users'
     };
     return titles[activeModule] || 'Dashboard';
   };
@@ -190,7 +195,8 @@ function App() {
       locations: 'Manage warehouses, factories, and third-party locations',
       masters: 'Configure suppliers, materials, and system settings',
       oilConfig: 'Manage oil type mappings for production chain',
-      transactionManager: 'Centralized edit and delete operations with complete audit trail'
+      transactionManager: 'Centralized edit and delete operations with complete audit trail',
+      users: 'Who can sign in, and what each person may do'
     };
     return subtitles[activeModule] || '';
   };
@@ -226,6 +232,8 @@ function App() {
         return <OilConfigurationDashboard />;
       case 'transactionManager':
         return <TransactionManager />;
+      case 'users':
+        return <Users />;
       case 'dashboard':
       default:
         return <DashboardContent stats={systemStats} onNavigate={setActiveModule} onRefresh={fetchSystemStats} />;
@@ -276,8 +284,8 @@ function App() {
         <div className="sidebar-footer">
           <div className="user-avatar">👤</div>
           <div className="user-info">
-            <div className="user-name">User</div>
-            <div className="user-role">Operator</div>
+            <div className="user-name">{user ? user.name : "Not signed in"}</div>
+            <div className="user-role">{user ? (ROLE_LABELS[user.role] || user.role) : ""}</div>
           </div>
         </div>
       </aside>
@@ -292,6 +300,15 @@ function App() {
               <p className="header-subtitle">{getModuleSubtitle()}</p>
             </div>
             <div className="header-actions">
+              {user ? (
+                <div className="user-chip">
+                  <span>{user.name}</span>
+                  <span className="role">{ROLE_LABELS[user.role] || user.role}</span>
+                  <button onClick={signOut}>Sign out</button>
+                </div>
+              ) : !authRequired && (
+                <div className="user-chip"><button onClick={signIn}>Sign in</button></div>
+              )}
               {/* Mobile menu toggle */}
               <button 
                 className="header-button mobile-menu-toggle"

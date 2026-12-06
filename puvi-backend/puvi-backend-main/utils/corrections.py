@@ -234,15 +234,15 @@ def hard_lock_day(cur):
 
 
 def _entry_facts(cur, table, row_id):
-    """(record_status, business day number, created_at) for a row."""
+    """(record_status, business day number, created_at, created_by) for a row."""
     pk = _pk(table)
     if table in PARENT:
         parent, fk = PARENT[table]
-        cur.execute(f'''SELECT c.record_status, p."{DATE_COLUMNS[parent]}", p.created_at
+        cur.execute(f'''SELECT c.record_status, p."{DATE_COLUMNS[parent]}", p.created_at, p.created_by
                         FROM public."{table}" c JOIN public."{parent}" p ON p."{fk}" = c."{fk}"
                         WHERE c."{pk}" = %s''', (row_id,))
     else:
-        cur.execute(f'''SELECT record_status, "{DATE_COLUMNS[table]}", created_at
+        cur.execute(f'''SELECT record_status, "{DATE_COLUMNS[table]}", created_at, created_by
                         FROM public."{table}" WHERE "{pk}" = %s''', (row_id,))
     row = cur.fetchone()
     if row is None:
@@ -255,16 +255,24 @@ def _period(day_number):
     return f"{d.year:04d}-{d.month:02d}"
 
 
-def correction_policy(cur, table, row_id, is_admin=False, now=None):
+def correction_policy(cur, table, row_id, is_admin=False, now=None, role=None, user=None):
     """
     What may be done to this entry right now.
+
+    role/user: the signed-in person's role and email. With a role, its powers
+    apply: a viewer corrects nothing; an operator may only edit their own entry
+    within the edit window; an accountant may also reverse and cancel; only an
+    admin may touch a GST-filed month. Without a role (sign-in switched off)
+    is_admin decides, as before.
 
     Returns {'edit', 'reverse', 'cancel': bool, 'needs_admin': bool,
              'warning': str|None, 'blocked': str|None}.
     """
     _pk(table)
     now = now or datetime.now()
-    status, day, created_at = _entry_facts(cur, table, row_id)
+    status, day, created_at, created_by = _entry_facts(cur, table, row_id)
+    if role is not None:
+        is_admin = role == 'admin'
     result = {'edit': False, 'reverse': False, 'cancel': False,
               'needs_admin': False, 'warning': None, 'blocked': None}
 
@@ -294,6 +302,20 @@ def correction_policy(cur, table, row_id, is_admin=False, now=None):
     result['edit'] = in_window
     result['reverse'] = True
     result['cancel'] = True
+
+    if role is not None:
+        own = bool(user) and (created_by or '').strip().lower() == user.strip().lower()
+        if role == 'viewer':
+            result.update(edit=False, reverse=False, cancel=False,
+                          blocked="Your role can view entries but not correct them.")
+        elif role in ('operator', 'accountant'):
+            result['edit'] = in_window and own
+            if role == 'operator':
+                result['reverse'] = result['cancel'] = False
+                if not result['edit']:
+                    result['blocked'] = ("You can edit only your own entries, within the first "
+                                         f"{edit_window_hours(cur)} hours. Ask an accountant or "
+                                         "admin to correct this one.")
     return result
 
 
@@ -348,13 +370,14 @@ def _reverse_and_replace(cur, table, row_id, changes, negate):
     return mirror_id, new_id
 
 
-def edit_entry(cur, table, row_id, changes, negate, category, reason, user, is_admin=False, now=None):
+def edit_entry(cur, table, row_id, changes, negate, category, reason, user, is_admin=False, now=None,
+               role=None):
     """
     The user's edit within the edit window: a reversal plus a new entry
     carrying `changes`. Returns {'reversal_id', 'new_id'}.
     """
     validate_reason(cur, category, reason)
-    _require(correction_policy(cur, table, row_id, is_admin, now), 'edit')
+    _require(correction_policy(cur, table, row_id, is_admin, now, role, user), 'edit')
     before = _snapshot(cur, table, row_id)
     mirror_id, new_id = _reverse_and_replace(cur, table, row_id, changes, negate)
     log_correction(cur, table, row_id, 'EDIT', category, reason, user,
@@ -363,13 +386,13 @@ def edit_entry(cur, table, row_id, changes, negate, category, reason, user, is_a
 
 
 def reverse_entry(cur, table, row_id, negate, category, reason, user,
-                  changes=None, is_admin=False, now=None):
+                  changes=None, is_admin=False, now=None, role=None):
     """
     Explicit reverse after the edit window, optionally with a corrected
     replacement entry. Returns {'reversal_id', 'new_id' (or None)}.
     """
     validate_reason(cur, category, reason)
-    _require(correction_policy(cur, table, row_id, is_admin, now), 'reverse')
+    _require(correction_policy(cur, table, row_id, is_admin, now, role, user), 'reverse')
     before = _snapshot(cur, table, row_id)
     mirror_id, new_id = _reverse_and_replace(cur, table, row_id, changes, negate)
     log_correction(cur, table, row_id, 'REVERSE', category, reason, user,
@@ -377,12 +400,12 @@ def reverse_entry(cur, table, row_id, negate, category, reason, user,
     return {'reversal_id': mirror_id, 'new_id': new_id}
 
 
-def cancel_entry(cur, table, row_id, category, reason, user, is_admin=False, now=None):
+def cancel_entry(cur, table, row_id, category, reason, user, is_admin=False, now=None, role=None):
     """Cancel a duplicate or an entry that never happened. The row is kept."""
     if category not in CANCEL_CATEGORIES:
         raise CorrectionError("Cancel is only for a duplicate entry or one that did not happen; "
                               "use Edit or Reverse for anything else")
     validate_reason(cur, category, reason)
-    _require(correction_policy(cur, table, row_id, is_admin, now), 'cancel')
+    _require(correction_policy(cur, table, row_id, is_admin, now, role, user), 'cancel')
     cancel_row(cur, table, row_id)
     log_correction(cur, table, row_id, 'CANCEL', category, reason, user)

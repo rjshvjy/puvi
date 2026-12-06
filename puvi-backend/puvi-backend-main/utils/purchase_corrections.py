@@ -265,7 +265,7 @@ def apply_rate_rule(cur, header, old_items, new_items, closing_before, replaceme
 # ---------------------------------------------------------------- the correction
 
 def correct_purchase(cur, purchase_id, action, category, reason, user,
-                     replacement=None, is_admin=False, now=None, create_purchase=None):
+                     replacement=None, is_admin=False, now=None, create_purchase=None, role=None):
     """
     Edit, reverse or cancel one purchase. `replacement` is a full purchase in
     add_purchase's shape (required for edit, optional for reverse, refused for
@@ -285,7 +285,7 @@ def correct_purchase(cur, purchase_id, action, category, reason, user,
     if action == 'cancel' and replacement:
         raise CorrectionError("Cancel takes no replacement; use Reverse to post a corrected entry")
     validate_reason(cur, category, reason)
-    _require(correction_policy(cur, 'purchases', purchase_id, is_admin, now), action)
+    _require(correction_policy(cur, 'purchases', purchase_id, is_admin, now, role, user), action)
 
     header = purchase_header(cur, purchase_id)
     old_items = [i for i in purchase_items(cur, purchase_id) if i['record_status'] == 'active']
@@ -312,7 +312,7 @@ def correct_purchase(cur, purchase_id, action, category, reason, user,
         for i in old_items:
             cancel_row(cur, 'purchase_items', i['item_id'])
     else:
-        reversal_id = reverse_row(cur, 'purchases', purchase_id, HEADER_NEGATE)
+        reversal_id = reverse_row(cur, 'purchases', purchase_id, HEADER_NEGATE, {'created_by': user})
         for i in old_items:
             reverse_row(cur, 'purchase_items', i['item_id'], ITEM_NEGATE, {'purchase_id': reversal_id})
 
@@ -322,6 +322,7 @@ def correct_purchase(cur, purchase_id, action, category, reason, user,
         keep = (header['traceable_code']
                 if old_items and int(first['material_id']) == old_items[0]['material_id']
                 and int(replacement['supplier_id']) == header['supplier_id'] else None)
+        replacement = {**replacement, 'created_by': user}
         try:
             created = create_purchase(cur, replacement, keep_code=keep)
         except ValueError as e:
@@ -343,12 +344,12 @@ def correct_purchase(cur, purchase_id, action, category, reason, user,
     return {'action': action, 'reversal_id': reversal_id, 'new_id': new_id, 'cost_corrections': cost}
 
 
-def entry_view(cur, purchase_id, is_admin=False, now=None):
+def entry_view(cur, purchase_id, is_admin=False, now=None, role=None, user=None):
     """Everything the entry page needs: the purchase, what may be done, its history."""
     header = purchase_header(cur, purchase_id)
     items = purchase_items(cur, purchase_id)
     live_items = [i for i in items if i['record_status'] == 'active']
-    policy = correction_policy(cur, 'purchases', purchase_id, is_admin, now)
+    policy = correction_policy(cur, 'purchases', purchase_id, is_admin, now, role, user)
     deps = dependants(cur, header, live_items) if header['record_status'] == 'active' else []
     stock = {}
     for i in live_items:
