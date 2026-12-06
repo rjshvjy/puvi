@@ -1,6 +1,6 @@
 # Table Usage Issues
 
-Generated: 2026-12-06 00:02:39.351836
+Generated: 2026-12-06 00:07:39.285466
 
 ## ⚠️ Orphaned Tables
 These tables exist in database but are not used in any code:
@@ -55,6 +55,8 @@ These tables are referenced in code but don't exist in database:
   Files: puvi-backend/puvi-backend-main/utils/traceability.py
 - args
   Files: puvi-backend/puvi-backend-main/modules/customers.py, puvi-backend/puvi-backend-main/modules/locations.py
+- assert
+  Files: puvi-backend/puvi-backend-main/tests/test_stock_ledger_and_cost_flow.py
 - audit
   Files: puvi-backend/puvi-backend-main/modules/masters_crud.py
 - available
