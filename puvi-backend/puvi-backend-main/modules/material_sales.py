@@ -283,8 +283,8 @@ def add_material_sale():
             INSERT INTO oil_cake_sales (
                 sale_date, invoice_number, buyer_name, oil_type,
                 grade, quantity_sold, sale_rate, total_amount,
-                transport_cost, net_rate, notes
-            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                transport_cost, net_rate, notes, created_by
+            ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
             RETURNING sale_id
         """, (
             sale_date,
@@ -297,7 +297,8 @@ def add_material_sale():
             float(quantity_to_sell * sale_rate),
             float(safe_decimal(data.get('transport_cost', 0))),
             float(sale_rate - safe_decimal(data.get('transport_cost', 0)) / quantity_to_sell),
-            data.get('notes', '')
+            data.get('notes', ''),
+            data.get('created_by')
         ))
         
         sale_id = cur.fetchone()[0]

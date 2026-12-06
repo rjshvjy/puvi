@@ -1,12 +1,16 @@
+import './auth/session'; // wraps fetch so backend calls carry the sign-in
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './App.css';
 import App from './App';
+import AuthGate from './auth/AuthGate';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <App />
+    <AuthGate>
+      <App />
+    </AuthGate>
   </React.StrictMode>
 );
 // API Configuration for PUVI Oil Manufacturing System

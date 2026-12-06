@@ -327,13 +327,14 @@ def create_purchase(cur, data, keep_code=None):
         INSERT INTO purchases (
             supplier_id, invoice_ref, purchase_date,
             transport_cost, loading_charges,
-            subtotal, total_gst_amount, total_cost
+            subtotal, total_gst_amount, total_cost, created_by
         )
-        VALUES (%s, %s, %s, %s, %s, %s, %s, %s)
+        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
         RETURNING purchase_id
     """, (data['supplier_id'], data['invoice_ref'], purchase_date,
           float(transport_cost), float(handling_charges),
-          float(subtotal), float(total_gst), float(total_cost)))
+          float(subtotal), float(total_gst), float(total_cost),
+          data.get('created_by')))
     purchase_id = cur.fetchone()[0]
 
     traceable_codes = []

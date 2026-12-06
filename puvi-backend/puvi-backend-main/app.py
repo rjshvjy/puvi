@@ -34,9 +34,13 @@ from modules.locations import locations_bp
 from modules.customers import customers_bp
 from modules.sku_outbound import sku_outbound_bp
 from transaction_management.tm_main import tm_bp
+from modules.users import users_bp
+from utils.auth import PuviRequest, check_request
 
 # Create Flask app
 app = Flask(__name__)
+# JSON bodies name the signed-in person as the doer (utils/auth.py)
+app.request_class = PuviRequest
 
 # Enable CORS for all routes with proper preflight handling
 # FIXED: Changed from r"/api/*" to r"/*" to ensure CORS applies to all routes
@@ -71,6 +75,11 @@ def handle_preflight():
         response.headers.add("Access-Control-Max-Age", "3600")
         response.headers.add("Access-Control-Allow-Credentials", "true")
         return response, 200
+
+# Sign-in: who is calling, and may they? (utils/auth.py; on when PUVI_AUTH=on)
+@app.before_request
+def require_sign_in():
+    return check_request(get_db_connection, close_connection)
 
 # ADDED: Ensure CORS headers are always present as a backup
 @app.after_request
@@ -120,6 +129,7 @@ app.register_blueprint(locations_bp)
 app.register_blueprint(customers_bp)
 app.register_blueprint(sku_outbound_bp)
 app.register_blueprint(tm_bp)
+app.register_blueprint(users_bp)
 
 # Configuration
 app.config['JSON_SORT_KEYS'] = False

@@ -1,0 +1,16 @@
+.auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center;
+  background: #f4f6fa; font-family: inherit; padding: 16px; }
+.auth-card { background: #fff; border-radius: 12px; box-shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+  padding: 40px 36px; width: 100%; max-width: 380px; text-align: center; }
+.auth-logo { font-size: 40px; margin-bottom: 8px; }
+.auth-card h1 { font-size: 20px; margin: 0 0 12px; color: #1e293b; }
+.auth-muted { color: #64748b; font-size: 14px; margin: 0 0 24px; }
+.auth-error { color: #b91c1c; font-size: 14px; margin: 12px 0 20px; }
+.auth-google { display: inline-flex; align-items: center; gap: 10px; border: 1px solid #dadce0;
+  background: #fff; border-radius: 6px; padding: 10px 18px; font-size: 15px; cursor: pointer; color: #3c4043; }
+.auth-google:hover { background: #f8f9fa; }
+.auth-secondary { border: none; background: #e2e8f0; border-radius: 6px; padding: 9px 16px; cursor: pointer; }
+.user-chip { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #334155; }
+.user-chip .role { background: #e0e7ff; color: #3730a3; border-radius: 10px; padding: 2px 8px; font-size: 12px; }
+.user-chip button { border: 1px solid #cbd5e1; background: #fff; border-radius: 6px; padding: 4px 10px;
+  cursor: pointer; font-size: 12px; }
