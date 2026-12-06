@@ -12,6 +12,7 @@ from db_utils import get_db_connection, close_connection
 from utils.date_utils import parse_date, integer_to_date
 from utils.validation import safe_decimal, safe_float, validate_required_fields
 from utils.traceability import generate_blend_traceable_code
+from utils.stock_moves import StockShort, check_oil, require, oil_lot_table, oil_sources, sync_bulk_oil
 
 # Create Blueprint
 blending_bp = Blueprint('blending', __name__)
@@ -95,160 +96,22 @@ def get_batches_for_oil_type():
         
         batches = []
         
-        # ========================================
-        # FIXED SECTION: Get from batch production (internal extraction)
-        # Using separate queries to avoid JOIN issues
-        # ========================================
-        
-        # Step 1: Get basic batch information first
-        cur.execute("""
-            SELECT 
-                batch_id,
-                batch_code,
-                oil_type,
-                production_date,
-                oil_yield,
-                oil_cost_per_kg,
-                traceable_code
-            FROM batch
-            WHERE oil_type = %s
-                AND oil_yield > 0
-                AND production_date IS NOT NULL
-            ORDER BY production_date DESC
-        """, (oil_type,))
-        
-        batch_rows = cur.fetchall()
-        
-        # Step 2: Get inventory data separately if we have batches
-        inventory_map = {}
-        consumption_map = {}
-        
-        if batch_rows:
-            batch_ids = [row[0] for row in batch_rows]
-            
-            # Get inventory closing stock
-            cur.execute("""
-                SELECT 
-                    source_reference_id,
-                    closing_stock
-                FROM inventory
-                WHERE source_reference_id = ANY(%s)
-                    AND source_type = 'extraction'
-            """, (batch_ids,))
-            
-            for inv_row in cur.fetchall():
-                inventory_map[inv_row[0]] = float(inv_row[1]) if inv_row[1] else 0
-            
-            # Get consumption from blend_batch_components
-            cur.execute("""
-                SELECT 
-                    source_batch_id,
-                    SUM(quantity_used) as total_used
-                FROM blend_batch_components
-                WHERE source_batch_id = ANY(%s)
-                    AND source_type = 'extraction'
-                GROUP BY source_batch_id
-            """, (batch_ids,))
-            
-            for cons_row in cur.fetchall():
-                consumption_map[cons_row[0]] = float(cons_row[1]) if cons_row[1] else 0
-        
-        # Step 3: Combine the data
-        for row in batch_rows:
-            batch_id = row[0]
-            batch_code = row[1]
-            oil_type_val = row[2]
-            production_date = row[3]  # This should always have a value now
-            oil_yield = float(row[4]) if row[4] else 0
-            oil_cost_per_kg = float(row[5]) if row[5] else 0
-            traceable_code = row[6]
-            
-            # Calculate available quantity
-            # Priority: Use inventory closing_stock if available, 
-            # otherwise calculate from oil_yield minus consumption
-            if batch_id in inventory_map:
-                available_quantity = inventory_map[batch_id]
-            else:
-                consumed = consumption_map.get(batch_id, 0)
-                available_quantity = oil_yield - consumed
-            
-            # Only include if there's available quantity
-            if available_quantity > 0:
-                # Ensure we have a valid production_date before converting
-                production_date_str = ''
-                if production_date is not None:
-                    production_date_str = integer_to_date(production_date)
-                else:
-                    # Fallback: try to extract from batch_code
-                    if batch_code and '-' in batch_code:
-                        parts = batch_code.split('-')
-                        if len(parts) >= 2 and parts[1].isdigit() and len(parts[1]) == 8:
-                            date_str = parts[1]
-                            day = date_str[0:2]
-                            month = date_str[2:4]
-                            year = date_str[4:8]
-                            production_date_str = f"{day}-{month}-{year}"
-                
-                batches.append({
-                    'batch_id': batch_id,
-                    'batch_code': batch_code,
-                    'oil_type': oil_type_val,
-                    'production_date': production_date_str,
-                    'available_quantity': available_quantity,
-                    'cost_per_kg': oil_cost_per_kg,
-                    'traceable_code': traceable_code,
-                    'source_type': 'extraction',
-                    'display_name': f"{batch_code} - {production_date_str}"
-                })
-        
-        # ========================================
-        # 2. Get from previous blends (unchanged)
-        # ========================================
-        cur.execute("""
-            SELECT 
-                bl.blend_id,
-                bl.blend_code,
-                COALESCE(bl.result_oil_type, %s) as oil_type,
-                bl.blend_date,
-                COALESCE(i.closing_stock, bl.total_quantity - COALESCE(
-                    (SELECT SUM(quantity_used) 
-                     FROM blend_batch_components 
-                     WHERE source_batch_id = bl.blend_id 
-                     AND source_type = 'blended'), 0
-                )) as available_quantity,
-                bl.weighted_avg_cost,
-                bl.traceable_code,
-                'blended' as source_type
-            FROM blend_batches bl
-            LEFT JOIN inventory i ON i.source_reference_id = bl.blend_id 
-                AND i.source_type = 'blended'
-            WHERE (bl.result_oil_type = %s OR (
-                bl.result_oil_type IS NULL AND EXISTS (
-                    SELECT 1 FROM blend_batch_components bc
-                    WHERE bc.blend_id = bl.blend_id
-                    AND bc.oil_type = %s
-                )
-            ))
-            AND (i.closing_stock > 0 OR bl.total_quantity > COALESCE(
-                (SELECT SUM(quantity_used) 
-                 FROM blend_batch_components 
-                 WHERE source_batch_id = bl.blend_id 
-                 AND source_type = 'blended'), 0
-            ))
-            ORDER BY bl.blend_date DESC
-        """, (oil_type, oil_type, oil_type))
-        
-        for row in cur.fetchall():
+        # Batches and earlier blends with oil left, read from the stock record
+        # (oldest first), so a batch whose oil sits in the pooled bulk row
+        # still shows exactly what it has left
+        for src in oil_sources(cur, oil_type):
+            made_on = integer_to_date(src['production_date']) if src['production_date'] is not None else ''
+            is_batch = src['source_type'] == 'batch'
             batches.append({
-                'batch_id': row[0],
-                'batch_code': row[1],
-                'oil_type': row[2],
-                'production_date': integer_to_date(row[3]),
-                'available_quantity': float(row[4]) if row[4] else 0,
-                'cost_per_kg': float(row[5]) if row[5] else 0,
-                'traceable_code': row[6],
-                'source_type': row[7],
-                'display_name': f"{row[1]} - {integer_to_date(row[3])}"
+                'batch_id': src['source_id'],
+                'batch_code': src['source_code'],
+                'oil_type': oil_type,
+                'production_date': made_on,
+                'available_quantity': float(src['available_qty']),
+                'cost_per_kg': float(src['oil_cost_per_kg']),
+                'traceable_code': src['traceable_code'],
+                'source_type': 'extraction' if is_batch else 'blended',
+                'display_name': f"{src['source_code']} - {made_on}"
             })
         
         # ========================================
@@ -454,6 +317,27 @@ def create_blend():
         # Generate traceable code
         traceable_code = f"BLEND-{oil_names}-{date_str}"
         
+        # Check every source still holds the oil this blend takes, before saving
+        oil_needs, shortfalls = [], []
+        for component in components:
+            qty = total_quantity * safe_decimal(component['percentage']) / 100
+            if component['source_type'] in ('extraction', 'blended'):
+                if not component.get('batch_id'):
+                    raise ValueError('Each oil source needs a batch or blend')
+                oil_needs.append((oil_lot_table(component['source_type']), component['batch_id'], qty))
+            elif component['source_type'] == 'outsourced':
+                cur.execute("SELECT closing_stock FROM inventory WHERE inventory_id = %s",
+                            (component.get('batch_id'),))
+                row = cur.fetchone()
+                left = safe_decimal(row[0]) if row else Decimal('0')
+                if qty - left > Decimal('0.005'):
+                    shortfalls.append({'kind': 'outsourced', 'inventory_id': component.get('batch_id'),
+                                       'item': f"Bought oil {component.get('batch_code') or ''}".strip(),
+                                       'needed': float(qty), 'available': float(left)})
+            else:
+                raise ValueError(f"Unknown oil source '{component['source_type']}'")
+        require(check_oil(cur, oil_needs) + shortfalls)
+        
         # Begin transaction
         cur.execute("BEGIN")
         
@@ -507,47 +391,10 @@ def create_blend():
                 component.get('traceable_code')
             ))
             
-            # Update source inventory (deduct quantity)
-            if source_type == 'extraction':
-                # Update inventory for batch production
-                cur.execute("""
-                    UPDATE inventory
-                    SET closing_stock = closing_stock - %s,
-                        consumption = consumption + %s,
-                        last_updated = %s
-                    WHERE source_reference_id = %s
-                        AND source_type = 'extraction'
-                        AND oil_type = %s
-                        AND closing_stock >= %s
-                """, (
-                    float(quantity_used),
-                    float(quantity_used),
-                    blend_date,
-                    source_batch_id,
-                    actual_oil_type,
-                    float(quantity_used)
-                ))
-                
-            elif source_type == 'blended':
-                # Update inventory for previous blend
-                cur.execute("""
-                    UPDATE inventory
-                    SET closing_stock = closing_stock - %s,
-                        consumption = consumption + %s,
-                        last_updated = %s
-                    WHERE source_reference_id = %s
-                        AND source_type = 'blended'
-                        AND closing_stock >= %s
-                """, (
-                    float(quantity_used),
-                    float(quantity_used),
-                    blend_date,
-                    source_batch_id,
-                    float(quantity_used)
-                ))
-                
-            elif source_type == 'outsourced':
-                # Update inventory for purchased oil
+            # Bought oil comes out of its own inventory row. Batch and blend
+            # oil is taken by the stock record itself; the bulk rows are set
+            # from it once the blend is saved (sync_bulk_oil below).
+            if source_type == 'outsourced':
                 cur.execute("""
                     UPDATE inventory
                     SET closing_stock = closing_stock - %s,
@@ -562,6 +409,10 @@ def create_blend():
                     source_batch_id,  # For outsourced, batch_id is inventory_id
                     float(quantity_used)
                 ))
+                if cur.rowcount != 1:
+                    raise StockShort([{'kind': 'outsourced', 'inventory_id': source_batch_id,
+                                       'item': f"Bought oil {source_batch_code or ''}".strip(),
+                                       'needed': float(quantity_used), 'available': 0}])
         
         # Create inventory record for the new blend with result_oil_type
         cur.execute("""
@@ -581,6 +432,9 @@ def create_blend():
             float(total_quantity)
         ))
         
+        # Set the bulk oil rows from the stock record (sources down, blend up)
+        sync_bulk_oil(cur, day=blend_date)
+        
         # Commit transaction
         conn.commit()
         
@@ -594,6 +448,12 @@ def create_blend():
             'message': f'Blend {blend_code} created successfully!'
         }), 201
         
+    except StockShort as e:
+        conn.rollback()
+        return jsonify(e.payload()), 409
+    except ValueError as e:
+        conn.rollback()
+        return jsonify({'success': False, 'error': str(e)}), 400
     except Exception as e:
         conn.rollback()
         import traceback

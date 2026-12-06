@@ -11,6 +11,7 @@ from db_utils import get_db_connection, close_connection
 from utils.date_utils import parse_date, integer_to_date
 from utils.validation import safe_decimal, safe_float, validate_positive_number
 from utils.traceability import generate_batch_traceable_code, generate_batch_code
+from utils.stock_moves import StockShort, check_materials, sync_material, sync_bulk_oil
 import json
 
 # Create Blueprint
@@ -521,19 +522,10 @@ def add_batch():
                 'error': 'Seed quantity after drying cannot exceed quantity before drying'
             }), 400
         
-        # Check seed availability
-        cur.execute("""
-            SELECT closing_stock FROM inventory 
-            WHERE material_id = %s
-            ORDER BY inventory_id DESC LIMIT 1
-        """, (material_id,))
-        
-        available_stock = cur.fetchone()
-        if not available_stock or float(available_stock[0]) < float(seed_qty_before):
-            return jsonify({
-                'success': False,
-                'error': f'Insufficient seed stock. Available: {available_stock[0] if available_stock else 0} kg'
-            }), 400
+        # Check seed availability against the stock record
+        seed_short = check_materials(cur, [(material_id, seed_qty_before)])
+        if seed_short:
+            return jsonify(StockShort(seed_short).payload()), 409
         
         drying_loss = seed_qty_before - seed_qty_after
         
@@ -694,19 +686,9 @@ def add_batch():
         ))
         
         # Update inventory
-        # 1. Reduce seed inventory
-        cur.execute("""
-            UPDATE inventory
-            SET closing_stock = closing_stock - %s,
-                consumption = consumption + %s,
-                last_updated = %s
-            WHERE material_id = %s
-        """, (
-            float(seed_qty_before),
-            float(seed_qty_before),
-            production_date,
-            material_id
-        ))
+        # 1. Reduce seed inventory: set from the stock record, which now
+        #    includes this batch's seed
+        sync_material(cur, material_id, used=seed_qty_before, day=production_date)
         
         # 2. Add oil to inventory
         cur.execute("""
@@ -757,6 +739,9 @@ def add_batch():
                 batch_id,
                 True
             ))
+        
+        # Bulk oil rows follow the stock record (quantity); cost stays as set above
+        sync_bulk_oil(cur, day=production_date)
         
         # 3. Add oil cake to inventory
         if cake_yield > 0:
